@@ -41,6 +41,8 @@ nav button[aria-pressed=true]{background:var(--brand);color:var(--on);border-col
 nav button[data-tab=s3]{color:#d32020;border-color:#d32020;font-weight:700}
 nav button[data-tab=s3][aria-pressed=true]{background:#d32020;color:#fff}
 body.ro .row:not(.keep),body.ro .link:not(#loginBtn){display:none}
+.badge{display:inline-block;min-width:1.5rem;margin-inline-start:.35rem;padding:0 .35rem;border-radius:1rem;background:#d32020;color:#fff;font-size:.8rem;line-height:1.5rem}
+nav button[aria-pressed=true] .badge{background:#fff;color:#d32020}
 </style>
 </head>
 <body class="ro">
@@ -143,7 +145,17 @@ $('add').onclick=addEmp;$('name').onkeydown=e=>{if(e.key==='Enter')addEmp()};
 $('month').onchange=render;
 
 let news={},newsCol=null,delNews=null;
+let seenMem=0;
+function badge(){
+  let seen=seenMem;try{seen=Math.max(seen,+localStorage.getItem('seen')||0)}catch(e){}
+  const all=Object.values(news);
+  if(!$('s3').hidden&&all.length){seen=seenMem=Math.max(seen,...all.map(x=>x.at));try{localStorage.setItem('seen',seen)}catch(e){}}
+  const n=all.filter(x=>x.at>seen).length,b=document.querySelector('[data-tab=s3]');
+  b.textContent='عاجل';
+  if(n)b.append(el('span','badge',String(n)));
+}
 function renderNews(){
+  badge();
   const ids=Object.keys(news).sort((a,b)=>news[b].at-news[a].at);
   $('news').replaceChildren(...ids.map(id=>{
     const li=el('li'),b=el('button','link',delNews===id?'اضغط تاني للمسح':'مسح');
