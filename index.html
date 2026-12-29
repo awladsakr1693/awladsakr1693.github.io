@@ -68,7 +68,7 @@ h1[dir=ltr]{text-align:right;background:linear-gradient(110deg,#d32020 35%,#ff5a
 </main>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{initializeFirestore,collection,doc,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 (async()=>{
 const $=id=>document.getElementById(id), list=$('list'), status=$('status');
@@ -187,16 +187,17 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 });
 
 const fb=initializeApp({apiKey:"AIzaSyCVPrTO8FpFT_qUUeAcG3QmpJ_YZAJ7GjA",authDomain:"awlad-sakr-store.firebaseapp.com",projectId:"awlad-sakr-store",appId:"1:16150731752:web:d0b2d5a9c1ad695900225d"});
-const fs=getFirestore(fb),auth=getAuth(fb);
+const fs=initializeFirestore(fb,{experimentalForceLongPolling:true}),auth=getAuth(fb);
 const wrap=name=>({doc:id=>({set:d=>setDoc(doc(fs,name,id),d),delete:()=>deleteDoc(doc(fs,name,id))})});
 col=wrap('emps');newsCol=wrap('news');
 const fail=()=>status.textContent='مقدرناش نحمّل البيانات. اتأكد من النت ومن قواعد Firestore.';
 onSnapshot(collection(fs,'news'),s=>{news={};s.docs.forEach(d=>news[d.id]=d.data());renderNews()},fail);
 onSnapshot(collection(fs,'emps'),s=>{
   emps={};s.docs.forEach(d=>emps[d.id]=d.data());
-  if(!s.metadata.fromCache){ready=true;if(status.textContent.startsWith('جاري'))status.textContent=''}
+  if(!s.metadata.fromCache){ready=true;if(/^(جاري|التحميل)/.test(status.textContent))status.textContent=''}
   render();
 },fail);
+setTimeout(()=>{if(!ready)status.textContent='التحميل متأخر. اتأكد من النت وحدّث الصفحة.'},10000);
 onAuthStateChanged(auth,u=>{
   document.body.classList.toggle('ro',!u);
   $('loginBox').hidden=true;$('loginBtn').textContent=u?'Logout':'Admin Login';
