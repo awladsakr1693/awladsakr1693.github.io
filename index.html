@@ -43,24 +43,28 @@ nav button[data-tab=s3][aria-pressed=true]{background:#d32020;color:#fff}
 body.ro .row:not(.keep),body.ro .link:not(#loginBtn){display:none}
 .badge{display:inline-block;min-width:1.5rem;margin-inline-start:.35rem;padding:0 .35rem;border-radius:1rem;background:#d32020;color:#fff;font-size:.8rem;line-height:1.5rem}
 nav button[aria-pressed=true] .badge{background:#fff;color:#d32020}
+.top{direction:ltr;display:flex}
+#loginBtn{font-size:.85rem;padding:.2rem .7rem}
+h1[dir=ltr]{text-align:right;background:linear-gradient(110deg,#d32020 35%,#ff5a4d 44%,#ffd9d4 50%,#ff5a4d 56%,#d32020 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-66% 0}}
+@media(prefers-reduced-motion:reduce){h1[dir=ltr]{animation:none}}
 </style>
 </head>
 <body class="ro">
 <main>
-<h1>Awlad Sakr Store</h1>
+<div class="top"><button id="loginBtn">Admin Login</button></div>
+<div id="loginBox" hidden><div class="row keep"><input id="email" type="email" placeholder="الإيميل"></div><div class="row keep"><input id="pass" type="password" placeholder="الباسورد"><button class="go" id="signIn">دخول</button></div></div>
+<h1 dir="ltr">Awlad Sakr Store</h1>
 <nav><button data-tab="s1" aria-pressed="true">أشطر ناس</button><button data-tab="s2" aria-pressed="false">وصلت لفين النهارده</button><button data-tab="s3" aria-pressed="false">عاجل</button></nav>
 <section id="s1">
 <div class="row keep"><label for="month">الشهر</label><input id="month" type="month"></div>
-<div class="mute">النسبة المئوية اللي كل موظف حققها في الشهر</div>
 <div id="podium"></div>
 <ol id="list"></ol>
 <div class="row"><input id="name" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add">ضيف موظف</button></div>
 </section>
-<section id="s2" hidden><div class="mute">نسبة كل موظف في الشهر الحالي لحد النهارده</div><ol id="today"></ol></section>
+<section id="s2" hidden><ol id="today"></ol></section>
 <section id="s3" hidden><div class="row"><input id="newsText" placeholder="اكتب خبر جديد" maxlength="500"><button class="go" id="newsAdd">انشر الخبر</button></div><ol id="news"></ol></section>
 <small id="status">جاري التحميل…</small>
-<p><button class="link" style="display:inline" id="loginBtn">دخول المدير</button></p>
-<div id="loginBox" hidden><div class="row keep"><input id="email" type="email" placeholder="الإيميل"></div><div class="row keep"><input id="pass" type="password" placeholder="الباسورد"><button class="go" id="signIn">دخول</button></div></div>
 </main>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -195,7 +199,7 @@ onSnapshot(collection(fs,'emps'),s=>{
 },fail);
 onAuthStateChanged(auth,u=>{
   document.body.classList.toggle('ro',!u);
-  $('loginBox').hidden=true;$('loginBtn').textContent=u?'تسجيل خروج':'دخول المدير';
+  $('loginBox').hidden=true;$('loginBtn').textContent=u?'Logout':'Admin Login';
   render();renderNews();
 });
 $('loginBtn').onclick=()=>{if(auth.currentUser)signOut(auth);else $('loginBox').hidden=!$('loginBox').hidden};
