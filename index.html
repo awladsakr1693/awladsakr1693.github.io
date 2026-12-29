@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Awlad Sakr Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--card:#fff;--ink:#10271f;--mute:#566b63;--brand:#0f5c46;--on:#fff;--gold:#f2b705;--line:#d3dfda;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1a15;--card:#142720;--ink:#e8f2ee;--mute:#9bb3aa;--brand:#4cc29c;--on:#06140f;--line:#27433a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1a15;--card:#142720;--ink:#e8f2ee;--mute:#9bb3aa;--brand:#4cc29c;--on:#06140f;--line:#27433a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif}
+main{max-width:34rem;margin:auto;padding:1rem}
+h1{font:2.1rem/1.3 Lalezar,Cairo,sans-serif;margin:0;color:var(--brand)}
+input,button{font:inherit;border-radius:8px;border:1px solid var(--line);padding:.45rem .7rem;background:var(--card);color:var(--ink);min-width:0}
+button{cursor:pointer}
+.go{background:var(--brand);color:var(--on);border-color:var(--brand);font-weight:700}
+.row{display:flex;gap:.5rem;margin:.6rem 0;align-items:center}
+.row input{flex:1}
+ol{list-style:none;padding:0}
+li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem;margin-bottom:.6rem}
+li.first{border:2px solid var(--gold)}
+.head{display:flex;justify-content:space-between;gap:.5rem;font-weight:700;overflow-wrap:anywhere}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+.first .bar i{background:var(--gold)}
+small,.mute{color:var(--mute)}
+.link{border:0;background:none;color:var(--mute);padding:0;text-decoration:underline;font-size:.85rem}
+nav{display:flex;gap:.4rem;margin:.8rem 0}
+nav button{flex:1;padding:.4rem .2rem;font-size:.9rem}
+nav button[aria-pressed=true]{background:var(--brand);color:var(--on);border-color:var(--brand);font-weight:700}
+#podium{display:flex;direction:ltr;align-items:flex-end;gap:.5rem;margin:1.2rem 0;text-align:center}
+#podium:empty{display:none}
+.step{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
+.medal{font-size:2rem}
+.block{border-radius:14px 14px 0 0;color:#10271f;font:1.7rem/1 Lalezar,Cairo,sans-serif;display:flex;align-items:center;justify-content:center;margin-top:.3rem}
+.p1{order:2}.p1 .medal{font-size:3rem}.p1 .block{height:9rem;font-size:2.3rem;background:linear-gradient(#ffd75a,#f2b705)}
+.p2{order:1}.p2 .block{height:6.5rem;background:linear-gradient(#eef1f4,#b9c3cc)}
+.p3{order:3}.p3 .block{height:5rem;background:linear-gradient(#f0b98a,#c97b3f)}
+nav button[data-tab=s3]{color:#d32020;border-color:#d32020;font-weight:700}
+nav button[data-tab=s3][aria-pressed=true]{background:#d32020;color:#fff}
+body.ro .row:not(.keep),body.ro .link:not(#loginBtn){display:none}
+</style>
+</head>
+<body class="ro">
+<main>
+<h1>Awlad Sakr Store</h1>
+<nav><button data-tab="s1" aria-pressed="true">أشطر ناس</button><button data-tab="s2" aria-pressed="false">وصلت لفين النهارده</button><button data-tab="s3" aria-pressed="false">عاجل</button></nav>
+<section id="s1">
+<div class="row keep"><label for="month">الشهر</label><input id="month" type="month"></div>
+<div class="mute">النسبة المئوية اللي كل موظف حققها في الشهر</div>
+<div id="podium"></div>
+<ol id="list"></ol>
+<div class="row"><input id="name" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add">ضيف موظف</button></div>
+</section>
+<section id="s2" hidden><div class="mute">نسبة كل موظف في الشهر الحالي لحد النهارده</div><ol id="today"></ol></section>
+<section id="s3" hidden><div class="row"><input id="newsText" placeholder="اكتب خبر جديد" maxlength="500"><button class="go" id="newsAdd">انشر الخبر</button></div><ol id="news"></ol></section>
+<small id="status">جاري التحميل…</small>
+<p><button class="link" style="display:inline" id="loginBtn">دخول المدير</button></p>
+<div id="loginBox" hidden><div class="row keep"><input id="email" type="email" placeholder="الإيميل"></div><div class="row keep"><input id="pass" type="password" placeholder="الباسورد"><button class="go" id="signIn">دخول</button></div></div>
+</main>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+(async()=>{
+const $=id=>document.getElementById(id), list=$('list'), status=$('status');
+const now=new Date(), thisMonth=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+const prev=new Date(now.getFullYear(),now.getMonth()-1,1);
+$('month').value=prev.getFullYear()+'-'+String(prev.getMonth()+1).padStart(2,'0');
+let emps={}, col=null, ready=false, confirming=null;
+const rows={};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const month=()=>$('month').value||thisMonth;
+const entries=e=>(e.months&&e.months[month()])||[];
+const sum=e=>entries(e).reduce((s,v)=>s+v,0);
+const fmt=n=>n.toLocaleString('en-US');
+
+function makeRow(key,id,m){
+  const li=el('li'),head=el('div','head'),nm=el('span'),tot=el('span'),bar=el('div','bar'),fill=el('i');
+  const row=el('div','row'),inp=el('input'),btn=el('button','go','احفظ النسبة'),del=el('button','link');
+  inp.inputMode='decimal';inp.placeholder='النسبة %';
+  const set=()=>{
+    const t=inp.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(/[%٪]/g,'').trim(),v=Number(t),e=emps[id];
+    if(!t||!isFinite(v)||v<0){status.textContent='اكتب نسبة صحيحة';return}
+    inp.value='';
+    emps[id]={...e,pct:{...e.pct,[m()]:v}};save(id,emps[id]);render();
+  };
+  btn.onclick=set;inp.onkeydown=e=>{if(e.key==='Enter')set()};
+  del.onclick=()=>{
+    if(confirming!==key){confirming=key;render();return}
+    confirming=null;delete emps[id];save(id,null);render();
+  };
+  head.append(nm,tot);bar.append(fill);row.append(inp,btn);
+  li.append(head,bar,row,del);
+  return rows[key]={li,id,nm,tot,fill,del};
+}
+function fill(box,m){
+  const val=e=>e.pct&&e.pct[m()]!=null?e.pct[m()]:null;
+  const ids=Object.keys(emps).sort((a,b)=>(val(emps[b])??-1)-(val(emps[a])??-1));
+  ids.forEach((id,i)=>{
+    const key=box.id+id,r=rows[key]||makeRow(key,id,m),v=val(emps[id]),best=i===0&&v>0;
+    r.nm.textContent=fmt(i+1)+'. '+emps[id].name+(best?' 🏆':'');
+    r.tot.textContent=v==null?'لسه':fmt(v)+'%';
+    r.fill.style.width=Math.min(100,v||0)+'%';
+    r.li.className=best?'first':'';
+    r.del.textContent=confirming===key?'اضغط تاني لمسح الموظف':'مسح الموظف';
+    if(box.children[i]!==r.li)box.insertBefore(r.li,box.children[i]||null);
+  });
+}
+function renderPodium(){
+  const top=Object.values(emps).map(e=>({name:e.name,v:e.pct&&e.pct[month()]})).filter(e=>e.v!=null).sort((a,b)=>b.v-a.v).slice(0,3);
+  $('podium').replaceChildren(...top.map((e,i)=>{
+    const d=el('div','step p'+(i+1));
+    d.append(el('div','medal',['🥇','🥈','🥉'][i]),el('div','',e.name),el('div','block',fmt(e.v)+'%'));
+    return d;
+  }));
+}
+function render(){
+  for(const k in rows)if(!emps[rows[k].id]){rows[k].li.remove();delete rows[k]}
+  const focused=document.activeElement;
+  fill(list,month);fill($('today'),()=>thisMonth);
+  renderPodium();
+  if(focused&&focused.isConnected&&focused!==document.activeElement)focused.focus();
+  if(ready&&!Object.keys(emps).length)status.textContent=document.body.classList.contains('ro')?'لسه مفيش بيانات':'ابدأ بإضافة أول موظف من «أشطر ناس»';
+}
+let queue=Promise.resolve();
+function save(id,data){
+  if(!col){try{localStorage.setItem('emps',JSON.stringify(emps))}catch(e){}return}
+  queue=queue.then(()=>data?col.doc(id).set(data):col.doc(id).delete())
+    .then(()=>status.textContent='اتحفظ')
+    .catch(()=>status.textContent='متحفظش. ممكن تكون مش مسموح لك بالتعديل، أو النت فاصل.');
+}
+const addEmp=()=>{
+  const name=$('name').value.trim();
+  if(!ready||!name)return;
+  const id='e'+Date.now().toString(36);
+  emps[id]={name,pct:{}};$('name').value='';status.textContent='';
+  save(id,emps[id]);render();
+};
+$('add').onclick=addEmp;$('name').onkeydown=e=>{if(e.key==='Enter')addEmp()};
+$('month').onchange=render;
+
+let news={},newsCol=null,delNews=null;
+function renderNews(){
+  const ids=Object.keys(news).sort((a,b)=>news[b].at-news[a].at);
+  $('news').replaceChildren(...ids.map(id=>{
+    const li=el('li'),b=el('button','link',delNews===id?'اضغط تاني للمسح':'مسح');
+    b.onclick=()=>{if(delNews!==id){delNews=id;renderNews();return}delNews=null;delete news[id];saveNews(id,null)};
+    li.append(el('div','',news[id].text),el('small','',new Date(news[id].at).toLocaleDateString('en-GB')+' '),b);
+    return li;
+  }));
+  if(!ids.length)$('news').append(el('li','mute','لسه مفيش أخبار'));
+}
+function saveNews(id,data){
+  renderNews();
+  if(!newsCol){try{localStorage.setItem('news',JSON.stringify(news))}catch(e){}return}
+  (data?newsCol.doc(id).set(data):newsCol.doc(id).delete()).then(()=>status.textContent='اتحفظ').catch(()=>status.textContent='متحفظش. ممكن تكون مش مسموح لك بالتعديل، أو النت فاصل.');
+}
+const addNews=()=>{
+  const text=$('newsText').value.trim();
+  if(!ready||!text)return;
+  const id='n'+Date.now().toString(36);
+  news[id]={text,at:Date.now()};$('newsText').value='';saveNews(id,news[id]);
+};
+$('newsAdd').onclick=addNews;$('newsText').onkeydown=e=>{if(e.key==='Enter')addNews()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>{x.setAttribute('aria-pressed',x===b);$(x.dataset.tab).hidden=x!==b});
+  render();renderNews();
+});
+
+const fb=initializeApp({apiKey:"AIzaSyCVPrTO8FpFT_qUUeAcG3QmpJ_YZAJ7GjA",authDomain:"awlad-sakr-store.firebaseapp.com",projectId:"awlad-sakr-store",appId:"1:16150731752:web:d0b2d5a9c1ad695900225d"});
+const fs=getFirestore(fb),auth=getAuth(fb);
+const wrap=name=>({doc:id=>({set:d=>setDoc(doc(fs,name,id),d),delete:()=>deleteDoc(doc(fs,name,id))})});
+col=wrap('emps');newsCol=wrap('news');
+const fail=()=>status.textContent='مقدرناش نحمّل البيانات. اتأكد من النت ومن قواعد Firestore.';
+onSnapshot(collection(fs,'news'),s=>{news={};s.docs.forEach(d=>news[d.id]=d.data());renderNews()},fail);
+onSnapshot(collection(fs,'emps'),s=>{
+  emps={};s.docs.forEach(d=>emps[d.id]=d.data());
+  if(!s.metadata.fromCache){ready=true;if(status.textContent.startsWith('جاري'))status.textContent=''}
+  render();
+},fail);
+onAuthStateChanged(auth,u=>{
+  document.body.classList.toggle('ro',!u);
+  $('loginBox').hidden=true;$('loginBtn').textContent=u?'تسجيل خروج':'دخول المدير';
+  render();renderNews();
+});
+$('loginBtn').onclick=()=>{if(auth.currentUser)signOut(auth);else $('loginBox').hidden=!$('loginBox').hidden};
+$('signIn').onclick=()=>signInWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value)
+  .then(()=>{$('pass').value='';status.textContent=''})
+  .catch(()=>status.textContent='الإيميل أو الباسورد غلط');
+})();
+</script>
+</body>
+</html>
