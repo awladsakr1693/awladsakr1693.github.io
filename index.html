@@ -60,9 +60,10 @@ h1[dir=ltr]{text-align:right;background:linear-gradient(110deg,#d32020 35%,#ff5a
 <div class="row keep"><label for="month">الشهر</label><input id="month" type="month"></div>
 <div id="podium"></div>
 <ol id="list"></ol>
+<div id="trash"></div>
 <div class="row"><input id="name" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add">ضيف موظف</button></div>
 </section>
-<section id="s2" hidden><ol id="today"></ol></section>
+<section id="s2" hidden><ol id="today"></ol><div id="trash2"></div><div class="row"><input id="name2" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add2">ضيف موظف</button></div></section>
 <section id="s3" hidden><div class="row"><input id="newsText" placeholder="اكتب خبر جديد" maxlength="500"><button class="go" id="newsAdd">انشر الخبر</button></div><ol id="news"></ol></section>
 <small id="status">جاري التحميل…</small>
 </main>
@@ -95,8 +96,8 @@ function makeRow(key,id,m){
   };
   btn.onclick=set;inp.onkeydown=e=>{if(e.key==='Enter')set()};
   del.onclick=()=>{
-    if(confirming!==key){confirming=key;render();return}
-    confirming=null;delete emps[id];save(id,null);render();
+    if(confirming!==key){confirming=key;render();setTimeout(()=>{if(confirming===key){confirming=null;render()}},4000);return}
+    confirming=null;emps[id]={...emps[id],deleted:true};save(id,emps[id]);render();
   };
   head.append(nm,tot);bar.append(fill);row.append(inp,btn);
   li.append(head,bar,row,del);
@@ -104,7 +105,7 @@ function makeRow(key,id,m){
 }
 function fill(box,m){
   const val=e=>e.pct&&e.pct[m()]!=null?e.pct[m()]:null;
-  const ids=Object.keys(emps).sort((a,b)=>(val(emps[b])??-1)-(val(emps[a])??-1));
+  const ids=Object.keys(emps).filter(i=>!emps[i].deleted&&(emps[i].board==='today')===(box.id==='today')).sort((a,b)=>(val(emps[b])??-1)-(val(emps[a])??-1));
   ids.forEach((id,i)=>{
     const key=box.id+id,r=rows[key]||makeRow(key,id,m),v=val(emps[id]),best=i===0&&v>0;
     r.nm.textContent=fmt(i+1)+'. '+emps[id].name+(best?' 🏆':'');
@@ -116,7 +117,7 @@ function fill(box,m){
   });
 }
 function renderPodium(){
-  const top=Object.values(emps).map(e=>({name:e.name,v:e.pct&&e.pct[month()]})).filter(e=>e.v!=null).sort((a,b)=>b.v-a.v).slice(0,3);
+  const top=Object.values(emps).filter(e=>!e.deleted&&e.board!=='today').map(e=>({name:e.name,v:e.pct&&e.pct[month()]})).filter(e=>e.v!=null).sort((a,b)=>b.v-a.v).slice(0,3);
   $('podium').replaceChildren(...top.map((e,i)=>{
     const d=el('div','step p'+(i+1));
     d.append(el('div','medal',['🥇','🥈','🥉'][i]),el('div','',e.name),el('div','block',fmt(e.v)+'%'));
@@ -124,12 +125,17 @@ function renderPodium(){
   }));
 }
 function render(){
-  for(const k in rows)if(!emps[rows[k].id]){rows[k].li.remove();delete rows[k]}
+  for(const k in rows)if(!emps[rows[k].id]||emps[rows[k].id].deleted){rows[k].li.remove();delete rows[k]}
   const focused=document.activeElement;
   fill(list,month);fill($('today'),()=>thisMonth);
   renderPodium();
+  for(const [box,today] of [['trash',false],['trash2',true]])$(box).replaceChildren(...Object.keys(emps).filter(i=>emps[i].deleted&&(emps[i].board==='today')===today).map(id=>{
+    const b=el('button','link','رجّع '+emps[id].name);
+    b.onclick=()=>{emps[id]={...emps[id],deleted:false};save(id,emps[id]);render()};
+    const d=el('div');d.append(b);return d;
+  }));
   if(focused&&focused.isConnected&&focused!==document.activeElement)focused.focus();
-  if(ready&&!Object.keys(emps).length)status.textContent=document.body.classList.contains('ro')?'لسه مفيش بيانات':'ابدأ بإضافة أول موظف من «أشطر ناس»';
+  if(ready&&!Object.keys(emps).length)status.textContent=document.body.classList.contains('ro')?'لسه مفيش بيانات':'ابدأ بإضافة أول موظف';
 }
 let queue=Promise.resolve();
 function save(id,data){
@@ -138,14 +144,16 @@ function save(id,data){
     .then(()=>status.textContent='اتحفظ')
     .catch(()=>status.textContent='متحفظش. ممكن تكون مش مسموح لك بالتعديل، أو النت فاصل.');
 }
-const addEmp=()=>{
-  const name=$('name').value.trim();
+const addEmp=(field,board)=>{
+  const name=$(field).value.trim();
   if(!ready||!name)return;
   const id='e'+Date.now().toString(36);
-  emps[id]={name,pct:{}};$('name').value='';status.textContent='';
+  emps[id]={name,board,pct:{}};$(field).value='';status.textContent='';
   save(id,emps[id]);render();
 };
-$('add').onclick=addEmp;$('name').onkeydown=e=>{if(e.key==='Enter')addEmp()};
+for(const [btn,field,board] of [['add','name','top'],['add2','name2','today']]){
+  $(btn).onclick=()=>addEmp(field,board);$(field).onkeydown=e=>{if(e.key==='Enter')addEmp(field,board)};
+}
 $('month').onchange=render;
 
 let news={},newsCol=null,delNews=null;
