@@ -68,6 +68,13 @@ h1[dir=ltr]{text-align:center;font-size:clamp(2.3rem,12vw,3.6rem);margin:.5rem 0
 @media(prefers-reduced-motion:reduce){.urgent{animation:none}}
 .grand{font-size:2rem}
 .mid{text-align:center;margin:1rem 0 .4rem;font-size:1.2rem}
+main{padding-top:.4rem}
+h1[dir=ltr]{margin:0;line-height:1.2}
+nav{margin:.6rem 0 1.2rem;padding:.6rem;border-radius:18px;background:linear-gradient(135deg,#0d0d0d 30%,#6e0b12);box-shadow:0 8px 20px #0004}
+nav button,nav button[data-tab=s3]{background:#ffffff1f;color:#fff;border:1.5px solid #f2c14eb3}
+nav button[aria-pressed=true],nav button[data-tab=s3][aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+nav button[data-tab=s3] .urgent{color:#ff5a4d}
+nav button[data-tab=s3][aria-pressed=true] .urgent{color:#d32020}
 </style>
 </head>
 <body class="ro">
