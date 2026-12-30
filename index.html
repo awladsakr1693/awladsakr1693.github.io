@@ -38,8 +38,9 @@ nav button[aria-pressed=true]{background:var(--brand);color:var(--on);border-col
 .p1{order:2}.p1 .medal{font-size:3rem}.p1 .block{height:9rem;font-size:2.3rem;background:linear-gradient(#ffd75a,#f2b705)}
 .p2{order:1}.p2 .block{height:6.5rem;background:linear-gradient(#eef1f4,#b9c3cc)}
 .p3{order:3}.p3 .block{height:5rem;background:linear-gradient(#f0b98a,#c97b3f)}
-nav button[data-tab=s3]{color:#d32020;border-color:#d32020;font-weight:700}
-nav button[data-tab=s3][aria-pressed=true]{background:#d32020;color:#fff}
+nav button[data-tab=s3]{font-weight:700}
+nav button[data-tab=s3] .urgent{color:#d32020}
+nav button[data-tab=s3][aria-pressed=true] .urgent{color:var(--on)}
 body.ro .row:not(.keep),body.ro .link:not(#loginBtn){display:none}
 .badge{display:inline-block;min-width:1.5rem;margin-inline-start:.35rem;padding:0 .35rem;border-radius:1rem;background:#d32020;color:#fff;font-size:.8rem;line-height:1.5rem}
 nav button[aria-pressed=true] .badge{background:#fff;color:#d32020}
@@ -74,7 +75,7 @@ h1[dir=ltr]{text-align:center;font-size:clamp(2.3rem,12vw,3.6rem);margin:.5rem 0
 <div class="top"><button id="loginBtn">Admin Login</button></div>
 <div id="loginBox" hidden><div class="row keep"><input id="email" type="email" placeholder="الإيميل"></div><div class="row keep"><input id="pass" type="password" placeholder="الباسورد"><button class="go" id="signIn">دخول</button></div></div>
 <h1 dir="ltr">Awlad Sakr Store</h1>
-<nav><button data-tab="s1" aria-pressed="true">أشطر ناس 👑</button><button data-tab="s2" aria-pressed="false">وصلت لفين النهارده 🤔</button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم ⭐</button><button data-tab="s6" aria-pressed="false">جدول الشهر 🗓️</button><button data-tab="s7" aria-pressed="false">SRs</button></nav>
+<nav><button data-tab="s1" aria-pressed="true">أشطر ناس 👑</button><button data-tab="s2" aria-pressed="false">وصلت لفين 🤔</button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم ⭐</button><button data-tab="s6" aria-pressed="false">جدول الشهر 🗓️</button><button data-tab="s7" aria-pressed="false">SRs</button><button data-tab="s8" aria-pressed="false">SKU</button></nav>
 <section id="s1">
 <div class="row keep"><label for="month">الشهر</label><input id="month" type="month"></div>
 <div id="podium"></div>
@@ -86,7 +87,6 @@ h1[dir=ltr]{text-align:center;font-size:clamp(2.3rem,12vw,3.6rem);margin:.5rem 0
 <section id="s3" hidden><div class="row"><textarea id="newsText" placeholder="اكتب خبر جديد" maxlength="1000" rows="2"></textarea></div><div class="row"><input id="newsImg" type="file" accept="image/*"><button class="go" id="newsAdd">انشر</button></div><ol id="news"></ol></section>
 <section id="s4" hidden><div class="row"><textarea id="instText" placeholder="اكتب بوست جديد" maxlength="1000" rows="2"></textarea></div><div class="row"><input id="instImg" type="file" accept="image/*"><button class="go" id="instAdd">انشر</button></div><ol id="inst"></ol></section>
 <section id="s5" hidden><h2 class="grand">نجم الشهر حتى الآن</h2><div id="champ"></div>
-<h3 class="mid">أعلى ريكورد</h3><div id="record"></div>
 <h2 class="grand">نجم اليوم</h2>
 <div class="row"><input id="stName" placeholder="اسم الموظف" maxlength="60"><input id="stNum" inputmode="numeric" placeholder="عدد الخطوط"></div>
 <div class="row"><label for="stDate">التاريخ</label><input id="stDate" type="date"></div>
@@ -94,7 +94,8 @@ h1[dir=ltr]{text-align:center;font-size:clamp(2.3rem,12vw,3.6rem);margin:.5rem 0
 <div class="row keep"><label for="stMonth">الشهر</label><input id="stMonth" type="month"></div>
 <ol id="stars"></ol></section>
 <section id="s6" hidden><div class="row"><input id="tbImg" type="file" accept="image/*" multiple><button class="go" id="tbAdd">ارفع الجدول</button></div><ol id="tables"></ol></section>
-<section id="s7" hidden><div class="row"><textarea id="srWhen" placeholder="بنستخدمها امتى؟" maxlength="2000" rows="3"></textarea></div><div class="row"><textarea id="srCode" placeholder="SR" maxlength="2000" rows="3" dir="auto"></textarea></div><div class="row"><button class="go" id="srAdd">انشر</button></div><ol id="srs"></ol></section>
+<section id="s7" hidden><div class="row keep"><input id="srFind" type="search" placeholder="Search 🔍"></div><div class="row"><textarea id="srWhen" placeholder="بنستخدمها امتى؟" maxlength="2000" rows="3"></textarea></div><div class="row"><textarea id="srCode" placeholder="SR" maxlength="2000" rows="3" dir="auto"></textarea></div><div class="row"><button class="go" id="srAdd">انشر</button></div><ol id="srs"></ol></section>
+<section id="s8" hidden><div class="row keep"><input id="skuFind" type="search" placeholder="Search SKU 🔍"></div><div class="row"><textarea id="skuWhat" placeholder="بيعمل ايه؟" maxlength="2000" rows="3"></textarea></div><div class="row"><input id="skuCode" placeholder="SKU" maxlength="200" dir="auto"><button class="go" id="skuAdd">انشر</button></div><ol id="skus"></ol></section>
 <small id="status">جاري التحميل…</small>
 </main>
 <script type="module">
@@ -250,14 +251,11 @@ function renderStars(){
   }));
   if(!ids.length)$('stars').append(el('li','mute','لسه مفيش أرقام للشهر ده'));
   let best=null;for(const id of [...ids].reverse())if(!best||stars[id].n>best.n)best=stars[id];
-  $('champ').replaceChildren();$('record').replaceChildren();
+  $('champ').replaceChildren();
   if(best){
     const c=el('div','champ');
-    c.append(el('div','champName','👑 '+best.name));
+    c.append(el('div','champName','👑 '+best.name),el('div','champName',best.n+' خط'),el('div','','يوم '+show(best.date)));
     $('champ').append(c);
-    const r=el('div','champ');
-    r.append(el('div','champName',best.n+' خط'),el('div','',show(best.date)));
-    $('record').append(r);
   }
 }
 function renderNews(){
@@ -298,20 +296,35 @@ function watchStars(){
   stopStars=onSnapshot(query(collection(fs,'stars'),where('date','>=',m+'-01'),where('date','<=',m+'-31')),s=>{stars=docs(s);renderStars()},loadFail);
 }
 $('stMonth').onchange=watchStars;
-let tables={},srs={};
+let tables={},srs={},skus={};
+const norm=t=>String(t).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+function cards(box,data,find,first,a,second,b,key,empty){
+  const q=norm($(find).value.trim());
+  const ids=Object.keys(data).filter(id=>norm(data[id][a]+' '+data[id][b]).includes(q)).sort((x,y)=>data[y].at-data[x].at);
+  $(box).replaceChildren(...ids.map(id=>{
+    const li=el('li'),code=el('div','text',data[id][b]);code.dir='auto';
+    li.append(el('small','',first),el('div','text',data[id][a]),el('small','',second),code,delButton(key+id,()=>deleteDoc(doc(fs,'stars',id))));
+    return li;
+  }));
+  if(!ids.length)$(box).append(el('li','mute',q?'مفيش نتيجة':empty));
+}
 function renderExtras(){
   const order=o=>Object.keys(o).sort((a,b)=>o[a].at-o[b].at);
   $('tables').replaceChildren(...order(tables).map(id=>{
     const li=el('li');li.append(picture(tables[id].img),delButton('tb'+id,()=>deleteDoc(doc(fs,'stars',id))));return li;
   }));
   if(!Object.keys(tables).length)$('tables').append(el('li','mute','لسه مفيش جداول'));
-  $('srs').replaceChildren(...order(srs).reverse().map(id=>{
-    const p=srs[id],li=el('li'),code=el('div','text',p.sr);code.dir='auto';
-    li.append(el('small','','بنستخدمها امتى؟'),el('div','text',p.when),el('small','','SR'),code,delButton('sr'+id,()=>deleteDoc(doc(fs,'stars',id))));
-    return li;
-  }));
-  if(!Object.keys(srs).length)$('srs').append(el('li','mute','لسه مفيش SRs'));
+  cards('srs',srs,'srFind','بنستخدمها امتى؟','when','SR','sr','sr','لسه مفيش SRs');
+  cards('skus',skus,'skuFind','بيعمل ايه؟','what','SKU','sku','sku','لسه مفيش SKU');
 }
+$('srFind').oninput=$('skuFind').oninput=()=>renderExtras();
+$('skuAdd').onclick=async()=>{
+  const what=$('skuWhat').value.trim(),sku=$('skuCode').value.trim(),at=Date.now();
+  if(!what||!sku){say('اكتب الخانتين');return}
+  $('skuAdd').disabled=true;
+  try{await setDoc(doc(fs,'stars','k'+at),{kind:'sku',what,sku,at});$('skuWhat').value='';$('skuCode').value='';say('اتحفظ')}catch(e){failSave()}
+  $('skuAdd').disabled=false;
+};
 $('tbAdd').onclick=async()=>{
   const files=[...$('tbImg').files];
   if(!files.length){say('اختار صورة الجدول');return}
@@ -346,6 +359,7 @@ watchStars();
 const kind=k=>query(collection(fs,'stars'),where('kind','==',k));
 onSnapshot(kind('table'),s=>{tables=docs(s);renderExtras()},loadFail);
 onSnapshot(kind('sr'),s=>{srs=docs(s);renderExtras()},loadFail);
+onSnapshot(kind('sku'),s=>{skus=docs(s);renderExtras()},loadFail);
 onSnapshot(collection(fs,'emps'),s=>{
   emps={};s.docs.forEach(d=>emps[d.id]=d.data());
   if(!s.metadata.fromCache){ready=true;if(/^(جاري|التحميل)/.test(status.textContent))status.textContent=''}
