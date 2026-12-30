@@ -75,6 +75,9 @@ nav button,nav button[data-tab=s3]{background:#ffffff1f;color:#fff;border:1.5px 
 nav button[aria-pressed=true],nav button[data-tab=s3][aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
 nav button[data-tab=s3] .urgent{color:#ff5a4d}
 nav button[data-tab=s3][aria-pressed=true] .urgent{color:#d32020}
+.grand{background:none;color:#d32020;animation:calm 4s ease-in-out infinite alternate}
+@keyframes calm{from{transform:translateY(2px);filter:drop-shadow(0 0 0 #f2b70500)}to{transform:translateY(-2px);filter:drop-shadow(0 0 8px #f2b705cc)}}
+@media(prefers-reduced-motion:reduce){.grand{animation:none}}
 </style>
 </head>
 <body class="ro">
