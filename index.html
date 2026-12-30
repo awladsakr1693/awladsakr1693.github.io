@@ -83,6 +83,26 @@ nav button[data-tab=s3][aria-pressed=true] .urgent{color:#d32020}
 @keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @keyframes draw{from{width:0;opacity:0}to{width:5rem;opacity:1}}
 @media(prefers-reduced-motion:reduce){.grand,.grand::after{animation:none}}
+#podium{padding:1.5rem .6rem 0;border-radius:20px;background:radial-gradient(circle at 50% 0,#4a1016,#0d0d0d 70%);box-shadow:0 10px 24px #0005;color:#fff;border-bottom:4px solid #f2b705}
+.step{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+.step.p2{animation-delay:.15s}.step.p3{animation-delay:.3s}.step.p1{animation-delay:.45s}
+.block{box-shadow:inset 0 2px 0 #fff8,0 0 18px #f2b70533;position:relative;overflow:hidden}
+.p1 .block{box-shadow:inset 0 2px 0 #fff,0 0 30px #f2b70588}
+.p1 .block::after{content:'';position:absolute;top:0;bottom:0;width:45%;left:-60%;background:linear-gradient(100deg,transparent,#ffffffb3,transparent);animation:sweep 3.5s 1.4s ease-in-out infinite}
+.p1 .medal{animation:float 2.5s ease-in-out infinite alternate}
+#list li{background:linear-gradient(135deg,#1b1b1b,#2e0d12);color:#fff;border:1px solid #f2b70566;box-shadow:0 6px 14px #0003;animation:slide .6s ease both}
+#list li:nth-child(2){animation-delay:.1s}#list li:nth-child(3){animation-delay:.2s}#list li:nth-child(n+4){animation-delay:.3s}
+#list li.first{border:2px solid #f2b705;box-shadow:0 0 18px #f2b70566}
+#list .head{font-size:1.1rem}#list .head span:last-child{color:#ffd75a;font:1.4rem Lalezar,Cairo,sans-serif}
+#list .bar{background:#ffffff1f;margin:.3rem 0}
+#list .bar i,#list .first .bar i{background:linear-gradient(90deg,#d32020,#ffd75a);animation:grow 1.2s .3s ease both}
+#list .link{color:#d9c9a3}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+@keyframes sweep{0%{left:-60%}45%,100%{left:130%}}
+@keyframes float{to{transform:translateY(-6px)}}
+@keyframes slide{from{opacity:0;transform:translateY(18px)}}
+@keyframes grow{from{width:0}}
+@media(prefers-reduced-motion:reduce){.step,.p1 .medal,.p1 .block::after,#list li,#list .bar i{animation:none}}
 </style>
 </head>
 <body class="ro">
