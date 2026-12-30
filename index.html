@@ -48,6 +48,19 @@ nav button[aria-pressed=true] .badge{background:#fff;color:#d32020}
 h1[dir=ltr]{text-align:right;background:linear-gradient(110deg,#d32020 35%,#ff5a4d 44%,#ffd9d4 50%,#ff5a4d 56%,#d32020 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
 @keyframes shine{from{background-position:100% 0}to{background-position:-66% 0}}
 @media(prefers-reduced-motion:reduce){h1[dir=ltr]{animation:none}}
+nav{flex-wrap:wrap}nav button{flex:1 1 30%}
+textarea{font:inherit;flex:1;border-radius:8px;border:1px solid var(--line);padding:.45rem .7rem;background:var(--card);color:var(--ink)}
+.photo{display:block;max-width:100%;border-radius:10px;margin:.5rem auto}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.row.keep small{flex:1}
+.like.on{background:#1877f2;border-color:#1877f2;color:#fff;font-weight:700}
+.fire{display:inline-block;animation:fire .7s ease-in-out infinite alternate}
+@keyframes fire{from{transform:scale(1) rotate(-7deg)}to{transform:scale(1.35) rotate(7deg)}}
+.grand{font:3rem/1.5 Lalezar,Cairo,sans-serif;text-align:center;margin:.5rem 0;background:linear-gradient(110deg,#a87400 35%,#f2b705 44%,#fff3b0 50%,#f2b705 56%,#a87400 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite,pulse 1.6s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.07)}}
+.champ{text-align:center;border:3px solid #f2b705;border-radius:16px;background:var(--card);padding:1rem}
+.champName{font:2rem/1.6 Lalezar,Cairo,sans-serif}
+@media(prefers-reduced-motion:reduce){.fire,.grand{animation:none}}
 </style>
 </head>
 <body class="ro">
@@ -55,7 +68,7 @@ h1[dir=ltr]{text-align:right;background:linear-gradient(110deg,#d32020 35%,#ff5a
 <div class="top"><button id="loginBtn">Admin Login</button></div>
 <div id="loginBox" hidden><div class="row keep"><input id="email" type="email" placeholder="الإيميل"></div><div class="row keep"><input id="pass" type="password" placeholder="الباسورد"><button class="go" id="signIn">دخول</button></div></div>
 <h1 dir="ltr">Awlad Sakr Store</h1>
-<nav><button data-tab="s1" aria-pressed="true">أشطر ناس</button><button data-tab="s2" aria-pressed="false">وصلت لفين النهارده</button><button data-tab="s3" aria-pressed="false">عاجل</button></nav>
+<nav><button data-tab="s1" aria-pressed="true">أشطر ناس</button><button data-tab="s2" aria-pressed="false">وصلت لفين النهارده</button><button data-tab="s3" aria-pressed="false">عاجل</button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم ⭐</button></nav>
 <section id="s1">
 <div class="row keep"><label for="month">الشهر</label><input id="month" type="month"></div>
 <div id="podium"></div>
@@ -64,12 +77,20 @@ h1[dir=ltr]{text-align:right;background:linear-gradient(110deg,#d32020 35%,#ff5a
 <div class="row"><input id="name" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add">ضيف موظف</button></div>
 </section>
 <section id="s2" hidden><ol id="today"></ol><div id="trash2"></div><div class="row"><input id="name2" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add2">ضيف موظف</button></div></section>
-<section id="s3" hidden><div class="row"><input id="newsText" placeholder="اكتب خبر جديد" maxlength="500"><button class="go" id="newsAdd">انشر الخبر</button></div><ol id="news"></ol></section>
+<section id="s3" hidden><div class="row"><textarea id="newsText" placeholder="اكتب خبر جديد" maxlength="1000" rows="2"></textarea></div><div class="row"><input id="newsImg" type="file" accept="image/*"><button class="go" id="newsAdd">انشر</button></div><ol id="news"></ol></section>
+<section id="s4" hidden><div class="row"><textarea id="instText" placeholder="اكتب بوست جديد" maxlength="1000" rows="2"></textarea></div><div class="row"><input id="instImg" type="file" accept="image/*"><button class="go" id="instAdd">انشر</button></div><ol id="inst"></ol></section>
+<section id="s5" hidden><h2 class="grand">نجم اليوم</h2>
+<div class="row"><input id="stName" placeholder="اسم الموظف" maxlength="60"><input id="stNum" inputmode="numeric" placeholder="عدد الخطوط"></div>
+<div class="row"><label for="stDate">التاريخ</label><input id="stDate" type="date"></div>
+<div class="row"><input id="stImg" type="file" accept="image/*"><button class="go" id="stAdd">سجّل</button></div>
+<div class="row keep"><label for="stMonth">الشهر</label><input id="stMonth" type="month"></div>
+<ol id="stars"></ol>
+<h2 class="grand">نجم الشهر حتى الآن</h2><div id="champ"></div></section>
 <small id="status">جاري التحميل…</small>
 </main>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{initializeFirestore,collection,doc,setDoc,deleteDoc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{initializeFirestore,collection,doc,setDoc,deleteDoc,onSnapshot,query,orderBy,limit,where}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 (async()=>{
 const $=id=>document.getElementById(id), list=$('list'), status=$('status');
@@ -156,8 +177,50 @@ for(const [btn,field,board] of [['add','name','top'],['add2','name2','today']]){
 }
 $('month').onchange=render;
 
-let news={},newsCol=null,delNews=null;
-let seenMem=0;
+let news={},inst={},stars={},likes={},seenMem=0,confirmDel=null,stopStars=null;
+const say=t=>status.textContent=t;
+const failSave=()=>say('متحفظش. اتأكد من قواعد Firestore والنت.');
+let device;try{device=localStorage.getItem('device')}catch(e){}
+if(!device){device=Math.random().toString(36).slice(2,12);try{localStorage.setItem('device',device)}catch(e){}}
+
+async function shrink(file,max){
+  const url=URL.createObjectURL(file),img=new Image();img.src=url;await img.decode();
+  let size=max,q=.75,out;
+  do{
+    const k=Math.min(1,size/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    out=c.toDataURL('image/jpeg',q);size*=.8;
+  }while(out.length>600000);
+  URL.revokeObjectURL(url);return out;
+}
+function delButton(key,run){
+  const b=el('button','link',confirmDel===key?'اضغط تاني للمسح':'مسح');
+  b.onclick=()=>{
+    if(confirmDel!==key){confirmDel=key;renderNews();setTimeout(()=>{if(confirmDel===key){confirmDel=null;renderNews()}},4000);return}
+    confirmDel=null;run().catch(failSave);
+  };
+  return b;
+}
+function picture(src){const i=el('img','photo');i.src=src;i.alt='';return i}
+function likeButton(post){
+  const mine=post+'_'+device,on=!!likes[mine];
+  const n=Object.values(likes).filter(l=>l.p===post).length;
+  const b=el('button',on?'like on':'like','👍 Like '+(n||''));
+  b.onclick=()=>(likes[mine]?deleteDoc(doc(fs,'likes',mine)):setDoc(doc(fs,'likes',mine),{p:post})).catch(()=>say('اللايك متسجلش'));
+  return b;
+}
+function feed(box,data,col,empty){
+  const ids=Object.keys(data).sort((a,b)=>data[b].at-data[a].at);
+  $(box).replaceChildren(...ids.map(id=>{
+    const p=data[id],li=el('li'),foot=el('div','row keep');
+    if(p.text)li.append(el('div','text',p.text));
+    if(p.img)li.append(picture(p.img));
+    foot.append(likeButton(id),el('small','',new Date(p.at).toLocaleDateString('en-GB')),delButton(col+id,()=>deleteDoc(doc(fs,col,id))));
+    li.append(foot);return li;
+  }));
+  if(!ids.length)$(box).append(el('li','mute',empty));
+}
 function badge(){
   let seen=seenMem;try{seen=Math.max(seen,+localStorage.getItem('seen')||0)}catch(e){}
   const all=Object.values(news);
@@ -166,29 +229,64 @@ function badge(){
   b.textContent='عاجل';
   if(n)b.append(el('span','badge',String(n)));
 }
-function renderNews(){
-  badge();
-  const ids=Object.keys(news).sort((a,b)=>news[b].at-news[a].at);
-  $('news').replaceChildren(...ids.map(id=>{
-    const li=el('li'),b=el('button','link',delNews===id?'اضغط تاني للمسح':'مسح');
-    b.onclick=()=>{if(delNews!==id){delNews=id;renderNews();return}delNews=null;delete news[id];saveNews(id,null)};
-    li.append(el('div','',news[id].text),el('small','',new Date(news[id].at).toLocaleDateString('en-GB')+' '),b);
+function renderStars(){
+  const ids=Object.keys(stars).sort((a,b)=>stars[a].date.localeCompare(stars[b].date)||stars[a].at-stars[b].at);
+  const show=d=>d.split('-').reverse().join('/');
+  $('stars').replaceChildren(...ids.map(id=>{
+    const r=stars[id],li=el('li'),h=el('div','head');
+    h.append(el('span','',r.name),el('span','',r.n+' خط'));
+    li.append(el('small','',show(r.date)),h);
+    if(r.img)li.append(picture(r.img));
+    li.append(delButton('stars'+id,()=>deleteDoc(doc(fs,'stars',id))));
     return li;
   }));
-  if(!ids.length)$('news').append(el('li','mute','لسه مفيش أخبار'));
+  if(!ids.length)$('stars').append(el('li','mute','لسه مفيش أرقام للشهر ده'));
+  let best=null;for(const id of ids)if(!best||stars[id].n>best.n)best=stars[id];
+  $('champ').replaceChildren();
+  if(best){
+    const c=el('div','champ');
+    if(best.img)c.append(picture(best.img));
+    c.append(el('div','champName','👑 '+best.name),el('div','',best.n+' خط يوم '+show(best.date)));
+    $('champ').append(c);
+  }
 }
-function saveNews(id,data){
-  renderNews();
-  if(!newsCol){try{localStorage.setItem('news',JSON.stringify(news))}catch(e){}return}
-  (data?newsCol.doc(id).set(data):newsCol.doc(id).delete()).then(()=>status.textContent='اتحفظ').catch(()=>status.textContent='متحفظش. ممكن تكون مش مسموح لك بالتعديل، أو النت فاصل.');
+function renderNews(){
+  badge();
+  feed('news',news,'news','لسه مفيش أخبار');
+  feed('inst',inst,'inst','لسه مفيش بوستات');
+  renderStars();
 }
-const addNews=()=>{
-  const text=$('newsText').value.trim();
-  if(!ready||!text)return;
-  const id='n'+Date.now().toString(36);
-  news[id]={text,at:Date.now()};$('newsText').value='';saveNews(id,news[id]);
+async function publish(col,data,fileId,max){
+  const file=$(fileId).files[0];
+  if(file){say('جاري رفع الصورة…');try{data.img=await shrink(file,max)}catch(e){say('الصورة دي مش مدعومة');return false}}
+  const id=col[0]+Date.now().toString(36);
+  try{await setDoc(doc(fs,col,id),data);say('اتحفظ');return true}catch(e){failSave();return false}
+}
+for(const col of ['news','inst'])$(col+'Add').onclick=async()=>{
+  const text=$(col+'Text').value.trim(),btn=$(col+'Add');
+  if(!text&&!$(col+'Img').files[0]){say('اكتب كلام أو اختار صورة');return}
+  btn.disabled=true;
+  if(await publish(col,{text,at:Date.now()},col+'Img',900)){$(col+'Text').value='';$(col+'Img').value=''}
+  btn.disabled=false;
 };
-$('newsAdd').onclick=addNews;$('newsText').onkeydown=e=>{if(e.key==='Enter')addNews()};
+$('stDate').value=thisMonth+'-'+String(now.getDate()).padStart(2,'0');$('stMonth').value=thisMonth;
+$('stAdd').onclick=async()=>{
+  const name=$('stName').value.trim(),date=$('stDate').value;
+  const n=Number($('stNum').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  if(!name||!date||!$('stNum').value.trim()||!Number.isInteger(n)||n<0){say('اكتب الاسم وعدد الخطوط والتاريخ');return}
+  $('stAdd').disabled=true;
+  if(await publish('stars',{name,n,date,at:Date.now()},'stImg',600)){$('stName').value='';$('stNum').value='';$('stImg').value=''}
+  $('stAdd').disabled=false;
+};
+const docs=s=>Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
+const loadFail=()=>say('مقدرناش نحمّل البيانات. اتأكد من قواعد Firestore.');
+const latest=col=>query(collection(fs,col),orderBy('at','desc'),limit(30));
+function watchStars(){
+  if(stopStars)stopStars();
+  const m=$('stMonth').value||thisMonth;
+  stopStars=onSnapshot(query(collection(fs,'stars'),where('date','>=',m+'-01'),where('date','<=',m+'-31')),s=>{stars=docs(s);renderStars()},loadFail);
+}
+$('stMonth').onchange=watchStars;
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>{x.setAttribute('aria-pressed',x===b);$(x.dataset.tab).hidden=x!==b});
   render();renderNews();
@@ -197,9 +295,12 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
 const fb=initializeApp({apiKey:"AIzaSyCVPrTO8FpFT_qUUeAcG3QmpJ_YZAJ7GjA",authDomain:"awlad-sakr-store.firebaseapp.com",projectId:"awlad-sakr-store",appId:"1:16150731752:web:d0b2d5a9c1ad695900225d"});
 const fs=initializeFirestore(fb,{experimentalForceLongPolling:true}),auth=getAuth(fb);
 const wrap=name=>({doc:id=>({set:d=>setDoc(doc(fs,name,id),d),delete:()=>deleteDoc(doc(fs,name,id))})});
-col=wrap('emps');newsCol=wrap('news');
+col=wrap('emps');
 const fail=()=>status.textContent='مقدرناش نحمّل البيانات. اتأكد من النت ومن قواعد Firestore.';
-onSnapshot(collection(fs,'news'),s=>{news={};s.docs.forEach(d=>news[d.id]=d.data());renderNews()},fail);
+onSnapshot(latest('news'),s=>{news=docs(s);renderNews()},loadFail);
+onSnapshot(latest('inst'),s=>{inst=docs(s);renderNews()},loadFail);
+onSnapshot(collection(fs,'likes'),s=>{likes=docs(s);renderNews()},loadFail);
+watchStars();
 onSnapshot(collection(fs,'emps'),s=>{
   emps={};s.docs.forEach(d=>emps[d.id]=d.data());
   if(!s.metadata.fromCache){ready=true;if(/^(جاري|التحميل)/.test(status.textContent))status.textContent=''}
