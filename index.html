@@ -56,11 +56,15 @@ textarea{font:inherit;flex:1;border-radius:8px;border:1px solid var(--line);padd
 .like.on{background:#1877f2;border-color:#1877f2;color:#fff;font-weight:700}
 .fire{display:inline-block;animation:fire .7s ease-in-out infinite alternate}
 @keyframes fire{from{transform:scale(1) rotate(-7deg)}to{transform:scale(1.35) rotate(7deg)}}
-.grand{font:3rem/1.5 Lalezar,Cairo,sans-serif;text-align:center;margin:.5rem 0;background:linear-gradient(110deg,#a87400 35%,#f2b705 44%,#fff3b0 50%,#f2b705 56%,#a87400 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite,pulse 1.6s ease-in-out infinite alternate}
+.grand{font:3rem/1.5 Lalezar,Cairo,sans-serif;text-align:center;margin:.5rem 0;background:linear-gradient(110deg,#d32020 35%,#f2b705 44%,#fff3b0 50%,#f2b705 56%,#d32020 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite,pulse 1.6s ease-in-out infinite alternate}
 @keyframes pulse{to{transform:scale(1.07)}}
 .champ{text-align:center;border:3px solid #f2b705;border-radius:16px;background:var(--card);padding:1rem}
 .champName{font:2rem/1.6 Lalezar,Cairo,sans-serif}
 @media(prefers-reduced-motion:reduce){.fire,.grand{animation:none}}
+h1[dir=ltr]{text-align:center;font-size:clamp(2.3rem,12vw,3.6rem);margin:.5rem 0}
+.urgent{display:inline-block;font-weight:700;font-size:1.15rem;animation:urgent .8s ease-in-out infinite alternate}
+@keyframes urgent{from{transform:scale(1);opacity:.65}to{transform:scale(1.2);opacity:1}}
+@media(prefers-reduced-motion:reduce){.urgent{animation:none}}
 </style>
 </head>
 <body class="ro">
@@ -68,7 +72,7 @@ textarea{font:inherit;flex:1;border-radius:8px;border:1px solid var(--line);padd
 <div class="top"><button id="loginBtn">Admin Login</button></div>
 <div id="loginBox" hidden><div class="row keep"><input id="email" type="email" placeholder="الإيميل"></div><div class="row keep"><input id="pass" type="password" placeholder="الباسورد"><button class="go" id="signIn">دخول</button></div></div>
 <h1 dir="ltr">Awlad Sakr Store</h1>
-<nav><button data-tab="s1" aria-pressed="true">أشطر ناس</button><button data-tab="s2" aria-pressed="false">وصلت لفين النهارده</button><button data-tab="s3" aria-pressed="false">عاجل</button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم ⭐</button></nav>
+<nav><button data-tab="s1" aria-pressed="true">أشطر ناس 👑</button><button data-tab="s2" aria-pressed="false">وصلت لفين النهارده 🤔</button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم ⭐</button></nav>
 <section id="s1">
 <div class="row keep"><label for="month">الشهر</label><input id="month" type="month"></div>
 <div id="podium"></div>
@@ -82,7 +86,7 @@ textarea{font:inherit;flex:1;border-radius:8px;border:1px solid var(--line);padd
 <section id="s5" hidden><h2 class="grand">نجم اليوم</h2>
 <div class="row"><input id="stName" placeholder="اسم الموظف" maxlength="60"><input id="stNum" inputmode="numeric" placeholder="عدد الخطوط"></div>
 <div class="row"><label for="stDate">التاريخ</label><input id="stDate" type="date"></div>
-<div class="row"><input id="stImg" type="file" accept="image/*"><button class="go" id="stAdd">سجّل</button></div>
+<div class="row"><button class="go" id="stAdd">سجّل</button></div>
 <div class="row keep"><label for="stMonth">الشهر</label><input id="stMonth" type="month"></div>
 <ol id="stars"></ol>
 <h2 class="grand">نجم الشهر حتى الآن</h2><div id="champ"></div></section>
@@ -226,7 +230,7 @@ function badge(){
   const all=Object.values(news);
   if(!$('s3').hidden&&all.length){seen=seenMem=Math.max(seen,...all.map(x=>x.at));try{localStorage.setItem('seen',seen)}catch(e){}}
   const n=all.filter(x=>x.at>seen).length,b=document.querySelector('[data-tab=s3]');
-  b.textContent='عاجل';
+  b.replaceChildren(el('span','urgent','عاجل'));
   if(n)b.append(el('span','badge',String(n)));
 }
 function renderStars(){
@@ -236,7 +240,6 @@ function renderStars(){
     const r=stars[id],li=el('li'),h=el('div','head');
     h.append(el('span','',r.name),el('span','',r.n+' خط'));
     li.append(el('small','',show(r.date)),h);
-    if(r.img)li.append(picture(r.img));
     li.append(delButton('stars'+id,()=>deleteDoc(doc(fs,'stars',id))));
     return li;
   }));
@@ -245,7 +248,6 @@ function renderStars(){
   $('champ').replaceChildren();
   if(best){
     const c=el('div','champ');
-    if(best.img)c.append(picture(best.img));
     c.append(el('div','champName','👑 '+best.name),el('div','',best.n+' خط يوم '+show(best.date)));
     $('champ').append(c);
   }
@@ -257,7 +259,7 @@ function renderNews(){
   renderStars();
 }
 async function publish(col,data,fileId,max){
-  const file=$(fileId).files[0];
+  const file=fileId&&$(fileId).files[0];
   if(file){say('جاري رفع الصورة…');try{data.img=await shrink(file,max)}catch(e){say('الصورة دي مش مدعومة');return false}}
   const id=col[0]+Date.now().toString(36);
   try{await setDoc(doc(fs,col,id),data);say('اتحفظ');return true}catch(e){failSave();return false}
@@ -275,7 +277,7 @@ $('stAdd').onclick=async()=>{
   const n=Number($('stNum').value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
   if(!name||!date||!$('stNum').value.trim()||!Number.isInteger(n)||n<0){say('اكتب الاسم وعدد الخطوط والتاريخ');return}
   $('stAdd').disabled=true;
-  if(await publish('stars',{name,n,date,at:Date.now()},'stImg',600)){$('stName').value='';$('stNum').value='';$('stImg').value=''}
+  if(await publish('stars',{name,n,date,at:Date.now()})){$('stName').value='';$('stNum').value=''}
   $('stAdd').disabled=false;
 };
 const docs=s=>Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));
