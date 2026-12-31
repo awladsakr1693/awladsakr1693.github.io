@@ -105,6 +105,13 @@ nav button[data-tab=s3][aria-pressed=true] .urgent{color:#d32020}
 @media(prefers-reduced-motion:reduce){.step,.p1 .medal,.p1 .block::after,#list li,#list .bar i{animation:none}}
 .top3{text-align:center;margin:1rem 0 .6rem;font:2rem/1.4 Lalezar,Cairo,sans-serif;letter-spacing:.04em;background:linear-gradient(110deg,#8a1016 25%,#d32020 40%,#f2b705 50%,#d32020 60%,#8a1016 75%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
 @media(prefers-reduced-motion:reduce){.top3{animation:none}}
+#today li.good{background:#d9f5df;border:2px solid #178a3a;color:#0d3d1c}
+#today li.bad{background:#fde0e0;border:2px solid #c62828;color:#5c0f0f}
+#today li.good .bar i{background:#178a3a}#today li.bad .bar i{background:#c62828}
+#today li.good .link,#today li.bad .link{color:inherit}
+#today li.top1{box-shadow:0 0 18px #f2b705aa}
+.topTag{display:inline-block;margin-inline-start:.4rem;padding:0 .6rem;border-radius:1rem;direction:ltr;font-size:.85rem;color:#3a2600;background:linear-gradient(110deg,#e0a800 35%,#fff8d0 50%,#e0a800 65%) 0 0/250% 100%;box-shadow:0 0 10px #f2b705;animation:shine 2.5s linear infinite}
+@media(prefers-reduced-motion:reduce){.topTag{animation:none}}
 </style>
 </head>
 <body class="ro">
@@ -112,7 +119,7 @@ nav button[data-tab=s3][aria-pressed=true] .urgent{color:#d32020}
 <div class="top"><button id="loginBtn">Admin Login</button></div>
 <div id="loginBox" hidden><div class="row keep"><input id="email" type="email" placeholder="الإيميل"></div><div class="row keep"><input id="pass" type="password" placeholder="الباسورد"><button class="go" id="signIn">دخول</button></div></div>
 <h1 dir="ltr">Awlad Sakr Store</h1>
-<nav><button data-tab="s1" aria-pressed="true">أشطر ناس 👑</button><button data-tab="s2" aria-pressed="false">وصلت لفين 🤔</button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم ⭐</button><button data-tab="s6" aria-pressed="false">جدول الشهر 🗓️</button><button data-tab="s7" aria-pressed="false">SRs</button><button data-tab="s8" aria-pressed="false">SKU</button></nav>
+<nav><button data-tab="s1" aria-pressed="true">أشطر ناس 👑</button><button data-tab="s5" aria-pressed="false">نجم اليوم ⭐</button><button data-tab="s2" aria-pressed="false">TNPS</button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s6" aria-pressed="false">جدول الشهر 🗓️</button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s8" aria-pressed="false">SKU</button><button data-tab="s7" aria-pressed="false">SRs</button></nav>
 <section id="s1">
 <div class="row keep"><label for="month">الشهر</label><input id="month" type="month"></div>
 <h2 class="top3" dir="ltr">✦ Top 3 Employees ✦</h2>
@@ -159,7 +166,7 @@ function makeRow(key,id,m){
   inp.inputMode='decimal';inp.placeholder='النسبة %';
   const set=()=>{
     const t=inp.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(/[%٪]/g,'').trim(),v=Number(t),e=emps[id];
-    if(!t||!isFinite(v)||v<0){status.textContent='اكتب نسبة صحيحة';return}
+    if(!t||!isFinite(v)||(v<0&&!key.startsWith('today'))){status.textContent='اكتب نسبة صحيحة';return}
     inp.value='';
     emps[id]={...e,pct:{...e.pct,[m()]:v}};save(id,emps[id]);render();
   };
@@ -181,6 +188,11 @@ function fill(box,m){
     r.tot.textContent=v==null?'لسه':fmt(v)+'%';
     r.fill.style.width=Math.min(100,v||0)+'%';
     r.li.className=best?'first':'';
+    if(box.id==='today'){
+      r.li.className=v==null?'':v>=70?'good':'bad';
+      r.nm.textContent=fmt(i+1)+'. '+emps[id].name;
+      if(i===0&&v!=null){r.li.className+=' top1';r.nm.append(el('span','crown',' 👑'),el('span','topTag','✨ Top 1'))}
+    }
     r.del.textContent=confirming===key?'اضغط تاني لمسح الموظف':'مسح الموظف';
     if(box.children[i]!==r.li)box.insertBefore(r.li,box.children[i]||null);
   });
