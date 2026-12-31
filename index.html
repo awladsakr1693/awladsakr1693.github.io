@@ -205,12 +205,26 @@ nav button[data-tab=s7]>span:first-child{font-size:1.25rem;line-height:1.15}
 .type{height:1.2rem;font-size:1rem;line-height:1.2}
 .swap{height:1.05rem}
 .swap i{font-size:.68rem;line-height:1.05rem;white-space:nowrap}
+#loginBox .go{direction:ltr}
+.favs button{flex:1}.favs button.on{background:var(--brand);color:var(--on);font-weight:700}
+.fav{display:block;margin:.5rem 0;font-size:.85rem;direction:ltr}.fav.on{background:#f2b705;border-color:#f2b705;color:#2b1d00;font-weight:700}
+.card{cursor:pointer;transition:border-color .25s,box-shadow .25s}
+#srs .card.sel,#skus .card.sel{border:2px solid #d32020;box-shadow:0 0 0 4px #d3202033,0 8px 20px #d3202044;animation:pick .45s ease}
+@keyframes pick{40%{transform:scale(1.035)}}
+#champ .champ,#stars li{position:relative;overflow:hidden;text-align:center;color:#fff;border:2px solid #f2b705;border-radius:20px;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff,#0000),radial-gradient(1px 1px at 28% 78%,#fff,#0000),radial-gradient(2px 2px at 84% 18%,#ffe9a8,#0000),radial-gradient(1px 1px at 68% 85%,#fff,#0000),radial-gradient(1.5px 1.5px at 92% 62%,#fff,#0000),radial-gradient(1px 1px at 45% 12%,#ffe9a8,#0000),radial-gradient(1.5px 1.5px at 7% 65%,#ffe9a8,#0000),radial-gradient(circle at 50% 0,#5a3d07,#140d02 70%);box-shadow:0 0 20px #f2b70566,inset 0 0 0 4px #140d02,inset 0 0 0 5px #f2b70577;padding:1.2rem .8rem}
+#champ .champ::before,#stars li::before{content:'✦ ★ ✦';display:block;color:#ffd75a;letter-spacing:.6em;text-shadow:0 0 10px #f2b705;animation:blink 2.4s ease-in-out infinite}
+#champ .champ::after,#stars li::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,#0000,#ffffff40,#0000);animation:sweep 4.5s ease-in-out infinite;pointer-events:none}
+#stars .head{display:block}
+#champ .champName:first-of-type,#champ .champ div:first-of-type,#stars .head span:first-child{display:block;font:2.1rem/1.6 Lalezar,Cairo,sans-serif;background:linear-gradient(110deg,#f2b705 30%,#fff7d1 50%,#f2b705 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+#champ .champ div:nth-of-type(2),#stars .head span:last-child{display:inline-block;margin:.3rem 0;padding:0 1.2rem;border-radius:2rem;background:linear-gradient(90deg,#8a1016,#d32020,#8a1016);font:1.4rem/1.8 Lalezar,Cairo,sans-serif}
+#stars li small{color:#e8cf8a}#stars li .link{color:#d9c9a3;position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.card.sel,#champ .champ::before,#champ .champ::after,#stars li::before,#stars li::after,#champ div,#stars span{animation:none!important}}
 </style>
 </head>
 <body class="ro">
 <main>
 <div class="top"><button id="loginBtn">Admin Login</button></div>
-<div id="loginBox" hidden><div class="row keep"><input id="email" type="text" autocapitalize="none" autocorrect="off" autocomplete="username" placeholder="User" dir="ltr"></div><div class="row keep"><input id="pass" type="password" placeholder="Password" dir="ltr"><button class="go" id="signIn">دخول</button></div></div>
+<div id="loginBox" hidden><div class="row keep"><input id="email" type="text" autocapitalize="none" autocorrect="off" autocomplete="username" placeholder="User" dir="ltr"></div><div class="row keep"><input id="pass" type="password" placeholder="Password" dir="ltr"><button class="go" id="signIn">Login</button></div></div>
 <header class="brand" dir="ltr"><h1 dir="ltr">Awlad Sakr ElBahr Store</h1><div class="by">By : Pola Fouad</div></header>
 <nav><button data-tab="s1" aria-pressed="true"><svg class="royal" viewBox="0 0 48 30" aria-hidden="true"><path d="M8 26L4 7l11 9 9-14 9 14 11-9-4 19z" fill="#f2b705"/><path d="M9 28h30" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="3" r="2.5" fill="#fff3b0"/><circle cx="44" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="20" r="3" fill="#d32020"/></svg><span class="gold">أشطر ناس</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم<span class="glit" aria-hidden="true"><i style="left:4%;top:62%;font-size:10px;animation-delay:0.71s">✦</i><i style="left:12%;top:4%;font-size:8px;animation-delay:1.48s">✦</i><i style="left:19%;top:4%;font-size:12px;animation-delay:1.05s">✦</i><i style="left:27%;top:8%;font-size:10px;animation-delay:0.07s">✦</i><i style="left:34%;top:74%;font-size:15px;animation-delay:0.13s">✦</i><i style="left:42%;top:4%;font-size:15px;animation-delay:0.11s">✦</i><i style="left:50%;top:8%;font-size:8px;animation-delay:1.71s">✦</i><i style="left:57%;top:8%;font-size:8px;animation-delay:1.04s">✦</i><i style="left:65%;top:74%;font-size:8px;animation-delay:1.76s">✦</i><i style="left:72%;top:4%;font-size:10px;animation-delay:0.52s">✦</i><i style="left:80%;top:14%;font-size:8px;animation-delay:1.03s">✦</i><i style="left:88%;top:38%;font-size:10px;animation-delay:0.19s">✦</i><i style="left:95%;top:38%;font-size:10px;animation-delay:0.67s">✦</i></span></button><button data-tab="s2" aria-pressed="false">TNPS <svg class="mob" viewBox="0 0 40 52" aria-hidden="true"><rect x="7" y="1" width="26" height="50" rx="6" fill="#15161a" stroke="#fff" stroke-width="1.6"/><path d="M16 5.5h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="20" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">010</text><circle cx="14" cy="39" r="5.5" fill="#22c55e"/><circle cx="26" cy="39" r="5.5" fill="#ef4444"/><path transform="translate(14 39)" d="M-3-2.2q-.3 3 2 4.600t4 1.400l.5-1.700-2-1-.9.9q-1.700-.8-2.300-2.400l1-.9-.7-2z" fill="#fff"/><path transform="translate(26 39) rotate(135)" d="M-3-2.2q-.3 3 2 4.600t4 1.400l.5-1.700-2-1-.9.9q-1.700-.8-2.300-2.400l1-.9-.7-2z" fill="#fff"/></svg></button><button data-tab="s4" aria-pressed="false"><span class="offer">Installment <svg class="flame" viewBox="0 0 32 40" aria-hidden="true"><path class="f1" d="M16 1C19 10 30 14 29 26c-1 8-7 13-13 13S3 34 3 26c0-6 4-9 6-14 1 4 3 5 4 5 0-6 1-11 3-16z" fill="#e5210f"/><path class="f2" d="M17 13c2 6 8 9 7 17-1 5-4 8-8 8s-8-3-8-8c0-5 4-6 5-11 1 3 2 3 3 3-1-3 0-6 1-9z" fill="#ff8a00"/><path class="f3" d="M16 24c2 4 5 5 4.500 9-.5 3-2 4.500-4.500 4.500s-4.500-2-4.500-4.500c0-4 3-5 4.500-9z" fill="#ffe45c"/></svg></span></button><button data-tab="s6" aria-pressed="false">جدول الشهر <svg class="cal" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="7" width="34" height="34" rx="6" fill="#fff"/><path d="M5 15v-2q0-6 6-6h22q6 0 6 6v2z" fill="#d32020"/><path d="M13 3v8M31 3v8" stroke="#f2b705" stroke-width="3" stroke-linecap="round"/><g fill="#c9ccd3"><rect class="day" x="9" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.0s"/><rect class="day" x="16" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.25s"/><rect class="day" x="23" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.5s"/><rect class="day" x="30" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.75s"/><rect class="day" x="9" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.0s"/><rect class="day" x="16" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.25s"/><rect class="day" x="23" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.5s"/><rect class="day" x="30" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.75s"/><rect class="day" x="9" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.0s"/><rect class="day" x="16" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.25s"/><rect class="day" x="23" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.5s"/><rect class="day" x="30" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.75s"/></g><path class="page" d="M5 15h34v20q0 6-6 6H11q-6 0-6-6z" fill="#ffe9b0"/></svg></button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s8" aria-pressed="false"><span>SKU</span><span class="type" dir="ltr" aria-hidden="true"><b id="typed">207</b></span></button><button data-tab="s7" aria-pressed="false"><span>SRs</span><span class="swap" dir="ltr"><i>Store - NA - Individual</i><i>Store - NA - Corporate</i></span></button></nav>
 <section id="s1">
@@ -232,8 +246,8 @@ nav button[data-tab=s7]>span:first-child{font-size:1.25rem;line-height:1.15}
 <div class="row keep"><label for="stMonth">الشهر</label><input id="stMonth" type="month"></div>
 <ol id="stars"></ol></section>
 <section id="s6" hidden><div class="row"><input id="tbImg" type="file" accept="image/*" multiple><button class="go" id="tbAdd">ارفع الجدول</button></div><ol id="tables"></ol></section>
-<section id="s7" hidden><div class="row keep"><input id="srFind" type="search" placeholder="Search 🔍"></div><div class="row"><textarea id="srWhen" placeholder="بنستخدمها امتى؟" maxlength="2000" rows="3"></textarea></div><div class="row"><textarea id="srCode" placeholder="SR" maxlength="2000" rows="3" dir="auto"></textarea></div><div class="row"><button class="go" id="srAdd">انشر</button></div><ol id="srs"></ol></section>
-<section id="s8" hidden><div class="row keep"><input id="skuFind" type="search" placeholder="Search SKU 🔍"></div><div class="row"><textarea id="skuWhat" placeholder="بيعمل ايه؟" maxlength="2000" rows="3"></textarea></div><div class="row"><input id="skuCode" placeholder="SKU" maxlength="200" dir="auto"><button class="go" id="skuAdd">انشر</button></div><ol id="skus"></ol></section>
+<section id="s7" hidden><div class="row keep"><input id="srFind" type="search" placeholder="Search 🔍"></div><div class="row keep favs"><button class="on" data-fav="sr" data-v="">الكل</button><button data-fav="sr" data-v="1">⭐ Favorite</button></div><div class="row"><textarea id="srWhen" placeholder="بنستخدمها امتى؟" maxlength="2000" rows="3"></textarea></div><div class="row"><textarea id="srCode" placeholder="SR" maxlength="2000" rows="3" dir="auto"></textarea></div><div class="row"><button class="go" id="srAdd">انشر</button></div><ol id="srs"></ol></section>
+<section id="s8" hidden><div class="row keep"><input id="skuFind" type="search" placeholder="Search SKU 🔍"></div><div class="row keep favs"><button class="on" data-fav="sku" data-v="">الكل</button><button data-fav="sku" data-v="1">⭐ Favorite</button></div><div class="row"><textarea id="skuWhat" placeholder="بيعمل ايه؟" maxlength="2000" rows="3"></textarea></div><div class="row"><input id="skuCode" placeholder="SKU" maxlength="200" dir="auto"><button class="go" id="skuAdd">انشر</button></div><ol id="skus"></ol></section>
 <small id="status">جاري التحميل…</small>
 </main>
 <script type="module">
@@ -444,15 +458,29 @@ function watchStars(){
 $('stMonth').onchange=watchStars;
 let tables={},srs={},skus={};
 const norm=t=>String(t).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+let favs=new Set(),picked=null;
+try{favs=new Set(JSON.parse(localStorage.getItem('favs'))||[])}catch(e){}
+const favOnly={sr:false,sku:false};
 function cards(box,data,find,first,a,second,b,key,empty){
   const q=norm($(find).value.trim());
-  const ids=Object.keys(data).filter(id=>norm(data[id][a]+' '+data[id][b]).includes(q)).sort((x,y)=>data[y].at-data[x].at);
+  const ids=Object.keys(data).filter(id=>norm(data[id][a]+' '+data[id][b]).includes(q)&&(!favOnly[key]||favs.has(id))).sort((x,y)=>data[y].at-data[x].at);
   $(box).replaceChildren(...ids.map(id=>{
     const li=el('li'),code=el('div','text',data[id][b]);code.dir='auto';
     li.append(el('small','',first),el('div','text',data[id][a]),el('small','',second),code,delButton(key+id,()=>deleteDoc(doc(fs,'stars',id))));
+    const f=el('button','fav'+(favs.has(id)?' on':''),favs.has(id)?'★ Favorite':'☆ Add favorite');
+    f.onclick=ev=>{ev.stopPropagation();favs.has(id)?favs.delete(id):favs.add(id);try{localStorage.setItem('favs',JSON.stringify([...favs]))}catch(e){}renderExtras()};
+    li.insertBefore(f,li.lastChild);
+    li.className='card'+(picked===id?' sel':'');li.tabIndex=0;
+    const pick=ev=>{
+      if(ev.target.closest('button'))return;
+      picked=picked===id?null:id;
+      $(box).querySelectorAll('.card').forEach(c=>c.classList.remove('sel'));
+      if(picked){void li.offsetWidth;li.classList.add('sel')}
+    };
+    li.onclick=pick;li.onkeydown=ev=>{if(ev.key==='Enter')pick(ev)};
     return li;
   }));
-  if(!ids.length)$(box).append(el('li','mute',q?'مفيش نتيجة':empty));
+  if(!ids.length)$(box).append(el('li','mute',q?'مفيش نتيجة':favOnly[key]?'لسه مفيش Favorite':empty));
 }
 function renderExtras(){
   const order=o=>Object.keys(o).sort((a,b)=>o[a].at-o[b].at);
@@ -463,6 +491,11 @@ function renderExtras(){
   cards('srs',srs,'srFind','بنستخدمها امتى؟','when','SR','sr','sr','لسه مفيش SRs');
   cards('skus',skus,'skuFind','بيعمل ايه؟','what','SKU','sku','sku','لسه مفيش SKU');
 }
+document.querySelectorAll('[data-fav]').forEach(x=>x.onclick=()=>{
+  favOnly[x.dataset.fav]=!!x.dataset.v;
+  x.parentElement.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===x));
+  renderExtras();
+});
 $('srFind').oninput=$('skuFind').oninput=()=>renderExtras();
 $('skuAdd').onclick=async()=>{
   const what=$('skuWhat').value.trim(),sku=$('skuCode').value.trim(),at=Date.now();
