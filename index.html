@@ -145,21 +145,23 @@ nav button[data-tab=s3][aria-pressed=true] .urgent{color:#d32020}
 .king{width:28px;height:34px;vertical-align:middle;margin-inline-start:.3rem;overflow:visible}
 .hat{animation:wear 3s cubic-bezier(.3,1.4,.5,1) infinite}
 @keyframes wear{0%{transform:translateY(-16px);opacity:0}30%,85%{transform:none;opacity:1}100%{transform:none;opacity:0}}
-nav button[data-tab=s5]{position:relative;overflow:hidden}
-nav button[data-tab=s5][aria-pressed=true]{background:#000;color:#fff;border-color:#fff}
+nav button[data-tab=s5]{position:relative}
+.glit{overflow:hidden;border-radius:8px}
 .glit{position:absolute;inset:0;pointer-events:none}
 .glit i{position:absolute;font-style:normal;line-height:1;color:#fff;text-shadow:0 0 5px #fff,0 0 9px #fff;animation:blink 1.8s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
 @media(prefers-reduced-motion:reduce){.hat,.glit i{animation:none}}
 @property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
-nav button[data-tab=s1],nav button[data-tab=s1][aria-pressed=true]{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:radial-gradient(circle at 50% 0,#3d2a05,#0b0b0b 75%);box-shadow:0 0 14px #f2b70555}
-nav button[data-tab=s1][aria-pressed=true]{box-shadow:0 0 22px #f2b705cc;background:radial-gradient(circle at 50% 0,#6b4a08,#140d02 80%)}
-nav button[data-tab=s1]::before{content:'';position:absolute;inset:0;padding:2px;border-radius:inherit;background:conic-gradient(from var(--a),#f2b70540 0 55%,#f2b705 72%,#fff8d0 80%,#f2b705 88%,#f2b70540);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 4s linear infinite;pointer-events:none}
+nav button[data-tab=s1]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button[aria-pressed]{position:relative}
+nav button[aria-pressed=true],nav button[data-tab][aria-pressed=true]{background:#ffffff1f;color:#fff;border-color:transparent;box-shadow:0 0 16px #f2b70566}
+nav button[data-tab=s3][aria-pressed=true] .urgent{color:#ff5a4d}
+nav button[aria-pressed=true]::before{content:'';position:absolute;inset:-1.5px;padding:2.5px;border-radius:9px;background:conic-gradient(from var(--a),#f2b70540 0 55%,#f2b705 72%,#fff8d0 80%,#f2b705 88%,#f2b70540);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 3.5s linear infinite;pointer-events:none}
 @keyframes orbit{to{--a:360deg}}
 .royal{width:34px;height:22px;animation:hover 3.2s ease-in-out infinite}
 @keyframes hover{0%,100%{transform:translateY(1px);filter:drop-shadow(0 0 1px #f2b705)}50%{transform:translateY(-3px);filter:drop-shadow(0 0 7px #ffd75a)}}
 .gold{font-weight:700;background:linear-gradient(110deg,#e9b824 35%,#fffbe6 50%,#e9b824 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
-@media(prefers-reduced-motion:reduce){nav button[data-tab=s1]::before,.royal,.gold{animation:none}}
+@media(prefers-reduced-motion:reduce){nav button[aria-pressed=true]::before,.royal,.gold{animation:none}}
 </style>
 </head>
 <body class="ro">
