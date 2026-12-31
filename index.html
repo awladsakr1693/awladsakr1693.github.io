@@ -225,6 +225,19 @@ nav button[data-tab=s7]>span:first-child{font-size:1.25rem;line-height:1.15}
 .score{flex:none;text-align:center;min-width:3.6rem;padding:.2rem .6rem;border-radius:14px;border:1.5px solid #d9a62e;line-height:1.2}
 .score b{display:block;font:1.7rem/1.3 Lalezar,Cairo,sans-serif;color:#b07d0c}.score span{font-size:.7rem;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.card.sel,#champ div,.cup,#stars li{animation:none!important}}
+#s5 .grand{position:relative;overflow:hidden;width:fit-content;margin:1.2rem auto .4rem;padding:.2rem 2rem;border-radius:50px;border:2px solid #f2b705;background:linear-gradient(135deg,#d32020,#6e0b12);color:#fff3c4;font-size:1.55rem;box-shadow:0 8px 18px #d3202055,inset 0 0 0 3px #00000040;text-align:center}
+#s5 .grand::after{position:absolute;top:0;bottom:0;left:-50%;width:35%;height:auto;margin:0;border-radius:0;background:linear-gradient(100deg,#0000,#ffffff70,#0000);animation:sweep 3.8s ease-in-out infinite}
+#champ .champ{overflow:hidden;isolation:isolate;margin-top:.8rem;padding:1rem 1rem 1.2rem;border:2px solid #f2b705;background:radial-gradient(circle at 50% 35%,#e0242c,#8d0f18 55%,#3d040a);box-shadow:0 14px 30px #8d0f1877,inset 0 0 0 5px #3d040a,inset 0 0 0 6px #f2b70588}
+#champ .champ::before{content:'';position:absolute;z-index:-1;left:50%;top:38%;width:220%;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#ffd75a26 0 8deg,#0000 8deg 22deg);-webkit-mask:radial-gradient(#000 15%,#0000 55%);mask:radial-gradient(#000 15%,#0000 55%);animation:turn 24s linear infinite}
+#champ .champ::after{content:'✦  ·  ✧  ·  ✦  ·  ✧';position:absolute;inset:0 0 auto;top:-1.5rem;white-space:pre;color:#ffd75a;letter-spacing:.5em;animation:rain 3.6s linear infinite;pointer-events:none;width:auto;left:0;background:none}
+#champ .cup{position:static;translate:none;width:auto;height:auto;border-radius:0;background:none;box-shadow:none;animation:crownIn 3.2s cubic-bezier(.3,1.5,.5,1) infinite}
+#champ .cup svg{width:6.5rem;height:4.5rem;display:block;margin:auto;filter:drop-shadow(0 0 10px #ffd75acc)}
+#champ .champName{font-size:1.9rem;text-shadow:0 2px 8px #0008}
+#champ .when{color:#ffe9a8}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes rain{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(16rem);opacity:0}}
+@keyframes crownIn{0%{transform:translateY(-18px) rotate(-14deg);opacity:0}25%{transform:none;opacity:1}55%{transform:translateY(-5px) rotate(5deg)}90%{transform:none;opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#champ .champ::before,#champ .champ::after,#champ .cup,#s5 .grand::after{animation:none!important}}
 </style>
 </head>
 <body class="ro">
@@ -244,7 +257,7 @@ nav button[data-tab=s7]>span:first-child{font-size:1.25rem;line-height:1.15}
 <section id="s2" hidden><ol id="today"></ol><div id="trash2"></div><div class="row"><input id="name2" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add2">ضيف موظف</button></div></section>
 <section id="s3" hidden><div class="row"><textarea id="newsText" placeholder="اكتب خبر جديد" maxlength="1000" rows="2"></textarea></div><div class="row"><input id="newsImg" type="file" accept="image/*"><button class="go" id="newsAdd">انشر</button></div><ol id="news"></ol></section>
 <section id="s4" hidden><div class="row"><textarea id="instText" placeholder="اكتب بوست جديد" maxlength="1000" rows="2"></textarea></div><div class="row"><input id="instImg" type="file" accept="image/*"><button class="go" id="instAdd">انشر</button></div><ol id="inst"></ol></section>
-<section id="s5" hidden><h2 class="grand">نجم الشهر حتى الآن</h2><div id="champ"></div>
+<section id="s5" hidden><h2 class="grand">نجم الشهر حتى الآن</h2><div id="champ"></div><template id="crownTpl"><svg viewBox="0 0 64 44"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3b0"/><stop offset=".55" stop-color="#f2b705"/><stop offset="1" stop-color="#a87400"/></linearGradient></defs><path d="M10 34L5 11l15 11L32 4l12 18 15-11-5 23z" fill="url(#cg)" stroke="#8a6200"/><rect x="10" y="35" width="44" height="7" rx="3" fill="url(#cg)" stroke="#8a6200"/><g fill="#fff3b0"><circle cx="5" cy="10" r="4"/><circle cx="32" cy="4" r="4"/><circle cx="59" cy="10" r="4"/></g><circle cx="32" cy="27" r="4" fill="#d32020" stroke="#fff3b0"/></svg></template>
 <h2 class="grand">نجم اليوم</h2>
 <div class="row"><input id="stName" placeholder="اسم الموظف" maxlength="60"><input id="stNum" inputmode="numeric" placeholder="عدد الخطوط"></div>
 <div class="row"><label for="stDate">التاريخ</label><input id="stDate" type="date"></div>
@@ -405,6 +418,7 @@ function badge(){
   b.replaceChildren(el('span','urgent','عاجل'));
   if(n)b.append(el('span','badge',String(n)));
 }
+function royalCrown(){const d=el('div','cup'),t=$('crownTpl').content.cloneNode(true);d.append(t);return d}
 function renderStars(){
   const ids=Object.keys(stars).sort((a,b)=>stars[b].date.localeCompare(stars[a].date)||stars[b].at-stars[a].at);
   const show=d=>d.split('-').reverse().join('/');
@@ -422,7 +436,7 @@ function renderStars(){
   if(best){
     const c=el('div','champ'),num=el('div','big');
     num.append(el('b','',String(best.n)),el('span','','خط'));
-    c.append(el('div','cup','🏆'),el('div','champName',best.name),num,el('div','when',show(best.date)));
+    c.append(royalCrown(),el('div','champName',best.name),num,el('div','when',show(best.date)));
     $('champ').append(c);
   }
 }
