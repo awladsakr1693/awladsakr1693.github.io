@@ -211,14 +211,20 @@ nav button[data-tab=s7]>span:first-child{font-size:1.25rem;line-height:1.15}
 .card{cursor:pointer;transition:border-color .25s,box-shadow .25s}
 #srs .card.sel,#skus .card.sel{border:2px solid #d32020;box-shadow:0 0 0 4px #d3202033,0 8px 20px #d3202044;animation:pick .45s ease}
 @keyframes pick{40%{transform:scale(1.035)}}
-#champ .champ,#stars li{position:relative;overflow:hidden;text-align:center;color:#fff;border:2px solid #f2b705;border-radius:20px;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff,#0000),radial-gradient(1px 1px at 28% 78%,#fff,#0000),radial-gradient(2px 2px at 84% 18%,#ffe9a8,#0000),radial-gradient(1px 1px at 68% 85%,#fff,#0000),radial-gradient(1.5px 1.5px at 92% 62%,#fff,#0000),radial-gradient(1px 1px at 45% 12%,#ffe9a8,#0000),radial-gradient(1.5px 1.5px at 7% 65%,#ffe9a8,#0000),radial-gradient(circle at 50% 0,#5a3d07,#140d02 70%);box-shadow:0 0 20px #f2b70566,inset 0 0 0 4px #140d02,inset 0 0 0 5px #f2b70577;padding:1.2rem .8rem}
-#champ .champ::before,#stars li::before{content:'✦ ★ ✦';display:block;color:#ffd75a;letter-spacing:.6em;text-shadow:0 0 10px #f2b705;animation:blink 2.4s ease-in-out infinite}
-#champ .champ::after,#stars li::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,#0000,#ffffff40,#0000);animation:sweep 4.5s ease-in-out infinite;pointer-events:none}
-#stars .head{display:block}
-#champ .champName:first-of-type,#champ .champ div:first-of-type,#stars .head span:first-child{display:block;font:2.1rem/1.6 Lalezar,Cairo,sans-serif;background:linear-gradient(110deg,#f2b705 30%,#fff7d1 50%,#f2b705 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
-#champ .champ div:nth-of-type(2),#stars .head span:last-child{display:inline-block;margin:.3rem 0;padding:0 1.2rem;border-radius:2rem;background:linear-gradient(90deg,#8a1016,#d32020,#8a1016);font:1.4rem/1.8 Lalezar,Cairo,sans-serif}
-#stars li small{color:#e8cf8a}#stars li .link{color:#d9c9a3;position:relative;z-index:1}
-@media(prefers-reduced-motion:reduce){.card.sel,#champ .champ::before,#champ .champ::after,#stars li::before,#stars li::after,#champ div,#stars span{animation:none!important}}
+#s5 .grand{font-size:1.7rem}
+#champ .champ{margin-top:2.2rem;position:relative;text-align:center;color:#fff;border:1px solid #d9b45a;border-radius:24px;padding:2.6rem 1rem 1.2rem;background:linear-gradient(160deg,#1c1c22,#09090b);box-shadow:0 14px 30px #0005}
+.cup{position:absolute;top:-2rem;left:50%;translate:-50% 0;width:4rem;height:4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;background:linear-gradient(145deg,#ffe9a8,#c8962a);box-shadow:0 0 0 5px var(--bg),0 0 22px #f2b70599;animation:float 3s ease-in-out infinite alternate}
+#champ .champName{font:700 1.7rem/1.6 Cairo,sans-serif;color:#fff}
+.big b{font:4.2rem/1.1 Lalezar,Cairo,sans-serif;background:linear-gradient(180deg,#fff3c4,#d9a62e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big span{color:#d9b45a;margin-inline-start:.4rem}
+.when{display:inline-block;border-top:1px solid #d9b45a66;padding:.4rem 2rem 0;color:#b9b9c2;font-size:.85rem;letter-spacing:.08em}
+#stars li.rec{display:flex;align-items:center;gap:.8rem;padding:.7rem;border:0;border-radius:18px;background:var(--card);box-shadow:0 6px 18px #0000001f;animation:slide .5s ease both}
+.cal2{flex:none;width:3.4rem;padding:.2rem 0;text-align:center;border-radius:14px;color:#fff;background:linear-gradient(160deg,#d32020,#6e0b12);line-height:1.2}
+.cal2 b{display:block;font:1.5rem/1.4 Lalezar,Cairo,sans-serif}.cal2 span{font-size:.7rem}
+.who{flex:1;min-width:0;overflow-wrap:anywhere}.nm{font-weight:700;font-size:1.1rem}
+.score{flex:none;text-align:center;min-width:3.6rem;padding:.2rem .6rem;border-radius:14px;border:1.5px solid #d9a62e;line-height:1.2}
+.score b{display:block;font:1.7rem/1.3 Lalezar,Cairo,sans-serif;color:#b07d0c}.score span{font-size:.7rem;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.card.sel,#champ div,.cup,#stars li{animation:none!important}}
 </style>
 </head>
 <body class="ro">
@@ -402,19 +408,21 @@ function badge(){
 function renderStars(){
   const ids=Object.keys(stars).sort((a,b)=>stars[b].date.localeCompare(stars[a].date)||stars[b].at-stars[a].at);
   const show=d=>d.split('-').reverse().join('/');
+  const month3=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{month:'short'});
   $('stars').replaceChildren(...ids.map(id=>{
-    const r=stars[id],li=el('li'),h=el('div','head');
-    h.append(el('span','',r.name),el('span','',r.n+' خط'));
-    li.append(el('small','',show(r.date)),h);
-    li.append(delButton('stars'+id,()=>deleteDoc(doc(fs,'stars',id))));
-    return li;
+    const r=stars[id],li=el('li','rec'),day=el('div','cal2'),who=el('div','who'),score=el('div','score');
+    day.append(el('b','',String(+r.date.slice(8))),el('span','',month3(r.date)));
+    who.append(el('div','nm',r.name),delButton('stars'+id,()=>deleteDoc(doc(fs,'stars',id))));
+    score.append(el('b','',String(r.n)),el('span','','خط'));
+    li.append(day,who,score);return li;
   }));
   if(!ids.length)$('stars').append(el('li','mute','لسه مفيش أرقام للشهر ده'));
   let best=null;for(const id of [...ids].reverse())if(!best||stars[id].n>best.n)best=stars[id];
   $('champ').replaceChildren();
   if(best){
-    const c=el('div','champ');
-    c.append(el('div','champName','👑 '+best.name),el('div','champName',best.n+' خط'),el('div','','يوم '+show(best.date)));
+    const c=el('div','champ'),num=el('div','big');
+    num.append(el('b','',String(best.n)),el('span','','خط'));
+    c.append(el('div','cup','🏆'),el('div','champName',best.name),num,el('div','when',show(best.date)));
     $('champ').append(c);
   }
 }
