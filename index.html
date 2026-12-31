@@ -253,6 +253,13 @@ nav button[data-tab=s7]>span:first-child{font-size:1.25rem;line-height:1.15}
 :root[data-theme=dark] #theme .stars{opacity:1;transform:none}
 @keyframes drift{to{transform:translateX(-5px)}}
 @media(prefers-reduced-motion:reduce){.cloud{animation:none}.orb,.cloud,#theme .stars{transition:none}}
+#loginBtn{position:relative;overflow:hidden;display:flex;align-items:center;gap:.6rem;height:2.8rem;padding:0 1.1rem 0 .4rem;border:1px solid #d9b45a;border-radius:14px;background:linear-gradient(135deg,#1d1d23,#09090b 60%,#2a080b);color:#ffe9a8;font:700 .82rem Cairo,sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 6px 18px #0005,inset 0 1px 0 #ffffff22;transition:transform .2s}
+#loginBtn::before{content:'';flex:none;width:2.1rem;height:2.1rem;border-radius:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd75a' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M5 9a8 8 0 0 1 14 0'/%3E%3Cpath d='M4 14c0-6 4-9 8-9s8 3 8 8v2'/%3E%3Cpath d='M7 19c-1-3-1-6 0-8 1-2 3-3 5-3s5 2 5 5v3'/%3E%3Cpath d='M10 21c-1-3-1-6-1-8a3 3 0 0 1 6 0c0 4 0 5 2 7'/%3E%3Cpath d='M12 13c0 4 1 6 2 8'/%3E%3C/svg%3E") center/1.7rem no-repeat,#ffffff0d}
+#loginBtn::after{content:'';position:absolute;left:.55rem;width:1.8rem;height:2px;border-radius:2px;background:#ff3b3b;box-shadow:0 0 8px 2px #ff3b3baa;animation:scan 2.2s ease-in-out infinite alternate;pointer-events:none}
+body:not(.ro) #loginBtn::after{background:#30d158;box-shadow:0 0 8px 2px #30d158aa}
+#loginBtn:active{transform:scale(.94)}
+@keyframes scan{from{top:.55rem}to{top:2.1rem}}
+@media(prefers-reduced-motion:reduce){#loginBtn::after{animation:none;top:1.35rem;opacity:0}}
 </style>
 </head>
 <body class="ro">
