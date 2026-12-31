@@ -238,11 +238,26 @@ nav button[data-tab=s7]>span:first-child{font-size:1.25rem;line-height:1.15}
 @keyframes rain{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(16rem);opacity:0}}
 @keyframes crownIn{0%{transform:translateY(-18px) rotate(-14deg);opacity:0}25%{transform:none;opacity:1}55%{transform:translateY(-5px) rotate(5deg)}90%{transform:none;opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){#champ .champ::before,#champ .champ::after,#champ .cup,#s5 .grand::after{animation:none!important}}
+#theme{margin-left:auto;width:2.6rem;height:2.6rem;padding:0;border-radius:50%;font-size:1.3rem;line-height:1}
+#theme{position:relative;overflow:hidden;width:5rem;height:2.5rem;border:2px solid #fff;border-radius:50px;background:linear-gradient(160deg,#4fb6ff,#bfe8ff);box-shadow:0 4px 12px #0003,inset 0 2px 6px #0003;transition:background .6s}
+.orb{position:absolute;top:3px;left:3px;width:1.85rem;height:1.85rem;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#ffbe0b);box-shadow:0 0 0 4px #ffd75a55,0 0 14px #ffbe0b;transition:left .6s cubic-bezier(.5,1.6,.4,1),transform .6s,background .6s,box-shadow .6s}
+.orb i{position:absolute;border-radius:50%;background:#9aa3b8;opacity:0;transition:opacity .5s}
+.orb i:nth-child(1){width:8px;height:8px;top:5px;left:6px}.orb i:nth-child(2){width:5px;height:5px;top:17px;left:11px}.orb i:nth-child(3){width:6px;height:6px;top:12px;left:19px}
+.cloud{position:absolute;right:9px;bottom:6px;width:1.6rem;height:.55rem;border-radius:1rem;background:#fff;box-shadow:-7px 5px 0 -1px #ffffffb3;transition:transform .6s,opacity .4s;animation:drift 3s ease-in-out infinite alternate}
+.cloud::before{content:'';position:absolute;left:6px;bottom:2px;width:.8rem;height:.8rem;border-radius:50%;background:#fff}
+#theme .stars{position:absolute;left:9px;top:2px;color:#fff;font-size:.7rem;line-height:1.3;text-align:left;opacity:0;transform:translateY(-1.5rem);transition:.6s;text-shadow:0 0 6px #fff}
+:root[data-theme=dark] #theme{background:linear-gradient(160deg,#0b1030,#2b2a6b);border-color:#8d92d6}
+:root[data-theme=dark] .orb{left:calc(100% - 1.85rem - 3px);transform:rotate(360deg);background:radial-gradient(circle at 35% 35%,#fff,#cfd6e6);box-shadow:0 0 0 4px #ffffff22,0 0 16px #cfd6ff}
+:root[data-theme=dark] .orb i{opacity:.7}
+:root[data-theme=dark] .cloud{opacity:0;transform:translateY(1.5rem);animation:none}
+:root[data-theme=dark] #theme .stars{opacity:1;transform:none}
+@keyframes drift{to{transform:translateX(-5px)}}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none}.orb,.cloud,#theme .stars{transition:none}}
 </style>
 </head>
 <body class="ro">
 <main>
-<div class="top"><button id="loginBtn">Admin Login</button></div>
+<div class="top"><button id="loginBtn">Admin Login</button><button id="theme" aria-label="Night mode"><span class="stars" aria-hidden="true">✦ ·<br>· ✧</span><span class="cloud" aria-hidden="true"></span><span class="orb" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
 <div id="loginBox" hidden><div class="row keep"><input id="email" type="text" autocapitalize="none" autocorrect="off" autocomplete="username" placeholder="User" dir="ltr"></div><div class="row keep"><input id="pass" type="password" placeholder="Password" dir="ltr"><button class="go" id="signIn">Login</button></div></div>
 <header class="brand" dir="ltr"><h1 dir="ltr">Awlad Sakr ElBahr Store</h1><div class="by">By : Pola Fouad</div></header>
 <nav><button data-tab="s1" aria-pressed="true"><svg class="royal" viewBox="0 0 48 30" aria-hidden="true"><path d="M8 26L4 7l11 9 9-14 9 14 11-9-4 19z" fill="#f2b705"/><path d="M9 28h30" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="3" r="2.5" fill="#fff3b0"/><circle cx="44" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="20" r="3" fill="#d32020"/></svg><span class="gold">أشطر ناس</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم<span class="glit" aria-hidden="true"><i style="left:4%;top:62%;font-size:10px;animation-delay:0.71s">✦</i><i style="left:12%;top:4%;font-size:8px;animation-delay:1.48s">✦</i><i style="left:19%;top:4%;font-size:12px;animation-delay:1.05s">✦</i><i style="left:27%;top:8%;font-size:10px;animation-delay:0.07s">✦</i><i style="left:34%;top:74%;font-size:15px;animation-delay:0.13s">✦</i><i style="left:42%;top:4%;font-size:15px;animation-delay:0.11s">✦</i><i style="left:50%;top:8%;font-size:8px;animation-delay:1.71s">✦</i><i style="left:57%;top:8%;font-size:8px;animation-delay:1.04s">✦</i><i style="left:65%;top:74%;font-size:8px;animation-delay:1.76s">✦</i><i style="left:72%;top:4%;font-size:10px;animation-delay:0.52s">✦</i><i style="left:80%;top:14%;font-size:8px;animation-delay:1.03s">✦</i><i style="left:88%;top:38%;font-size:10px;animation-delay:0.19s">✦</i><i style="left:95%;top:38%;font-size:10px;animation-delay:0.67s">✦</i></span></button><button data-tab="s2" aria-pressed="false">TNPS <svg class="mob" viewBox="0 0 40 52" aria-hidden="true"><rect x="7" y="1" width="26" height="50" rx="6" fill="#15161a" stroke="#fff" stroke-width="1.6"/><path d="M16 5.5h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="20" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">010</text><circle cx="14" cy="39" r="5.5" fill="#22c55e"/><circle cx="26" cy="39" r="5.5" fill="#ef4444"/><path transform="translate(14 39)" d="M-3-2.2q-.3 3 2 4.600t4 1.400l.5-1.700-2-1-.9.9q-1.700-.8-2.300-2.400l1-.9-.7-2z" fill="#fff"/><path transform="translate(26 39) rotate(135)" d="M-3-2.2q-.3 3 2 4.600t4 1.400l.5-1.700-2-1-.9.9q-1.700-.8-2.300-2.400l1-.9-.7-2z" fill="#fff"/></svg></button><button data-tab="s4" aria-pressed="false"><span class="offer">Installment <svg class="flame" viewBox="0 0 32 40" aria-hidden="true"><path class="f1" d="M16 1C19 10 30 14 29 26c-1 8-7 13-13 13S3 34 3 26c0-6 4-9 6-14 1 4 3 5 4 5 0-6 1-11 3-16z" fill="#e5210f"/><path class="f2" d="M17 13c2 6 8 9 7 17-1 5-4 8-8 8s-8-3-8-8c0-5 4-6 5-11 1 3 2 3 3 3-1-3 0-6 1-9z" fill="#ff8a00"/><path class="f3" d="M16 24c2 4 5 5 4.500 9-.5 3-2 4.500-4.500 4.500s-4.500-2-4.500-4.500c0-4 3-5 4.500-9z" fill="#ffe45c"/></svg></span></button><button data-tab="s6" aria-pressed="false">جدول الشهر <svg class="cal" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="7" width="34" height="34" rx="6" fill="#fff"/><path d="M5 15v-2q0-6 6-6h22q6 0 6 6v2z" fill="#d32020"/><path d="M13 3v8M31 3v8" stroke="#f2b705" stroke-width="3" stroke-linecap="round"/><g fill="#c9ccd3"><rect class="day" x="9" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.0s"/><rect class="day" x="16" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.25s"/><rect class="day" x="23" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.5s"/><rect class="day" x="30" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.75s"/><rect class="day" x="9" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.0s"/><rect class="day" x="16" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.25s"/><rect class="day" x="23" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.5s"/><rect class="day" x="30" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.75s"/><rect class="day" x="9" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.0s"/><rect class="day" x="16" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.25s"/><rect class="day" x="23" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.5s"/><rect class="day" x="30" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.75s"/></g><path class="page" d="M5 15h34v20q0 6-6 6H11q-6 0-6-6z" fill="#ffe9b0"/></svg></button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s8" aria-pressed="false"><span>SKU</span><span class="type" dir="ltr" aria-hidden="true"><b id="typed">207</b></span></button><button data-tab="s7" aria-pressed="false"><span>SRs</span><span class="swap" dir="ltr"><i>Store - NA - Individual</i><i>Store - NA - Corporate</i></span></button></nav>
@@ -588,6 +603,16 @@ const codes=['207','014','810','208'];let ci=0,len=3,dir=-1;
   else if(len===codes[ci].length){dir=-1;wait=1400}
   setTimeout(type,wait);
 })();
+})();
+</script>
+<script>
+(()=>{
+const root=document.documentElement,btn=document.getElementById('theme');
+let t;try{t=localStorage.getItem('theme')}catch(e){}
+if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+const set=v=>{t=v;root.dataset.theme=v;btn.setAttribute('aria-pressed',v==='dark')};
+set(t);
+btn.onclick=()=>{set(t==='dark'?'light':'dark');try{localStorage.setItem('theme',t)}catch(e){}};
 })();
 </script>
 </body>
