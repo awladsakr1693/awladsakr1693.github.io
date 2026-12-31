@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>Awlad Sakr Store</title>
+<title>Awlad Sakr ElBahr Store</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
@@ -112,18 +112,24 @@ nav button[data-tab=s3][aria-pressed=true] .urgent{color:#d32020}
 #today li.top1{box-shadow:0 0 18px #f2b705aa}
 .topTag{display:inline-block;margin-inline-start:.4rem;padding:0 .6rem;border-radius:1rem;direction:ltr;font-size:.85rem;color:#3a2600;background:linear-gradient(110deg,#e0a800 35%,#fff8d0 50%,#e0a800 65%) 0 0/250% 100%;box-shadow:0 0 10px #f2b705;animation:shine 2.5s linear infinite}
 @media(prefers-reduced-motion:reduce){.topTag{animation:none}}
+.brand{margin:.5rem 0;padding:.8rem .6rem;text-align:center;border-radius:18px;background:linear-gradient(145deg,#111,#2a080b);border:2px solid #f2b705;box-shadow:inset 0 0 0 4px #111,inset 0 0 0 5px #f2b70566,0 8px 20px #0004}
+.brand h1[dir=ltr]{font-size:clamp(1.8rem,8.5vw,2.9rem);text-wrap:balance;margin:0;background-image:linear-gradient(110deg,#ff3b3b 35%,#ff8a7a 44%,#fff 50%,#ff8a7a 56%,#ff3b3b 65%)}
+.by{color:#e8cf8a;font-size:.8rem;letter-spacing:.12em}
+.board{margin:1rem 0;padding:.8rem .6rem 0;border-radius:20px;background:radial-gradient(circle at 50% 0,#4a1016,#0d0d0d 70%);box-shadow:0 10px 24px #0005;border-bottom:4px solid #f2b705}
+.board #podium{background:none;box-shadow:none;border:0;border-radius:0;padding:.5rem 0 0;margin:0}
+.board .top3{margin:0;background-image:linear-gradient(110deg,#f2b705 30%,#ffd75a 43%,#fff 50%,#ffd75a 57%,#f2b705 70%)}
 </style>
 </head>
 <body class="ro">
 <main>
 <div class="top"><button id="loginBtn">Admin Login</button></div>
 <div id="loginBox" hidden><div class="row keep"><input id="email" type="email" placeholder="الإيميل"></div><div class="row keep"><input id="pass" type="password" placeholder="الباسورد"><button class="go" id="signIn">دخول</button></div></div>
-<h1 dir="ltr">Awlad Sakr Store</h1>
+<header class="brand" dir="ltr"><h1 dir="ltr">Awlad Sakr ElBahr Store</h1><div class="by">By : Pola Fouad</div></header>
 <nav><button data-tab="s1" aria-pressed="true">أشطر ناس 👑</button><button data-tab="s5" aria-pressed="false">نجم اليوم ⭐</button><button data-tab="s2" aria-pressed="false">TNPS</button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s6" aria-pressed="false">جدول الشهر 🗓️</button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s8" aria-pressed="false">SKU</button><button data-tab="s7" aria-pressed="false">SRs</button></nav>
 <section id="s1">
 <div class="row keep"><label for="month">الشهر</label><input id="month" type="month"></div>
-<h2 class="top3" dir="ltr">✦ Top 3 Employees ✦</h2>
-<div id="podium"></div>
+<div class="board"><h2 class="top3" dir="ltr">✦ Top 3 Employees ✦</h2>
+<div id="podium"></div></div>
 <ol id="list"></ol>
 <div id="trash"></div>
 <div class="row"><input id="name" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add">ضيف موظف</button></div>
