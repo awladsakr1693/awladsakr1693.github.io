@@ -118,6 +118,48 @@ nav button[data-tab=s3][aria-pressed=true] .urgent{color:#d32020}
 .board{margin:1rem 0;padding:.8rem .6rem 0;border-radius:20px;background:radial-gradient(circle at 50% 0,#4a1016,#0d0d0d 70%);box-shadow:0 10px 24px #0005;border-bottom:4px solid #f2b705}
 .board #podium{background:none;box-shadow:none;border:0;border-radius:0;padding:.5rem 0 0;margin:0}
 .board .top3{margin:0;background-image:linear-gradient(110deg,#f2b705 30%,#ffd75a 43%,#fff 50%,#ffd75a 57%,#f2b705 70%)}
+.phone{display:inline-block;vertical-align:middle;margin-inline-start:.45rem;padding:5px 2px 7px;border:2px solid currentColor;border-radius:7px;line-height:1;position:relative;animation:ring 2s ease-in-out infinite}
+.phone b{display:block;background:#178a3a;color:#fff;border-radius:2px;padding:4px 2px;font:700 10px/1 Cairo,sans-serif;direction:ltr}
+.phone::before,.phone::after{content:'';position:absolute;top:2px;width:5px;height:12px;border:solid #f2b705;border-width:0 2px 0 0;border-radius:0 50% 50% 0}
+.phone::before{right:-9px}.phone::after{left:-9px;transform:scaleX(-1)}
+@keyframes ring{0%,50%,100%{transform:rotate(0)}5%,15%,25%,35%{transform:rotate(-12deg)}10%,20%,30%,40%{transform:rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.phone{animation:none}}
+.star,.sky span{display:inline-block;animation:twinkle 2.4s ease-in-out infinite}
+.sky{display:flex;justify-content:center;gap:1.1rem;margin-top:1.2rem;font-size:1.3rem}
+.sky span:nth-child(2){animation-delay:.3s}.sky span:nth-child(3){animation-delay:.6s;font-size:1.8rem}.sky span:nth-child(4){animation-delay:.9s}.sky span:nth-child(5){animation-delay:1.2s}
+@keyframes twinkle{0%,100%{transform:translateY(0) rotate(0) scale(.9);opacity:.7}50%{transform:translateY(-6px) rotate(18deg) scale(1.15);opacity:1}}
+@media(prefers-reduced-motion:reduce){.star,.sky span{animation:none}}
+.guy{width:30px;height:35px;vertical-align:middle;margin-inline-start:.2rem}
+.crownG{transform-origin:24px 12px;animation:crown 2.6s ease-in-out infinite}
+@keyframes crown{50%{transform:translateY(-2px) rotate(-7deg)}}
+.sky{display:block;position:relative;height:5rem;overflow:hidden;direction:ltr}
+.comet{position:absolute;left:0;top:50%;width:100%;height:0;animation:fly 3.6s cubic-bezier(.45,.05,.4,1) infinite}
+.comet i{position:absolute;right:100%;margin-right:-12px;top:-5px;width:7rem;height:10px;border-radius:50%;background:linear-gradient(90deg,transparent,#f2b70566 50%,#ffd75a 85%,#fff);filter:blur(1.5px)}
+.sky .comet span{position:absolute;left:-12px;top:-19px;font-size:2rem;line-height:1.2;color:#ffc61a;text-shadow:0 0 6px #fff3b0,0 0 16px #f2b705;animation:spin 1.2s linear infinite}
+.comet.two{top:75%;animation-delay:1.8s;scale:.65}
+@keyframes fly{0%{transform:translate(-15%,14px) rotate(-10deg);opacity:0}15%{opacity:1}50%{transform:translate(50%,-12px) rotate(0)}85%{opacity:1}100%{transform:translate(118%,10px) rotate(10deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.star{animation:hop 2.4s ease-in-out infinite;filter:drop-shadow(-4px 3px 3px #f2b705)}
+@keyframes hop{50%{transform:translate(3px,-5px) rotate(20deg) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.comet,.crownG,.sky .comet span{animation:none}}
+.king{width:28px;height:34px;vertical-align:middle;margin-inline-start:.3rem;overflow:visible}
+.hat{animation:wear 3s cubic-bezier(.3,1.4,.5,1) infinite}
+@keyframes wear{0%{transform:translateY(-16px);opacity:0}30%,85%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+nav button[data-tab=s5]{position:relative;overflow:hidden}
+nav button[data-tab=s5][aria-pressed=true]{background:#000;color:#fff;border-color:#fff}
+.glit{position:absolute;inset:0;pointer-events:none}
+.glit i{position:absolute;font-style:normal;line-height:1;color:#fff;text-shadow:0 0 5px #fff,0 0 9px #fff;animation:blink 1.8s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.1;transform:scale(.5)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.hat,.glit i{animation:none}}
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+nav button[data-tab=s1],nav button[data-tab=s1][aria-pressed=true]{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;background:radial-gradient(circle at 50% 0,#3d2a05,#0b0b0b 75%);box-shadow:0 0 14px #f2b70555}
+nav button[data-tab=s1][aria-pressed=true]{box-shadow:0 0 22px #f2b705cc;background:radial-gradient(circle at 50% 0,#6b4a08,#140d02 80%)}
+nav button[data-tab=s1]::before{content:'';position:absolute;inset:0;padding:2px;border-radius:inherit;background:conic-gradient(from var(--a),#f2b70540 0 55%,#f2b705 72%,#fff8d0 80%,#f2b705 88%,#f2b70540);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 4s linear infinite;pointer-events:none}
+@keyframes orbit{to{--a:360deg}}
+.royal{width:34px;height:22px;animation:hover 3.2s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:translateY(1px);filter:drop-shadow(0 0 1px #f2b705)}50%{transform:translateY(-3px);filter:drop-shadow(0 0 7px #ffd75a)}}
+.gold{font-weight:700;background:linear-gradient(110deg,#e9b824 35%,#fffbe6 50%,#e9b824 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@media(prefers-reduced-motion:reduce){nav button[data-tab=s1]::before,.royal,.gold{animation:none}}
 </style>
 </head>
 <body class="ro">
@@ -125,7 +167,7 @@ nav button[data-tab=s3][aria-pressed=true] .urgent{color:#d32020}
 <div class="top"><button id="loginBtn">Admin Login</button></div>
 <div id="loginBox" hidden><div class="row keep"><input id="email" type="email" placeholder="الإيميل"></div><div class="row keep"><input id="pass" type="password" placeholder="الباسورد"><button class="go" id="signIn">دخول</button></div></div>
 <header class="brand" dir="ltr"><h1 dir="ltr">Awlad Sakr ElBahr Store</h1><div class="by">By : Pola Fouad</div></header>
-<nav><button data-tab="s1" aria-pressed="true">أشطر ناس 👑</button><button data-tab="s5" aria-pressed="false">نجم اليوم ⭐</button><button data-tab="s2" aria-pressed="false">TNPS</button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s6" aria-pressed="false">جدول الشهر 🗓️</button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s8" aria-pressed="false">SKU</button><button data-tab="s7" aria-pressed="false">SRs</button></nav>
+<nav><button data-tab="s1" aria-pressed="true"><svg class="royal" viewBox="0 0 48 30" aria-hidden="true"><path d="M8 26L4 7l11 9 9-14 9 14 11-9-4 19z" fill="#f2b705"/><path d="M9 28h30" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="3" r="2.5" fill="#fff3b0"/><circle cx="44" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="20" r="3" fill="#d32020"/></svg><span class="gold">أشطر ناس</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم<span class="glit" aria-hidden="true"><i style="left:4%;top:62%;font-size:10px;animation-delay:0.71s">✦</i><i style="left:12%;top:4%;font-size:8px;animation-delay:1.48s">✦</i><i style="left:19%;top:4%;font-size:12px;animation-delay:1.05s">✦</i><i style="left:27%;top:8%;font-size:10px;animation-delay:0.07s">✦</i><i style="left:34%;top:74%;font-size:15px;animation-delay:0.13s">✦</i><i style="left:42%;top:4%;font-size:15px;animation-delay:0.11s">✦</i><i style="left:50%;top:8%;font-size:8px;animation-delay:1.71s">✦</i><i style="left:57%;top:8%;font-size:8px;animation-delay:1.04s">✦</i><i style="left:65%;top:74%;font-size:8px;animation-delay:1.76s">✦</i><i style="left:72%;top:4%;font-size:10px;animation-delay:0.52s">✦</i><i style="left:80%;top:14%;font-size:8px;animation-delay:1.03s">✦</i><i style="left:88%;top:38%;font-size:10px;animation-delay:0.19s">✦</i><i style="left:95%;top:38%;font-size:10px;animation-delay:0.67s">✦</i></span></button><button data-tab="s2" aria-pressed="false">TNPS <span class="phone" aria-hidden="true"><b>010</b></span></button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s6" aria-pressed="false">جدول الشهر 🗓️</button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s8" aria-pressed="false">SKU</button><button data-tab="s7" aria-pressed="false">SRs</button></nav>
 <section id="s1">
 <div class="row keep"><label for="month">الشهر</label><input id="month" type="month"></div>
 <div class="board"><h2 class="top3" dir="ltr">✦ Top 3 Employees ✦</h2>
