@@ -169,7 +169,7 @@ nav button[data-tab=s3][aria-pressed=true] .urgent{color:#fff}
 <body class="ro">
 <main>
 <div class="top"><button id="loginBtn">Admin Login</button></div>
-<div id="loginBox" hidden><div class="row keep"><input id="email" type="email" placeholder="User" dir="ltr"></div><div class="row keep"><input id="pass" type="password" placeholder="Password" dir="ltr"><button class="go" id="signIn">دخول</button></div></div>
+<div id="loginBox" hidden><div class="row keep"><input id="email" type="text" autocapitalize="none" autocorrect="off" autocomplete="username" placeholder="User" dir="ltr"></div><div class="row keep"><input id="pass" type="password" placeholder="Password" dir="ltr"><button class="go" id="signIn">دخول</button></div></div>
 <header class="brand" dir="ltr"><h1 dir="ltr">Awlad Sakr ElBahr Store</h1><div class="by">By : Pola Fouad</div></header>
 <nav><button data-tab="s1" aria-pressed="true"><svg class="royal" viewBox="0 0 48 30" aria-hidden="true"><path d="M8 26L4 7l11 9 9-14 9 14 11-9-4 19z" fill="#f2b705"/><path d="M9 28h30" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="3" r="2.5" fill="#fff3b0"/><circle cx="44" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="20" r="3" fill="#d32020"/></svg><span class="gold">أشطر ناس</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم<span class="glit" aria-hidden="true"><i style="left:4%;top:62%;font-size:10px;animation-delay:0.71s">✦</i><i style="left:12%;top:4%;font-size:8px;animation-delay:1.48s">✦</i><i style="left:19%;top:4%;font-size:12px;animation-delay:1.05s">✦</i><i style="left:27%;top:8%;font-size:10px;animation-delay:0.07s">✦</i><i style="left:34%;top:74%;font-size:15px;animation-delay:0.13s">✦</i><i style="left:42%;top:4%;font-size:15px;animation-delay:0.11s">✦</i><i style="left:50%;top:8%;font-size:8px;animation-delay:1.71s">✦</i><i style="left:57%;top:8%;font-size:8px;animation-delay:1.04s">✦</i><i style="left:65%;top:74%;font-size:8px;animation-delay:1.76s">✦</i><i style="left:72%;top:4%;font-size:10px;animation-delay:0.52s">✦</i><i style="left:80%;top:14%;font-size:8px;animation-delay:1.03s">✦</i><i style="left:88%;top:38%;font-size:10px;animation-delay:0.19s">✦</i><i style="left:95%;top:38%;font-size:10px;animation-delay:0.67s">✦</i></span></button><button data-tab="s2" aria-pressed="false">TNPS <span class="phone" aria-hidden="true"><b>010</b></span></button><button data-tab="s4" aria-pressed="false">Instalment <span class="fire">🔥</span></button><button data-tab="s6" aria-pressed="false">جدول الشهر 🗓️</button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s8" aria-pressed="false">SKU</button><button data-tab="s7" aria-pressed="false">SRs</button></nav>
 <section id="s1">
@@ -477,9 +477,9 @@ onAuthStateChanged(auth,u=>{
   render();renderNews();
 });
 $('loginBtn').onclick=()=>{if(auth.currentUser)signOut(auth);else $('loginBox').hidden=!$('loginBox').hidden};
-$('signIn').onclick=()=>signInWithEmailAndPassword(auth,$('email').value.trim(),$('pass').value)
+$('signIn').onclick=()=>signInWithEmailAndPassword(auth,$('email').value.trim().toLowerCase()==='pola'?'bolafouad191@gmail.com':$('email').value.trim(),$('pass').value)
   .then(()=>{$('pass').value='';status.textContent=''})
-  .catch(()=>status.textContent='الإيميل أو الباسورد غلط');
+  .catch(()=>status.textContent='اليوزر أو الباسورد غلط');
 })();
 </script>
 </body>
