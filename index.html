@@ -260,6 +260,18 @@ body:not(.ro) #loginBtn::after{background:#30d158;box-shadow:0 0 8px 2px #30d158
 #loginBtn:active{transform:scale(.94)}
 @keyframes scan{from{top:.55rem}to{top:2.1rem}}
 @media(prefers-reduced-motion:reduce){#loginBtn::after{animation:none;top:1.35rem;opacity:0}}
+#loginBox{margin:.7rem 0;padding:1rem .8rem .6rem;border:1px solid #d9b45a;border-radius:20px;background:linear-gradient(145deg,#1d1d23,#09090b 60%,#2a080b);box-shadow:0 14px 30px #0006,inset 0 1px 0 #ffffff22;animation:rise .45s ease both}
+#loginBox[hidden]{display:none}
+#loginBox .row{display:block;margin:.6rem 0}
+#loginBox input{width:100%;height:3rem;padding:0 1rem 0 3rem;border:1px solid #d9b45a66;border-radius:14px;color:#fff;font-size:16px;text-align:left;outline:0;transition:border-color .25s,box-shadow .25s}
+#loginBox input::placeholder{color:#c9b98e;letter-spacing:.1em}
+#loginBox input:focus{border-color:#ffd75a;box-shadow:0 0 0 3px #f2b70544}
+#email{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd75a'%3E%3Cpath d='M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z'/%3E%3C/svg%3E") .9rem center/1.3rem no-repeat,#ffffff0f}
+#pass{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffd75a'%3E%3Cpath d='M17 9V7A5 5 0 0 0 7 7v2H5v12h14V9zm-8-2a3 3 0 0 1 6 0v2H9z'/%3E%3C/svg%3E") .9rem center/1.3rem no-repeat,#ffffff0f}
+#loginBox .go{position:relative;overflow:hidden;width:100%;height:3rem;border:0;border-radius:14px;color:#fff;font:700 1rem Cairo,sans-serif;letter-spacing:.3em;text-transform:uppercase;background:linear-gradient(135deg,#e0242c,#6e0b12);box-shadow:0 8px 18px #d3202055}
+#loginBox .go::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,#0000,#ffffff66,#0000);animation:sweep 3s ease-in-out infinite}
+#loginBox .go:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){#loginBox,#loginBox .go::after{animation:none}}
 </style>
 </head>
 <body class="ro">
