@@ -272,14 +272,102 @@ body:not(.ro) #loginBtn::after{background:#30d158;box-shadow:0 0 8px 2px #30d158
 #loginBox .go::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,#0000,#ffffff66,#0000);animation:sweep 3s ease-in-out infinite}
 #loginBox .go:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){#loginBox,#loginBox .go::after{animation:none}}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.subs button{min-height:3rem;font-weight:700;border-radius:12px;border:1.5px solid #d9b45a;line-height:1.3;padding:.4rem .2rem}
+.subs button[aria-pressed=true]{background:linear-gradient(160deg,#e0242c,#6e0b12);color:#fff;box-shadow:0 0 14px #e0242c88}
+.soon{text-align:center;padding:1.5rem}
+.swap i{font-size:.58rem}
+nav button[data-tab=s9]{display:flex;align-items:center;justify-content:center;gap:4px;direction:ltr}
+.gift{width:32px;height:32px;flex:none;overflow:visible}
+.lid{transform-origin:10px 22px;animation:lid 3.2s cubic-bezier(.3,1.5,.5,1) infinite}
+@keyframes lid{0%,30%,85%,100%{transform:none}45%,70%{transform:translateY(-7px) rotate(-12deg)}}
+.pops circle{opacity:0;animation:pop1 3.2s ease-out infinite}
+.pops circle:nth-child(2){animation-name:pop2}.pops circle:nth-child(3){animation-name:pop3}
+@keyframes pop1{0%,35%{opacity:0;transform:none}45%{opacity:1}70%,100%{opacity:0;transform:translate(-13px,-15px)}}
+@keyframes pop2{0%,38%{opacity:0;transform:none}48%{opacity:1}74%,100%{opacity:0;transform:translate(2px,-20px)}}
+@keyframes pop3{0%,41%{opacity:0;transform:none}51%{opacity:1}78%,100%{opacity:0;transform:translate(15px,-13px)}}
+@media(prefers-reduced-motion:reduce){.lid,.pops circle{animation:none}}
+.links{width:34px;height:34px;flex:none}
+.ico{opacity:0;transform-origin:22px 22px;animation:cycle 8s cubic-bezier(.3,1.4,.5,1) infinite both}
+.ico:nth-child(2){animation-delay:2s}.ico:nth-child(3){animation-delay:4s}.ico:nth-child(4){animation-delay:6s}
+@keyframes cycle{0%{opacity:0;transform:scale(.3) rotate(-90deg)}5%,23%{opacity:1;transform:none}28%,100%{opacity:0;transform:scale(1.35) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){.ico{animation:none}.ico:first-child{opacity:1}}
+.links{width:40px;height:40px;overflow:visible;filter:drop-shadow(0 3px 6px #0006)}
+.orbit{transform-origin:22px 22px;animation:spin2 2.4s linear infinite}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.halo{transform-origin:22px 22px;animation:wave2 2s ease-out infinite}
+@keyframes wave2{from{transform:scale(1);opacity:.9}to{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.orbit,.halo{animation:none}}
+.links{width:30px;height:30px;filter:drop-shadow(0 4px 7px #0007);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-2px)}}
+.ico{animation-name:morph;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+@keyframes morph{0%{opacity:0;transform:translateY(12px) scale(.75)}7%,25%{opacity:1;transform:none}32%,100%{opacity:0;transform:translateY(-12px) scale(.75)}}
+@media(prefers-reduced-motion:reduce){.links{animation:none}}
+nav button[data-tab=s9]{gap:6px;padding-inline:.25rem}
+.links{width:38px;height:38px;flex:none;animation:none;overflow:visible}
+.bname{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bname b{font:400 1.35rem/1.15 Lalezar,Cairo,sans-serif;letter-spacing:.03em}
+.meter{display:block;height:6px;border-radius:6px;background:#ffffff2e;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:6px;background:repeating-linear-gradient(90deg,#0000 0 7px,#0006 7px 9px),linear-gradient(90deg,#ff4d55,#ffd75a,#43e6a0);animation:use 4s ease-in-out infinite alternate}
+@keyframes use{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 75% 0 0)}}
+.quota{stroke-dasharray:100 100;animation:drain 2s ease-in-out infinite}
+@keyframes drain{0%{stroke-dashoffset:100;stroke:#43e6a0}30%{stroke-dashoffset:0;stroke:#43e6a0}70%{stroke:#ffd75a}100%{stroke-dashoffset:78;stroke:#ff4d55}}
+@media(prefers-reduced-motion:reduce){.meter i,.quota{animation:none}}
+.qrow{display:flex;align-items:center;gap:3px}
+.qrow .meter{flex:1;min-width:2.4rem}
+.meter i{animation:none;transition:width .06s linear}
+.pct{font:700 .62rem/1 ui-monospace,Menlo,monospace;min-width:2.3em;text-align:right}
+.bname b{background:linear-gradient(110deg,#ffd75a 30%,#fff 50%,#ffd75a 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@media(prefers-reduced-motion:reduce){.bname b{animation:none}}
+.links{width:44px;height:44px;filter:drop-shadow(0 0 6px #ffd75a66)}
+.ico{animation-name:flip3d;animation-timing-function:cubic-bezier(.3,1.3,.5,1)}
+@keyframes flip3d{0%{opacity:0;transform:scaleX(0)}8%,25%{opacity:1;transform:scaleX(1)}31%,100%{opacity:0;transform:scaleX(0)}}
+.fly{animation:send 1s ease-in-out infinite alternate}
+@keyframes send{to{transform:translate(2px,-2px)}}
+@media(prefers-reduced-motion:reduce){.fly{animation:none}}
+.sim{width:28px;height:36px;flex:none;animation:tilt 4s ease-in-out infinite;filter:drop-shadow(0 4px 6px #0007)}
+@keyframes tilt{0%,100%{transform:perspective(200px) rotateY(-22deg)}50%{transform:perspective(200px) rotateY(22deg)}}
+.roll{display:block;position:relative;height:1.1rem;min-width:4.2rem;overflow:hidden}
+.roll i{position:absolute;inset:0;font:700 .72rem/1.1rem Cairo,sans-serif;font-style:normal;letter-spacing:.08em;color:#ffd75a;text-align:center;animation:rollw 8s ease-in-out infinite both}
+.roll i:nth-child(2){animation-delay:2s}.roll i:nth-child(3){animation-delay:4s}.roll i:nth-child(4){animation-delay:6s}
+@keyframes rollw{0%{transform:translateY(100%);opacity:0}5%,23%{transform:none;opacity:1}28%,100%{transform:translateY(-100%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sim{animation:none}.roll i{animation:none;opacity:0}.roll i:first-child{opacity:1}}
+.bname b{background:none;color:#fff;animation:none}
+.roll{min-width:5.6rem}
+.roll i{white-space:nowrap;letter-spacing:0;font-size:.68rem;animation-name:six;animation-duration:12s}
+@keyframes six{0%{transform:translateY(100%);opacity:0}3%,15%{transform:none;opacity:1}19%,100%{transform:translateY(-100%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.roll i{animation:none}}
+.bname b.wavy{display:flex;justify-content:center;font:400 1.35rem/1.6 Pacifico,cursive;letter-spacing:0;color:#fff}
+.wavy em{display:inline-block;font-style:normal;animation:wavey 2.4s ease-in-out infinite;text-shadow:0 0 8px #ffffff80}
+@keyframes wavey{0%,40%,100%{transform:none}20%{transform:translateY(-5px) rotate(-6deg);text-shadow:0 0 12px #ffd75a,0 0 4px #ffd75a}}
+.roll i{font:400 .72rem/1.1rem Righteous,Cairo,sans-serif;background:linear-gradient(90deg,#ffd75a,#ff8a7a,#6cc7ff,#ffd75a) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation-name:six,hue;animation-duration:12s,3s;animation-iteration-count:infinite;animation-timing-function:ease-in-out,linear}
+@keyframes hue{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.wavy em,.roll i{animation:none}}
+.sim{width:40px;height:46px;overflow:visible;animation:floaty 3s ease-in-out infinite;filter:drop-shadow(0 0 7px #ff3b4888)}
+@keyframes floaty{50%{transform:translateY(-3px)}}
+.card3{transform-origin:19px 30px;animation:spin3 5s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes spin3{0%,60%{transform:scaleX(1)}70%{transform:scaleX(0)}80%{transform:scaleX(-1)}90%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.glint{animation:glint 2.5s ease-in-out infinite}
+@keyframes glint{0%{x:-22px}60%,100%{x:70px}}
+.trace{stroke-dasharray:100;animation:trace 5s ease-in-out infinite}
+@keyframes trace{0%{stroke-dashoffset:100}35%,100%{stroke-dashoffset:0}}
+.sig path{opacity:0;animation:sig 1.8s ease-in-out infinite}
+.sig path:nth-child(2){animation-delay:.25s}.sig path:nth-child(3){animation-delay:.5s}
+@keyframes sig{0%,100%{opacity:0}35%,60%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sim,.card3,.glint,.trace,.sig path{animation:none}.sig path{opacity:1}}
+.bname b.plain{font:inherit;font-weight:700;letter-spacing:0;color:#fff;background:none;animation:none}
+.bname b.plain{font-size:1.25rem;line-height:1.4}
+nav button[data-tab=s8]>span:first-child{font-size:1.45rem;font-weight:700;line-height:1.3}
+.bname b.plain,nav button[data-tab=s7]>span:first-child,nav button[data-tab=s8]>span:first-child{font-size:1.15rem;font-weight:700;line-height:1.35}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
 <body class="ro">
 <main>
 <div class="top"><button id="loginBtn">Admin Login</button><button id="theme" aria-label="Night mode"><span class="stars" aria-hidden="true">✦ ·<br>· ✧</span><span class="cloud" aria-hidden="true"></span><span class="orb" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
 <div id="loginBox" hidden><div class="row keep"><input id="email" type="text" autocapitalize="none" autocorrect="off" autocomplete="username" placeholder="User" dir="ltr"></div><div class="row keep"><input id="pass" type="password" placeholder="Password" dir="ltr"><button class="go" id="signIn">Login</button></div></div>
 <header class="brand" dir="ltr"><h1 dir="ltr">Awlad Sakr ElBahr Store</h1><div class="by">By : Pola Fouad</div></header>
-<nav><button data-tab="s1" aria-pressed="true"><svg class="royal" viewBox="0 0 48 30" aria-hidden="true"><path d="M8 26L4 7l11 9 9-14 9 14 11-9-4 19z" fill="#f2b705"/><path d="M9 28h30" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="3" r="2.5" fill="#fff3b0"/><circle cx="44" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="20" r="3" fill="#d32020"/></svg><span class="gold">أشطر ناس</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم<span class="glit" aria-hidden="true"><i style="left:4%;top:62%;font-size:10px;animation-delay:0.71s">✦</i><i style="left:12%;top:4%;font-size:8px;animation-delay:1.48s">✦</i><i style="left:19%;top:4%;font-size:12px;animation-delay:1.05s">✦</i><i style="left:27%;top:8%;font-size:10px;animation-delay:0.07s">✦</i><i style="left:34%;top:74%;font-size:15px;animation-delay:0.13s">✦</i><i style="left:42%;top:4%;font-size:15px;animation-delay:0.11s">✦</i><i style="left:50%;top:8%;font-size:8px;animation-delay:1.71s">✦</i><i style="left:57%;top:8%;font-size:8px;animation-delay:1.04s">✦</i><i style="left:65%;top:74%;font-size:8px;animation-delay:1.76s">✦</i><i style="left:72%;top:4%;font-size:10px;animation-delay:0.52s">✦</i><i style="left:80%;top:14%;font-size:8px;animation-delay:1.03s">✦</i><i style="left:88%;top:38%;font-size:10px;animation-delay:0.19s">✦</i><i style="left:95%;top:38%;font-size:10px;animation-delay:0.67s">✦</i></span></button><button data-tab="s2" aria-pressed="false">TNPS <svg class="mob" viewBox="0 0 40 52" aria-hidden="true"><rect x="7" y="1" width="26" height="50" rx="6" fill="#15161a" stroke="#fff" stroke-width="1.6"/><path d="M16 5.5h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="20" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">010</text><circle cx="14" cy="39" r="5.5" fill="#22c55e"/><circle cx="26" cy="39" r="5.5" fill="#ef4444"/><path transform="translate(14 39)" d="M-3-2.2q-.3 3 2 4.600t4 1.400l.5-1.700-2-1-.9.9q-1.700-.8-2.300-2.400l1-.9-.7-2z" fill="#fff"/><path transform="translate(26 39) rotate(135)" d="M-3-2.2q-.3 3 2 4.600t4 1.400l.5-1.700-2-1-.9.9q-1.700-.8-2.300-2.400l1-.9-.7-2z" fill="#fff"/></svg></button><button data-tab="s4" aria-pressed="false"><span class="offer">Installment <svg class="flame" viewBox="0 0 32 40" aria-hidden="true"><path class="f1" d="M16 1C19 10 30 14 29 26c-1 8-7 13-13 13S3 34 3 26c0-6 4-9 6-14 1 4 3 5 4 5 0-6 1-11 3-16z" fill="#e5210f"/><path class="f2" d="M17 13c2 6 8 9 7 17-1 5-4 8-8 8s-8-3-8-8c0-5 4-6 5-11 1 3 2 3 3 3-1-3 0-6 1-9z" fill="#ff8a00"/><path class="f3" d="M16 24c2 4 5 5 4.500 9-.5 3-2 4.500-4.500 4.500s-4.500-2-4.500-4.500c0-4 3-5 4.500-9z" fill="#ffe45c"/></svg></span></button><button data-tab="s6" aria-pressed="false">جدول الشهر <svg class="cal" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="7" width="34" height="34" rx="6" fill="#fff"/><path d="M5 15v-2q0-6 6-6h22q6 0 6 6v2z" fill="#d32020"/><path d="M13 3v8M31 3v8" stroke="#f2b705" stroke-width="3" stroke-linecap="round"/><g fill="#c9ccd3"><rect class="day" x="9" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.0s"/><rect class="day" x="16" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.25s"/><rect class="day" x="23" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.5s"/><rect class="day" x="30" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.75s"/><rect class="day" x="9" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.0s"/><rect class="day" x="16" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.25s"/><rect class="day" x="23" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.5s"/><rect class="day" x="30" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.75s"/><rect class="day" x="9" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.0s"/><rect class="day" x="16" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.25s"/><rect class="day" x="23" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.5s"/><rect class="day" x="30" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.75s"/></g><path class="page" d="M5 15h34v20q0 6-6 6H11q-6 0-6-6z" fill="#ffe9b0"/></svg></button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s8" aria-pressed="false"><span>SKU</span><span class="type" dir="ltr" aria-hidden="true"><b id="typed">207</b></span></button><button data-tab="s7" aria-pressed="false"><span>SRs</span><span class="swap" dir="ltr"><i>Store - NA - Individual</i><i>Store - NA - Corporate</i></span></button></nav>
+<nav><button data-tab="s1" aria-pressed="true"><svg class="royal" viewBox="0 0 48 30" aria-hidden="true"><path d="M8 26L4 7l11 9 9-14 9 14 11-9-4 19z" fill="#f2b705"/><path d="M9 28h30" stroke="#ffe08a" stroke-width="3" stroke-linecap="round"/><circle cx="4" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="3" r="2.5" fill="#fff3b0"/><circle cx="44" cy="6" r="2.5" fill="#fff3b0"/><circle cx="24" cy="20" r="3" fill="#d32020"/></svg><span class="gold">أشطر ناس</span></button><button data-tab="s5" aria-pressed="false">نجم اليوم<span class="glit" aria-hidden="true"><i style="left:4%;top:62%;font-size:10px;animation-delay:0.71s">✦</i><i style="left:12%;top:4%;font-size:8px;animation-delay:1.48s">✦</i><i style="left:19%;top:4%;font-size:12px;animation-delay:1.05s">✦</i><i style="left:27%;top:8%;font-size:10px;animation-delay:0.07s">✦</i><i style="left:34%;top:74%;font-size:15px;animation-delay:0.13s">✦</i><i style="left:42%;top:4%;font-size:15px;animation-delay:0.11s">✦</i><i style="left:50%;top:8%;font-size:8px;animation-delay:1.71s">✦</i><i style="left:57%;top:8%;font-size:8px;animation-delay:1.04s">✦</i><i style="left:65%;top:74%;font-size:8px;animation-delay:1.76s">✦</i><i style="left:72%;top:4%;font-size:10px;animation-delay:0.52s">✦</i><i style="left:80%;top:14%;font-size:8px;animation-delay:1.03s">✦</i><i style="left:88%;top:38%;font-size:10px;animation-delay:0.19s">✦</i><i style="left:95%;top:38%;font-size:10px;animation-delay:0.67s">✦</i></span></button><button data-tab="s2" aria-pressed="false">TNPS <svg class="mob" viewBox="0 0 40 52" aria-hidden="true"><rect x="7" y="1" width="26" height="50" rx="6" fill="#15161a" stroke="#fff" stroke-width="1.6"/><path d="M16 5.5h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><text x="20" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">010</text><circle cx="14" cy="39" r="5.5" fill="#22c55e"/><circle cx="26" cy="39" r="5.5" fill="#ef4444"/><path transform="translate(14 39)" d="M-3-2.2q-.3 3 2 4.600t4 1.400l.5-1.700-2-1-.9.9q-1.700-.8-2.300-2.400l1-.9-.7-2z" fill="#fff"/><path transform="translate(26 39) rotate(135)" d="M-3-2.2q-.3 3 2 4.600t4 1.400l.5-1.700-2-1-.9.9q-1.700-.8-2.300-2.400l1-.9-.7-2z" fill="#fff"/></svg></button><button data-tab="s4" aria-pressed="false"><span class="offer">Installment <svg class="flame" viewBox="0 0 32 40" aria-hidden="true"><path class="f1" d="M16 1C19 10 30 14 29 26c-1 8-7 13-13 13S3 34 3 26c0-6 4-9 6-14 1 4 3 5 4 5 0-6 1-11 3-16z" fill="#e5210f"/><path class="f2" d="M17 13c2 6 8 9 7 17-1 5-4 8-8 8s-8-3-8-8c0-5 4-6 5-11 1 3 2 3 3 3-1-3 0-6 1-9z" fill="#ff8a00"/><path class="f3" d="M16 24c2 4 5 5 4.500 9-.5 3-2 4.500-4.500 4.500s-4.500-2-4.500-4.500c0-4 3-5 4.500-9z" fill="#ffe45c"/></svg></span></button><button data-tab="s6" aria-pressed="false">جدول الشهر <svg class="cal" viewBox="0 0 44 44" aria-hidden="true"><rect x="5" y="7" width="34" height="34" rx="6" fill="#fff"/><path d="M5 15v-2q0-6 6-6h22q6 0 6 6v2z" fill="#d32020"/><path d="M13 3v8M31 3v8" stroke="#f2b705" stroke-width="3" stroke-linecap="round"/><g fill="#c9ccd3"><rect class="day" x="9" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.0s"/><rect class="day" x="16" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.25s"/><rect class="day" x="23" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.5s"/><rect class="day" x="30" y="18" width="5" height="5" rx="1.2" style="animation-delay:0.75s"/><rect class="day" x="9" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.0s"/><rect class="day" x="16" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.25s"/><rect class="day" x="23" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.5s"/><rect class="day" x="30" y="25" width="5" height="5" rx="1.2" style="animation-delay:1.75s"/><rect class="day" x="9" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.0s"/><rect class="day" x="16" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.25s"/><rect class="day" x="23" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.5s"/><rect class="day" x="30" y="32" width="5" height="5" rx="1.2" style="animation-delay:2.75s"/></g><path class="page" d="M5 15h34v20q0 6-6 6H11q-6 0-6-6z" fill="#ffe9b0"/></svg></button><button data-tab="s3" aria-pressed="false"><span class="urgent">عاجل</span></button><button data-tab="s8" aria-pressed="false"><span>SKU</span><span class="type" dir="ltr" aria-hidden="true"><b id="typed">207</b></span></button><button data-tab="s7" aria-pressed="false"><span>SRs</span><span class="swap" dir="ltr"><i>Store - NA - Individual</i><i>Store - NA - Corporate</i></span></button><button data-tab="s9" aria-pressed="false"><svg class="sim" viewBox="0 0 46 52" aria-hidden="true"><defs><linearGradient id="simR" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5a63"/><stop offset=".5" stop-color="#d3101c"/><stop offset="1" stop-color="#6e0b12"/></linearGradient><linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8cc"/><stop offset=".5" stop-color="#f2b705"/><stop offset="1" stop-color="#a87400"/></linearGradient><linearGradient id="gl"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="cut"><path d="M7 9h18l11 11v25q0 5-5 5H7q-5 0-5-5V14q0-5 5-5z"/></clipPath></defs><g class="card3"><path d="M7 9h18l11 11v25q0 5-5 5H7q-5 0-5-5V14q0-5 5-5z" fill="url(#simR)" stroke="#ffd75a" stroke-width="1.4"/><rect x="8" y="24" width="22" height="20" rx="4.500" fill="url(#chip)"/><path class="trace" pathLength="100" d="M8 30.500h7v7H8M30 30.500h-7v7h7M15 24v20M23 24v20M15 34h8" fill="none" stroke="#7a5300" stroke-width="1.3"/><g clip-path="url(#cut)"><rect class="glint" x="-22" y="4" width="14" height="52" fill="url(#gl)" transform="skewX(-18)"/></g></g><g class="sig" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M31 11q3 0 5 2"/><path d="M31 6q6 0 10 5"/><path d="M31 1q9 0 14 8"/></g></svg><span class="bname"><b class="plain">Bundles</b><span class="roll" dir="ltr"><i style="animation-delay:0s">Flex</i><i style="animation-delay:2s">Mobile Internet</i><i style="animation-delay:4s">ADSL</i><i style="animation-delay:6s">At Home</i><i style="animation-delay:8s">Red</i><i style="animation-delay:10s">Business</i></span></span></button></nav>
 <section id="s1">
 <div class="row keep"><label for="month">الشهر</label><input id="month" type="month"></div>
 <div class="board"><h2 class="top3" dir="ltr">✦ Top 3 Employees ✦</h2>
@@ -301,6 +389,7 @@ body:not(.ro) #loginBtn::after{background:#30d158;box-shadow:0 0 8px 2px #30d158
 <section id="s6" hidden><div class="row"><input id="tbImg" type="file" accept="image/*" multiple><button class="go" id="tbAdd">ارفع الجدول</button></div><ol id="tables"></ol></section>
 <section id="s7" hidden><div class="row keep"><input id="srFind" type="search" placeholder="Search 🔍"></div><div class="row keep favs"><button class="on" data-fav="sr" data-v="">الكل</button><button data-fav="sr" data-v="1">⭐ Favorite</button></div><div class="row"><textarea id="srWhen" placeholder="بنستخدمها امتى؟" maxlength="2000" rows="3"></textarea></div><div class="row"><textarea id="srCode" placeholder="SR" maxlength="2000" rows="3" dir="auto"></textarea></div><div class="row"><button class="go" id="srAdd">انشر</button></div><ol id="srs"></ol></section>
 <section id="s8" hidden><div class="row keep"><input id="skuFind" type="search" placeholder="Search SKU 🔍"></div><div class="row keep favs"><button class="on" data-fav="sku" data-v="">الكل</button><button data-fav="sku" data-v="1">⭐ Favorite</button></div><div class="row"><textarea id="skuWhat" placeholder="بيعمل ايه؟" maxlength="2000" rows="3"></textarea></div><div class="row"><input id="skuCode" placeholder="SKU" maxlength="200" dir="auto"><button class="go" id="skuAdd">انشر</button></div><ol id="skus"></ol></section>
+<section id="s9" hidden><div class="subs" dir="ltr"><button data-sub="b0" aria-pressed="true">Flex</button><button data-sub="b1" aria-pressed="false">Mobile Internet</button><button data-sub="b2" aria-pressed="false">ADSL</button><button data-sub="b3" aria-pressed="false">At Home</button><button data-sub="b4" aria-pressed="false">Red</button><button data-sub="b5" aria-pressed="false">Business</button></div><div id="b0" class="panel"><h3 class="mid" dir="ltr">Flex</h3><div class="mute soon">لسه مفيش محتوى</div></div><div id="b1" class="panel" hidden><h3 class="mid" dir="ltr">Mobile Internet</h3><div class="mute soon">لسه مفيش محتوى</div></div><div id="b2" class="panel" hidden><h3 class="mid" dir="ltr">ADSL</h3><div class="mute soon">لسه مفيش محتوى</div></div><div id="b3" class="panel" hidden><h3 class="mid" dir="ltr">At Home</h3><div class="mute soon">لسه مفيش محتوى</div></div><div id="b4" class="panel" hidden><h3 class="mid" dir="ltr">Red</h3><div class="mute soon">لسه مفيش محتوى</div></div><div id="b5" class="panel" hidden><h3 class="mid" dir="ltr">Business</h3><div class="mute soon">لسه مفيش محتوى</div></div></section>
 <small id="status">جاري التحميل…</small>
 </main>
 <script type="module">
@@ -634,5 +723,9 @@ set(t);
 btn.onclick=()=>{set(t==='dark'?'light':'dark');try{localStorage.setItem('theme',t)}catch(e){}};
 })();
 </script>
+<script>
+document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>document.querySelectorAll('[data-sub]').forEach(x=>{x.setAttribute('aria-pressed',x===b);document.getElementById(x.dataset.sub).hidden=x!==b}));
+</script>
+
 </body>
 </html>
