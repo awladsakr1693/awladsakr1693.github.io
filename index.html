@@ -473,6 +473,12 @@ button.link.edit{margin-inline-end:.6rem;color:#2f7de1}
 .editBox input,.editBox textarea{display:block;width:100%;margin-top:.2rem}
 .editBox .bar2{display:flex;gap:.5rem;margin-top:.4rem}.editBox .bar2 button{flex:1}
 .editMsg{display:block;text-align:center;min-height:1.4em}
+/* month picker */
+.monthBox{flex:1;display:flex;align-items:center;gap:.4rem;padding:.3rem;border-radius:2rem;background:linear-gradient(135deg,#1c1c20,#4a0e16);border:1.5px solid #f2b705aa;box-shadow:0 6px 14px #0003}
+.monthFace{position:relative;flex:1;display:flex;justify-content:center;align-items:center;gap:.45rem;color:#fff}
+.monthFace b{font-size:1.15rem;color:#ffd75a}.monthFace small{color:#ddd}
+.monthFace input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+button.monthStep{flex:none;width:2.2rem;height:2.2rem;padding:0;border:0;border-radius:50%;background:linear-gradient(135deg,#ffd75a,#f2b705);color:#2b1d00;font-size:1.4rem;font-weight:700;line-height:1}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
@@ -490,7 +496,7 @@ button.link.edit{margin-inline-end:.6rem;color:#2f7de1}
 <div id="trash"></div>
 <div class="row"><input id="name" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add">ضيف موظف</button></div>
 </section>
-<section id="s2" hidden><ol id="today"></ol><div id="trash2"></div><div class="row"><input id="name2" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add2">ضيف موظف</button></div></section>
+<section id="s2" hidden><div class="row keep"><label for="tMonth">الشهر</label><input id="tMonth" type="month"></div><ol id="today"></ol><div id="trash2"></div><div class="row"><input id="name2" placeholder="اسم موظف جديد" maxlength="60"><button class="go" id="add2">ضيف موظف</button></div></section>
 <section id="s3" hidden><div class="row"><textarea id="newsText" placeholder="اكتب خبر جديد" maxlength="1000" rows="2"></textarea></div><div class="row"><input id="newsImg" type="file" accept="image/*"><button class="go" id="newsAdd">انشر</button></div><ol id="news"></ol></section>
 <section id="s4" hidden><div class="row"><textarea id="instText" placeholder="اكتب بوست جديد" maxlength="1000" rows="2"></textarea></div><div class="row"><input id="instImg" type="file" accept="image/*"><button class="go" id="instAdd">انشر</button></div><ol id="inst"></ol></section>
 <section id="s5" hidden><h2 class="grand">نجم الشهر حتى الآن</h2><div id="champ"></div><template id="crownTpl"><svg viewBox="0 0 64 44"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3b0"/><stop offset=".55" stop-color="#f2b705"/><stop offset="1" stop-color="#a87400"/></linearGradient></defs><path d="M10 34L5 11l15 11L32 4l12 18 15-11-5 23z" fill="url(#cg)" stroke="#8a6200"/><rect x="10" y="35" width="44" height="7" rx="3" fill="url(#cg)" stroke="#8a6200"/><g fill="#fff3b0"><circle cx="5" cy="10" r="4"/><circle cx="32" cy="4" r="4"/><circle cx="59" cy="10" r="4"/></g><circle cx="32" cy="27" r="4" fill="#d32020" stroke="#fff3b0"/></svg></template>
@@ -519,6 +525,8 @@ let emps={}, col=null, ready=false, confirming=null;
 const rows={};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const month=()=>$('month').value||thisMonth;
+const tMonth=()=>$('tMonth').value||thisMonth;
+$('tMonth').value=thisMonth;
 const entries=e=>(e.months&&e.months[month()])||[];
 const sum=e=>entries(e).reduce((s,v)=>s+v,0);
 const fmt=n=>n.toLocaleString('en-US');
@@ -583,7 +591,7 @@ function renderPodium(){
 function render(){
   for(const k in rows)if(!emps[rows[k].id]||emps[rows[k].id].deleted){rows[k].li.remove();delete rows[k]}
   const focused=document.activeElement;
-  fill(list,month);fill($('today'),()=>thisMonth);
+  fill(list,month);fill($('today'),tMonth);
   renderPodium();
   for(const [box,today] of [['trash',false],['trash2',true]])$(box).replaceChildren(...Object.keys(emps).filter(i=>{const e=emps[i];return today?e.board==='today'&&e.deleted:e.board!=='today'&&belongs(e,month())&&(e.deleted||(e.hidden&&e.hidden[month()]))}).map(id=>{
     const b=el('button','link','رجّع '+emps[id].name);
@@ -610,7 +618,7 @@ const addEmp=(field,board)=>{
 for(const [btn,field,board] of [['add','name','top'],['add2','name2','today']]){
   $(btn).onclick=()=>addEmp(field,board);$(field).onkeydown=e=>{if(e.key==='Enter')addEmp(field,board)};
 }
-$('month').onchange=render;
+$('month').onchange=$('tMonth').onchange=render;
 
 let news={},inst={},stars={},likes={},seenMem=0,likePop=null,confirmDel=null,stopStars=null;
 const say=t=>status.textContent=t;
@@ -773,6 +781,15 @@ function watchStars(){
   stopStars=onSnapshot(query(collection(fs,'stars'),where('date','>=',m+'-01'),where('date','<=',m+'-31')),s=>{stars=docs(s);renderStars()},loadFail);
 }
 $('stMonth').onchange=watchStars;
+for(const id of ['month','stMonth','tMonth']){
+  const inp=$(id),row=inp.parentElement,box=el('div','monthBox'),face=el('div','monthFace'),name=el('b'),year=el('small');
+  const show=()=>{const d=new Date((inp.value||thisMonth)+'-01T12:00');name.textContent=d.toLocaleDateString('ar-EG',{month:'long'});year.textContent=d.getFullYear()};
+  const step=(k,sign)=>{const b=el('button','monthStep',sign);b.type='button';b.setAttribute('aria-label',k<0?'الشهر اللي فات':'الشهر الجاي');
+    b.onclick=()=>{const [y,m]=(inp.value||thisMonth).split('-').map(Number),d=new Date(y,m-1+k,1);inp.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');inp.dispatchEvent(new Event('change'))};return b};
+  inp.setAttribute('aria-label','الشهر');inp.onclick=()=>{try{inp.showPicker()}catch(e){}};
+  inp.addEventListener('change',show);
+  face.append(el('span','monthIcon','📅'),name,year,inp);box.append(step(-1,'›'),face,step(1,'‹'));row.replaceChildren(box);row.classList.add('monthRow');show();
+}
 let tables={},srs={},skus={};
 const norm=t=>String(t).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 let favs=new Set(),picked=null;
