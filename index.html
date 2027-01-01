@@ -477,8 +477,14 @@ button.link.edit{margin-inline-end:.6rem;color:#2f7de1}
 .monthBox{flex:1;display:flex;align-items:center;gap:.4rem;padding:.3rem;border-radius:2rem;background:linear-gradient(135deg,#1c1c20,#4a0e16);border:1.5px solid #f2b705aa;box-shadow:0 6px 14px #0003}
 .monthFace{position:relative;flex:1;display:flex;justify-content:center;align-items:center;gap:.45rem;color:#fff}
 .monthFace b{font-size:1.15rem;color:#ffd75a}.monthFace small{color:#ddd}
-.monthFace input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.monthPick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
 button.monthStep{flex:none;width:2.2rem;height:2.2rem;padding:0;border:0;border-radius:50%;background:linear-gradient(135deg,#ffd75a,#f2b705);color:#2b1d00;font-size:1.4rem;font-weight:700;line-height:1}
+.monthBox{flex-wrap:wrap;justify-content:center;border-radius:22px;padding:.55rem .6rem}
+.monthFace{flex-direction:column;gap:0;line-height:1.25}
+.monthFace b{font-size:1.7rem;text-shadow:0 0 14px #f2b70588}
+.monthFace small{font-size:.75rem;letter-spacing:.25em}
+.monthPick{position:relative;flex-basis:100%;width:fit-content;max-width:11rem;margin:.1rem auto 0;text-align:center;padding:.2rem 1rem;border-radius:2rem;border:1px solid #f2b705aa;color:#ffd75a;font-size:.85rem;font-weight:700;flex:0 0 auto}
+.monthBox{display:grid;grid-template-columns:auto 1fr auto}.monthPick{grid-column:1/-1;justify-self:center}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
@@ -788,7 +794,8 @@ for(const id of ['month','stMonth','tMonth']){
     b.onclick=()=>{const [y,m]=(inp.value||thisMonth).split('-').map(Number),d=new Date(y,m-1+k,1);inp.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');inp.dispatchEvent(new Event('change'))};return b};
   inp.setAttribute('aria-label','الشهر');inp.onclick=()=>{try{inp.showPicker()}catch(e){}};
   inp.addEventListener('change',show);
-  face.append(el('span','monthIcon','📅'),name,year,inp);box.append(step(-1,'›'),face,step(1,'‹'));row.replaceChildren(box);row.classList.add('monthRow');show();
+  const pick=el('div','monthPick');pick.append(el('span','','📅 اختار الشهر'),inp);
+  face.append(name,year);box.append(step(-1,'›'),face,step(1,'‹'),pick);row.replaceChildren(box);row.classList.add('monthRow');show();
 }
 let tables={},srs={},skus={};
 const norm=t=>String(t).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
