@@ -443,6 +443,13 @@ nav button[data-tab=s2] .mob{width:30px;height:39px}
 #srs .card .fav.on::before,#skus .card .fav.on::before{content:'★'}
 #srs .card .link,#skus .card .link{position:absolute;bottom:.15rem;left:.35rem;margin:0;padding:.1rem .3rem;font-size:.68rem;color:#ffb4b4}
 #srs .card.sel,#skus .card.sel{border:2px solid #f2b705;box-shadow:0 0 0 3px #f2b70555,0 8px 18px #0004}
+/* search box and All / Favorite switch, matching the tickets */
+#srFind,#skuFind{flex:1;width:100%;text-align:center;color:#fff;background:linear-gradient(135deg,#1c1c20,#4a0e16);border:1px solid #f2b70588;border-radius:2rem;padding:.5rem 1rem;box-shadow:0 5px 12px #0002}
+#srFind::placeholder,#skuFind::placeholder{color:#ffd75acc}
+#srFind:focus,#skuFind:focus{outline:2px solid #f2b705;outline-offset:1px}
+#s7 .favs,#s8 .favs{gap:.25rem;padding:.25rem;border-radius:2rem;background:#1c1c20;border:1px solid #f2b70555}
+#s7 .favs button,#s8 .favs button{border:0;border-radius:2rem;padding:.3rem;background:transparent;color:#ddd;font-weight:700}
+#s7 .favs button.on,#s8 .favs button.on{background:linear-gradient(90deg,#ffd75a,#f2b705);color:#2b1d00}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
