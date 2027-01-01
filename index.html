@@ -450,6 +450,19 @@ nav button[data-tab=s2] .mob{width:30px;height:39px}
 #s7 .favs,#s8 .favs{gap:.25rem;padding:.25rem;border-radius:2rem;background:#1c1c20;border:1px solid #f2b70555}
 #s7 .favs button,#s8 .favs button{border:0;border-radius:2rem;padding:.3rem;background:transparent;color:#ddd;font-weight:700}
 #s7 .favs button.on,#s8 .favs button.on{background:linear-gradient(90deg,#ffd75a,#f2b705);color:#2b1d00}
+/* heart like button */
+button.like{position:relative;display:inline-flex;align-items:center;gap:.4rem;direction:ltr;border-radius:2rem;border:1.5px solid #ff4d6d88;background:#ff4d6d14;color:inherit;padding:.25rem .9rem;font-weight:700;transition:transform .15s}
+button.like:active{transform:scale(.92)}
+button.like .heart{font-size:1.35rem;line-height:1;color:#ff2d55}
+button.like .count{min-width:1.5rem;padding:0 .35rem;border-radius:2rem;background:#ff2d55;color:#fff;font-size:.75rem}
+button.like.on{border-color:transparent;background:linear-gradient(90deg,#ff2d55,#ff7a59);color:#fff;box-shadow:0 5px 14px #ff2d5566}
+button.like.on .heart{color:#fff}
+button.like.on .count{background:#fff;color:#e0113f}
+button.like.pop .heart{animation:beat .6s ease}
+button.like.pop::after{content:'♥';position:absolute;left:.9rem;top:0;color:#ff2d55;text-shadow:16px -6px #ff7a59,34px 2px #f2b705,-10px -4px #ff7a59;opacity:0;animation:burst .8s ease-out}
+@keyframes beat{30%{transform:scale(1.7)}55%{transform:scale(.85)}}
+@keyframes burst{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-34px) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){button.like.pop .heart,button.like.pop::after{animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
@@ -580,7 +593,7 @@ for(const [btn,field,board] of [['add','name','top'],['add2','name2','today']]){
 }
 $('month').onchange=render;
 
-let news={},inst={},stars={},likes={},seenMem=0,confirmDel=null,stopStars=null;
+let news={},inst={},stars={},likes={},seenMem=0,likePop=null,confirmDel=null,stopStars=null;
 const say=t=>status.textContent=t;
 const failSave=()=>say('متحفظش. اتأكد من قواعد Firestore والنت.');
 let device;try{device=localStorage.getItem('device')}catch(e){}
@@ -609,8 +622,10 @@ function picture(src){const i=el('img','photo');i.src=src;i.alt='';return i}
 function likeButton(post){
   const mine=post+'_'+device,on=!!likes[mine];
   const n=Object.values(likes).filter(l=>l.p===post).length;
-  const b=el('button',on?'like on':'like','👍 Like '+(n||''));
-  b.onclick=()=>(likes[mine]?deleteDoc(doc(fs,'likes',mine)):setDoc(doc(fs,'likes',mine),{p:post})).catch(()=>say('اللايك متسجلش'));
+  const b=el('button',(on?'like on':'like')+(likePop===mine&&on?' pop':''));
+  b.append(el('span','heart',on?'♥':'♡'),el('span','',on?'Liked':'Like'));if(n)b.append(el('span','count',n));
+  b.setAttribute('aria-pressed',on);
+  b.onclick=()=>(likePop=likes[mine]?null:mine,setTimeout(()=>{if(likePop===mine)likePop=null},900),likes[mine]?deleteDoc(doc(fs,'likes',mine)):setDoc(doc(fs,'likes',mine),{p:post})).catch(()=>say('اللايك متسجلش'));
   return b;
 }
 function feed(box,data,col,empty){
