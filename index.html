@@ -463,6 +463,16 @@ button.like.pop::after{content:'♥';position:absolute;left:.9rem;top:0;color:#f
 @keyframes beat{30%{transform:scale(1.7)}55%{transform:scale(.85)}}
 @keyframes burst{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-34px) scale(1.2)}}
 @media(prefers-reduced-motion:reduce){button.like.pop .heart,button.like.pop::after{animation:none}}
+/* admin edit */
+button.link.edit{margin-inline-end:.6rem;color:#2f7de1}
+#srs .card .link.edit,#skus .card .link.edit{bottom:auto;left:auto;top:.35rem;right:.6rem;margin:0;color:#ffd75a}
+.editBox{width:min(92vw,24rem);border:1.5px solid #f2b705;border-radius:18px;padding:1rem;background:var(--card);color:var(--ink)}
+.editBox::backdrop{background:#000a}
+.editBox h3{margin:0 0 .6rem;text-align:center}
+.editBox label{display:block;margin-bottom:.6rem;font-size:.85rem;font-weight:700}
+.editBox input,.editBox textarea{display:block;width:100%;margin-top:.2rem}
+.editBox .bar2{display:flex;gap:.5rem;margin-top:.4rem}.editBox .bar2 button{flex:1}
+.editMsg{display:block;text-align:center;min-height:1.4em}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
@@ -529,7 +539,16 @@ function makeRow(key,id,m){
     confirming=null;const e=emps[id];emps[id]=e.board==='today'?{...e,deleted:true}:{...e,hidden:{...e.hidden,[month()]:true}};save(id,emps[id]);render();
   };
   head.append(nm,tot);bar.append(fill);row.append(inp,btn);
-  li.append(head,bar,row,del);
+  const ed=editButton(()=>{
+    const e=emps[id],k=m(),old=e.pct&&e.pct[k];
+    editBox([['name','اسم الموظف','text',e.name],['v','النسبة %','text',old]],async v=>{
+      const t=v.v.replace('٫','.').replace(/[%٪]/g,''),n=toNum(t),pct={...emps[id].pct};
+      if(!v.name)return 'اكتب الاسم';
+      if(t){if(!isFinite(n)||(n<0&&!key.startsWith('today')))return 'اكتب نسبة صحيحة';pct[k]=n}else delete pct[k];
+      emps[id]={...emps[id],name:v.name,pct};save(id,emps[id]);render();
+    });
+  },'تعديل الموظف');
+  li.append(head,bar,row,ed,del);
   return rows[key]={li,id,nm,tot,fill,del};
 }
 function fill(box,m){
@@ -618,6 +637,53 @@ function delButton(key,run){
   };
   return b;
 }
+function editButton(run,label='تعديل'){const b=el('button','link edit',label);b.onclick=ev=>{ev.stopPropagation();run()};return b}
+function editBox(fields,onSave){
+  const d=el('dialog','editBox'),inputs={},msg=el('small','editMsg'),ok=el('button','go','حفظ التعديل'),no=el('button','','إلغاء'),bar=el('div','bar2');
+  d.append(el('h3','','تعديل'));
+  for(const [key,label,type,value] of fields){
+    const wrap=el('label'),i=el(type==='area'?'textarea':'input');
+    if(type==='area')i.rows=4;else i.type=type;
+    if(type==='file')i.accept='image/*';else i.value=value??'';
+    i.dir='auto';inputs[key]=i;wrap.append(el('span','',label),i);d.append(wrap);
+  }
+  ok.onclick=async()=>{
+    const v={};for(const k in inputs)v[k]=inputs[k].type==='file'?inputs[k].files[0]:inputs[k].value.trim();
+    ok.disabled=true;msg.textContent='جاري الحفظ…';
+    try{const err=await onSave(v);if(err){msg.textContent=err;ok.disabled=false;return}d.close();say('اتحفظ التعديل')}
+    catch(e){msg.textContent='متحفظش. اتأكد من قواعد Firestore والنت.';ok.disabled=false}
+  };
+  no.onclick=()=>d.close();d.onclose=()=>d.remove();
+  bar.append(ok,no);d.append(msg,bar);document.body.append(d);d.showModal();
+}
+const toNum=t=>Number(t.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
+function editPost(col,id,p){
+  editBox([['text','الكلام','area',p.text],['img','صورة جديدة (اختياري)','file']],async v=>{
+    const data={...p,text:v.text};
+    if(v.img)data.img=await shrink(v.img,900);
+    if(!data.text&&!data.img)return 'اكتب كلام أو اختار صورة';
+    await setDoc(doc(fs,col,id),data);
+  });
+}
+function editStar(id,r){
+  editBox([['name','الاسم','text',r.name],['n','عدد الخطوط','text',r.n],['date','التاريخ','date',r.date]],async v=>{
+    const n=toNum(v.n);
+    if(!v.name||!v.date||!v.n||!Number.isInteger(n)||n<0)return 'اكتب الاسم وعدد الخطوط والتاريخ';
+    await setDoc(doc(fs,'stars',id),{...r,name:v.name,n,date:v.date});
+  });
+}
+function editPair(id,r,a,la,b,lb){
+  editBox([[a,la,'area',r[a]],[b,lb,'area',r[b]]],async v=>{
+    if(!v[a]||!v[b])return 'اكتب الخانتين';
+    await setDoc(doc(fs,'stars',id),{...r,[a]:v[a],[b]:v[b]});
+  });
+}
+function editTable(id,r){
+  editBox([['img','اختار الصورة الجديدة','file']],async v=>{
+    if(!v.img)return 'اختار صورة الجدول';
+    await setDoc(doc(fs,'stars',id),{...r,img:await shrink(v.img,1800,900000)});
+  });
+}
 function picture(src){const i=el('img','photo');i.src=src;i.alt='';return i}
 function likeButton(post){
   const mine=post+'_'+device,on=!!likes[mine];
@@ -634,7 +700,7 @@ function feed(box,data,col,empty){
     const p=data[id],li=el('li'),foot=el('div','row keep');
     if(p.text)li.append(el('div','text',p.text));
     if(p.img)li.append(picture(p.img));
-    foot.append(likeButton(id),el('small','',new Date(p.at).toLocaleDateString('en-GB')),delButton(col+id,()=>deleteDoc(doc(fs,col,id))));
+    foot.append(likeButton(id),el('small','',new Date(p.at).toLocaleDateString('en-GB')),editButton(()=>editPost(col,id,p)),delButton(col+id,()=>deleteDoc(doc(fs,col,id))));
     li.append(foot);return li;
   }));
   if(!ids.length)$(box).append(el('li','mute',empty));
@@ -655,7 +721,7 @@ function renderStars(){
   $('stars').replaceChildren(...ids.map(id=>{
     const r=stars[id],li=el('li','rec'),day=el('div','cal2'),who=el('div','who'),score=el('div','score');
     day.append(el('b','',String(+r.date.slice(8))),el('span','',month3(r.date)));
-    who.append(el('div','nm',r.name),delButton('stars'+id,()=>deleteDoc(doc(fs,'stars',id))));
+    who.append(el('div','nm',r.name),editButton(()=>editStar(id,r)),delButton('stars'+id,()=>deleteDoc(doc(fs,'stars',id))));
     score.append(el('b','',String(r.n)),el('span','','خط'));
     li.append(day,who,score);return li;
   }));
@@ -717,7 +783,7 @@ function cards(box,data,find,first,a,second,b,key,empty){
   const ids=Object.keys(data).filter(id=>norm(data[id][a]+' '+data[id][b]).includes(q)&&(!favOnly[key]||favs.has(id))).sort((x,y)=>data[y].at-data[x].at);
   $(box).replaceChildren(...ids.map(id=>{
     const li=el('li'),code=el('div','text',data[id][b]);code.dir='auto';
-    li.append(el('small','',first),el('div','text',data[id][a]),el('small','',second),code,delButton(key+id,()=>deleteDoc(doc(fs,'stars',id))));
+    li.append(el('small','',first),el('div','text',data[id][a]),el('small','',second),code,editButton(()=>editPair(id,data[id],a,first,b,second)),delButton(key+id,()=>deleteDoc(doc(fs,'stars',id))));
     const f=el('button','fav'+(favs.has(id)?' on':''),favs.has(id)?'★ Favorite':'☆ Add favorite');
     f.onclick=ev=>{ev.stopPropagation();favs.has(id)?favs.delete(id):favs.add(id);try{localStorage.setItem('favs',JSON.stringify([...favs]))}catch(e){}renderExtras()};
     li.insertBefore(f,li.lastChild);
@@ -736,7 +802,7 @@ function cards(box,data,find,first,a,second,b,key,empty){
 function renderExtras(){
   const order=o=>Object.keys(o).sort((a,b)=>o[a].at-o[b].at);
   $('tables').replaceChildren(...order(tables).map(id=>{
-    const li=el('li');li.append(picture(tables[id].img),delButton('tb'+id,()=>deleteDoc(doc(fs,'stars',id))));return li;
+    const li=el('li');li.append(picture(tables[id].img),editButton(()=>editTable(id,tables[id]),'تغيير الصورة'),delButton('tb'+id,()=>deleteDoc(doc(fs,'stars',id))));return li;
   }));
   if(!Object.keys(tables).length)$('tables').append(el('li','mute','لسه مفيش جداول'));
   cards('srs',srs,'srFind','بنستخدمها امتى؟','when','SR','sr','sr','لسه مفيش SRs');
