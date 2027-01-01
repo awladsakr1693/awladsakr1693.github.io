@@ -582,15 +582,15 @@ function fill(box,m){
   const val=e=>e.pct&&e.pct[m()]!=null?e.pct[m()]:null;
   const ids=Object.keys(emps).filter(i=>visible(emps[i],box.id)).sort((a,b)=>(val(emps[b])??-1)-(val(emps[a])??-1));
   ids.forEach((id,i)=>{
-    const key=box.id+id,r=rows[key]||makeRow(key,id,m),v=val(emps[id]),best=i===0&&v>0;
+    const key=box.id+id,r=rows[key]||makeRow(key,id,m),v=val(emps[id]),best=v!=null&&v>0&&v===val(emps[ids[0]]);
     r.nm.textContent=fmt(i+1)+'. '+emps[id].name+(best?' 🏆':'');
     r.tot.textContent=v==null?'لسه':fmt(v)+'%';
     r.fill.style.width=Math.min(100,v||0)+'%';
     r.li.className=best?'first':'';
     if(box.id==='today'){
       r.li.className=v==null?'':v>=70?'good':'bad';
-      r.nm.textContent=fmt(i+1)+'. '+emps[id].name;
-      if(i===0&&v!=null){r.li.className+=' top1';r.nm.append(el('span','crown',' 👑'),el('span','topTag','✨ Top 1'))}
+      r.nm.textContent=fmt(v!=null&&v===val(emps[ids[0]])?1:i+1)+'. '+emps[id].name;
+      if(v!=null&&v===val(emps[ids[0]])){r.li.className+=' top1';r.nm.append(el('span','crown',' 👑🏆'),el('span','topTag','✨ Top 1'))}
     }
     r.del.textContent=confirming===key?'اضغط تاني لمسح الموظف':'مسح الموظف';
     if(box.children[i]!==r.li)box.insertBefore(r.li,box.children[i]||null);
@@ -600,10 +600,11 @@ function fill(box,m){
 const belongs=(e,m)=>e.month===m||(e.pct&&e.pct[m]!=null)||(!e.month&&!Object.keys(e.pct||{}).length);
 const visible=(e,box)=>!e.deleted&&(box==='today'?e.board==='today':e.board!=='today'&&belongs(e,month())&&!(e.hidden&&e.hidden[month()]));
 function renderPodium(){
-  const top=Object.values(emps).filter(e=>visible(e,'list')).map(e=>({name:e.name,v:e.pct&&e.pct[month()]})).filter(e=>e.v!=null).sort((a,b)=>b.v-a.v).slice(0,3);
-  $('podium').replaceChildren(...top.map((e,i)=>{
+  const all=Object.values(emps).filter(e=>visible(e,'list')).map(e=>({name:e.name,v:e.pct&&e.pct[month()]})).filter(e=>e.v!=null);
+  const top=[...new Set(all.map(e=>e.v))].sort((a,b)=>b-a).slice(0,3);
+  $('podium').replaceChildren(...top.map((v,i)=>{
     const d=el('div','step p'+(i+1));
-    d.append(el('div','medal',['🥇','🥈','🥉'][i]),el('div','',e.name),el('div','block',fmt(e.v)+'%'));
+    d.append(el('div','medal',['🥇','🥈','🥉'][i]),el('div','',all.filter(e=>e.v===v).map(e=>e.name).join(' & ')),el('div','block',fmt(v)+'%'));
     return d;
   }));
 }
@@ -758,7 +759,8 @@ function renderStars(){
   if(best){
     const c=el('div','champ'),num=el('div','big');
     num.append(el('b','',String(best.n)),el('span','','خط'));
-    c.append(royalCrown(),el('div','champName',best.name),num,el('div','when',show(best.date)));
+    const tied=[...ids].reverse().map(i=>stars[i]).filter(r=>r.n===best.n);
+    c.append(royalCrown(),el('div','champName',[...new Set(tied.map(r=>r.name.trim()))].join(' & ')),num,el('div','when',[...new Set(tied.map(r=>show(r.date)))].join(' & ')));
     $('champ').append(c);
   }
 }
