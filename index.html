@@ -374,6 +374,22 @@ nav button[data-tab=s8]>span:first-child{font-size:1.45rem;font-weight:700;line-
 .apps span{padding:.1rem .6rem;border-radius:8px;font-size:.7rem;font-weight:700;color:#fff}
 .an{background:#111;border:1px solid #43e6a0}.wi{background:#111;color:#ffd75a!important}.yp{background:linear-gradient(135deg,#ff4d9d,#8b2cf5)}
 @media(prefers-reduced-motion:reduce){.plan,.gauge i{animation:none}}
+/* bundles tile: small icon beside the text, same height as the other tiles */
+nav button[data-tab=s9]{gap:2px;min-width:0;padding:.2rem .1rem}
+nav button[data-tab=s9] .sim{width:30px;height:36px}
+nav button[data-tab=s9] .bname{flex:1;align-items:stretch;text-align:center;gap:0}
+nav button[data-tab=s9] .bname b.plain{font-size:.88rem;line-height:1.3}
+nav button[data-tab=s9] .roll{min-width:0;width:100%}
+nav button[data-tab=s9] .roll i{font-size:.54rem}
+@media(max-width:359px){nav button[data-tab=s9]{gap:1px}nav button[data-tab=s9] .sim{width:24px;height:29px}nav button[data-tab=s9] .bname b.plain{font-size:.82rem}nav button[data-tab=s9] .roll i{font-size:.47rem}}
+/* the SIM leans toward the word, as if sending its signal to it */
+nav button[data-tab=s9]{gap:0}
+nav button[data-tab=s9] .bname{flex:0 0 auto;width:4.3rem;margin-left:-3px}
+nav button[data-tab=s9] .sim{position:relative;z-index:1;animation:lean 3s ease-in-out infinite;transform-origin:40% 90%}
+nav button[data-tab=s9] .card3{animation:none}
+@keyframes lean{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(5deg) translateY(-2px)}}
+@media(max-width:359px){nav button[data-tab=s9] .bname{width:3.7rem;margin-left:-4px}}
+@media(prefers-reduced-motion:reduce){nav button[data-tab=s9] .sim{animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
