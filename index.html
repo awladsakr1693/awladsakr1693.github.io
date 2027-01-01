@@ -490,6 +490,11 @@ button.monthStep{flex:none;width:2.2rem;height:2.2rem;padding:0;border:0;border-
 .monthFace b{font-size:1.3rem}.monthFace small{letter-spacing:0}
 .monthPick{grid-column:auto;width:1.9rem;height:1.9rem;margin:0;padding:0;display:flex;align-items:center;justify-content:center;font-size:1rem}
 button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
+.monthBox{position:relative;display:flex;flex-wrap:nowrap;justify-content:center;gap:.6rem;direction:ltr;padding:.25rem 2.6rem}
+.monthBox>.monthStep:first-child{order:3}
+.monthBox>.monthFace{order:2;flex:0 0 7.5rem;direction:rtl;padding:0}
+.monthBox>.monthStep:nth-child(3){order:1}
+.monthBox>.monthPick{position:absolute;right:.35rem;top:50%;transform:translateY(-50%)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
