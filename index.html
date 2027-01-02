@@ -536,6 +536,13 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 .card .pinBtn{top:-1px;bottom:-4px}
 .pinTip i{background:none;box-shadow:none;font-size:1.3rem;filter:drop-shadow(0 3px 2px #7a000055)}
 .pinBtn svg{filter:drop-shadow(0 6px 6px #b3121f40)}
+/* clean pin button instead of the water drop; the post keeps its own corners */
+.card .pinBtn{left:100%;top:0;bottom:0;box-sizing:border-box;overflow:hidden;border:0;border-left:8px solid transparent;border-radius:20px 12px 12px 20px;background:linear-gradient(160deg,#e0242c,#8d0f18) padding-box}
+.card .pinBtn svg{display:none}
+.card .pinBtn .pinTip{left:50%!important;margin-left:-22px;color:#fff;text-shadow:none}
+:root[data-theme=dark] .card .pinBtn .pinTip{color:#fff;text-shadow:none}
+.card .pinTip i{font-size:1.15rem;filter:none}
+#srs .card.pulled,#skus .card.pulled{border-radius:12px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
