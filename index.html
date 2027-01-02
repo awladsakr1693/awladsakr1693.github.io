@@ -512,15 +512,29 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 @keyframes pinDrop{0%{opacity:0;transform:translateY(-34px) rotate(25deg) scale(2.2)}60%{opacity:1;transform:translateY(2px) rotate(-38deg) scale(1)}80%{transform:rotate(-15deg)}100%{transform:rotate(-25deg)}}
 @keyframes pinFlash{0%{box-shadow:0 0 0 0 #f2b705cc}100%{box-shadow:0 0 0 14px #f2b70500}}
 @media(prefers-reduced-motion:reduce){.card.justPinned,.card.justPinned .pinMark{animation:none!important}}
-/* red side and base separate the posts; the pin slides out of the red side */
+/* red side and base separate the posts */
 #srs .card,#skus .card{margin-bottom:.8rem;border-inline-start:5px solid #d32020;border-bottom:4px solid #d32020;box-shadow:0 5px 12px #0000001f}
 .card .pinMark{top:-.6rem;inset-inline-start:-.15rem;transform:rotate(30deg)}
-.card.justPinned .pinMark{animation:pinOut 1s cubic-bezier(.22,1,.36,1) both}
-.card.justPinned::after{content:'';position:absolute;top:0;bottom:0;right:-5px;width:5px;border-radius:0 14px 14px 0;background:#d32020;transform-origin:right;animation:swell .9s ease-in-out}
-@keyframes swell{0%,100%{transform:scaleX(1);opacity:1}40%{transform:scaleX(4);opacity:.75}}
-@keyframes pinOut{0%,15%{opacity:0;transform:translate(6px,34px) rotate(-60deg) scale(.2)}55%{opacity:1;transform:translate(-22px,2px) rotate(-12deg) scale(1.5)}78%{transform:translate(3px,-3px) rotate(42deg) scale(.95)}100%{opacity:1;transform:rotate(30deg)}}
-@media(prefers-reduced-motion:reduce){.card.justPinned::after{display:none}}
 #srs .card.pinned,#skus .card.pinned,#srs .card.sel,#skus .card.sel{border-inline-start-color:#d32020;border-bottom-color:#d32020}
+/* springy swipe: the pin button pops out as you pull */
+#srs .card,#skus .card{transition:transform .55s cubic-bezier(.34,1.6,.5,1),border-color .25s}
+#srs .card.dragging,#skus .card.dragging{transition:none}
+.card .pinBtn{border-radius:50%;width:62px;height:62px;top:calc(50% - 31px);bottom:auto;transform:scale(0) rotate(-180deg);transition:transform .5s cubic-bezier(.34,1.7,.5,1),border-radius .3s,visibility 0s .4s;background:linear-gradient(135deg,#ff5a5f,#b3121f);color:#fff;box-shadow:0 6px 14px #d3202066}
+.card.swiped .pinBtn{transform:none;transition:transform .55s cubic-bezier(.34,1.7,.5,1)}
+.card.dragging .pinBtn{transform:scale(var(--p,0)) rotate(calc((var(--p,0) - 1) * 180deg));transition:none}
+.card.ready .pinBtn,.card.swiped .pinBtn{background:linear-gradient(135deg,#ffd75a,#f2b705);color:#2b1d00;box-shadow:0 0 0 5px #f2b70540,0 6px 14px #f2b70566}
+.pinBtn span:first-child{font-size:1.35rem;line-height:1.1}
+.card.swiped .pinBtn span:first-child,.card.ready .pinBtn span:first-child{animation:wiggle .7s ease .15s 2}
+@keyframes wiggle{25%{transform:rotate(-28deg) scale(1.2)}55%{transform:rotate(20deg)}80%{transform:rotate(-8deg)}}
+/* pin: the card springs back, the pin flies in spinning and stabs with a ripple */
+#srs .card.justPinned,#skus .card.justPinned{animation:springBack .6s cubic-bezier(.34,1.6,.5,1),dip .4s ease .72s}
+@keyframes springBack{from{transform:translateX(-80px)}}
+@keyframes dip{45%{transform:translateY(4px) scale(.97)}}
+.card.justPinned .pinMark{animation:pinFly 1.05s both}
+@keyframes pinFly{0%{opacity:0;transform:translate(-150px,-10px) rotate(-340deg) scale(.6);animation-timing-function:ease-out}35%{opacity:1;transform:translate(-75px,-42px) rotate(-150deg) scale(2);animation-timing-function:ease-in}70%{transform:translate(0,5px) rotate(30deg) scale(.85)}82%{transform:translate(0,-7px) rotate(44deg) scale(1.15)}92%{transform:rotate(22deg)}100%{opacity:1;transform:rotate(30deg)}}
+.card.justPinned::after{content:'';position:absolute;top:-.6rem;right:-.3rem;width:1.5rem;height:1.5rem;border:3px solid #f2b705;border-radius:50%;pointer-events:none;opacity:0;animation:ripple .6s ease-out .72s}
+@keyframes ripple{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(2.6)}}
+@media(prefers-reduced-motion:reduce){.card,.card .pinBtn,.card .pinBtn span,.card .pinMark,.card::after{animation:none!important;transition:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
@@ -856,10 +870,10 @@ function swipePin(li,id){
     if(!drag)return;
     const mx=e.clientX-x;
     if(!moved){if(Math.abs(mx)<10||Math.abs(mx)<Math.abs(e.clientY-y))return;moved=true;li.setPointerCapture(e.pointerId);li.classList.add('dragging')}
-    dx=Math.max(-90,Math.min(0,base+mx));li.style.transform=`translateX(${dx}px)`;
+    dx=Math.max(-90,Math.min(0,base+mx));li.style.transform=`translateX(${dx}px)`;li.style.setProperty('--p',Math.min(1,-dx/80));li.classList.toggle('ready',dx<-45);
   });
   const end=()=>{
-    if(!drag)return;drag=false;li.classList.remove('dragging');li.style.transform='';
+    if(!drag)return;drag=false;li.classList.remove('dragging','ready');li.style.transform='';
     if(!moved)return;
     swiped=dx<-45?id:null;
     li.parentElement.querySelectorAll('.swiped').forEach(c=>c.classList.remove('swiped'));
