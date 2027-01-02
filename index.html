@@ -555,6 +555,15 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 :root[data-theme=dark] .plan .price strong,:root[data-theme=dark] .extra>div strong{color:#ff6b73}
 :root[data-theme=dark] .plan .pay strong,:root[data-theme=dark] .net .dial{color:#3ddc84}
 :root[data-theme=dark] #srs .card,:root[data-theme=dark] #skus .card,:root[data-theme=dark] .plan{background-color:#1f1f28}
+/* glass water drop */
+#srs .card,#skus .card{min-height:66px}
+.card .pinBtn,.card.ready .pinBtn,.card.swiped .pinBtn{left:calc(100% + 4px);top:-1px;bottom:-4px;width:78px;padding:0 0 0 14px;border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2080%2064%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20x2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23d32020%27/%3E%3Cstop%20offset%3D%27.35%27%20stop-color%3D%27%23ef3b46%27%20stop-opacity%3D%27.86%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ff7b84%27%20stop-opacity%3D%27.72%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27h%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%27.9%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%270%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M0%200C5%200%209%208%2022%209C30%209.6%2036%203%2050%203C68%203%2079%2015%2079%2032C79%2049%2068%2061%2050%2061C36%2061%2030%2054.4%2022%2055C9%2056%205%2064%200%2064Z%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M50%205C66%205%2076.5%2016%2076.5%2032C76.5%2048%2066%2059%2050%2059%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M31%2012C36%207%2043%205.5%2052%206.5C62%208%2068%2012%2071%2019C62%2014.5%2045%2014%2031%2012Z%27%20fill%3D%27url%28%23h%29%27/%3E%3Cellipse%20cx%3D%2767%27%20cy%3D%2747%27%20rx%3D%273.6%27%20ry%3D%272.4%27%20fill%3D%27%23fff%27%20fill-opacity%3D%27.75%27%20transform%3D%27rotate%28-40%2067%2047%29%27/%3E%3Cpath%20d%3D%27M30%2053C40%2057.5%2052%2058%2062%2053%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 5px 6px #d3202055);text-shadow:0 1px 2px #0007;justify-content:center;gap:1px}
+.card .pinBtn::before,.card .pinBtn::after{display:none}
+.card.swiped .pinBtn,.card.ready .pinBtn{animation:jelly 2.4s ease-in-out infinite}
+.card.ready .pinBtn{animation-duration:1s}
+@keyframes jelly{0%,100%{transform:scale(1,1)}30%{transform:scale(1.05,.95)}60%{transform:scale(.97,1.03)}}
+.pinBtn span:first-child{font-size:1.15rem;width:1.75rem;height:1.75rem;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ffffffd9;text-shadow:none;box-shadow:inset 0 -2px 4px #d3202033}
+.pinBtn span+span{font-size:.72rem;letter-spacing:.04em}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
