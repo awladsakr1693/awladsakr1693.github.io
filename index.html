@@ -501,6 +501,15 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 .monthBox .monthFace b,.monthBox .monthFace small{flex:0 0 auto;margin:0;padding:0;width:auto}
 /* RED minutes stand out */
 #b4 .red .plan header small,#b5 .red .plan header small{display:table;margin:.35rem auto 0;padding:.1rem .6rem;border-radius:2rem;background:#ffd75a;color:#3a0008;font-size:1rem;font-weight:800;white-space:nowrap}
+/* swipe left to pin */
+#srs,#skus{overflow-x:clip}
+#srs .card,#skus .card{touch-action:pan-y;transition:transform .25s,border-color .25s,box-shadow .25s}
+#srs .card.dragging,#skus .card.dragging{transition:none;user-select:none}
+#srs .card.swiped,#skus .card.swiped{transform:translateX(-80px)}
+.card .pinBtn{position:absolute;left:calc(100% + 8px);top:0;bottom:0;width:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:linear-gradient(135deg,#ffd75a,#f2b705);color:#2b1d00;font-weight:800;font-size:.8rem;visibility:hidden}
+.card.swiped .pinBtn,.card.dragging .pinBtn{visibility:visible}
+.card .pinMark{position:absolute;top:.45rem;left:2.5rem;font-size:.9rem}
+#srs .card.pinned,#skus .card.pinned{border:2px solid #f2b705}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
@@ -820,9 +829,40 @@ const norm=t=>String(t).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'�
 let favs=new Set(),picked=null;
 try{favs=new Set(JSON.parse(localStorage.getItem('favs'))||[])}catch(e){}
 const favOnly={sr:false,sku:false};
+let pins=new Set(),swiped=null;
+try{pins=new Set(JSON.parse(localStorage.getItem('pins'))||[])}catch(e){}
+function swipePin(li,id){
+  const on=pins.has(id),b=el('button','pinBtn');
+  b.append(el('span','','📌'),el('span','',on?'Unpin':'Pin'));
+  b.onclick=ev=>{ev.stopPropagation();on?pins.delete(id):pins.add(id);swiped=null;try{localStorage.setItem('pins',JSON.stringify([...pins]))}catch(e){}renderExtras()};
+  li.append(b);
+  if(on){li.classList.add('pinned');li.append(el('span','pinMark','📌'))}
+  if(swiped===id)li.classList.add('swiped');
+  let x=0,y=0,base=0,dx=0,drag=false,moved=false;
+  li.addEventListener('pointerdown',e=>{moved=false;if(e.target.closest('button'))return;x=e.clientX;y=e.clientY;base=swiped===id?-80:0;dx=base;drag=true});
+  li.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    const mx=e.clientX-x;
+    if(!moved){if(Math.abs(mx)<10||Math.abs(mx)<Math.abs(e.clientY-y))return;moved=true;li.setPointerCapture(e.pointerId);li.classList.add('dragging')}
+    dx=Math.max(-90,Math.min(0,base+mx));li.style.transform=`translateX(${dx}px)`;
+  });
+  const end=()=>{
+    if(!drag)return;drag=false;li.classList.remove('dragging');li.style.transform='';
+    if(!moved)return;
+    swiped=dx<-45?id:null;
+    li.parentElement.querySelectorAll('.swiped').forEach(c=>c.classList.remove('swiped'));
+    li.classList.toggle('swiped',swiped===id);
+  };
+  li.addEventListener('pointerup',end);li.addEventListener('pointercancel',end);
+  li.addEventListener('click',e=>{
+    if(e.target.closest('button'))return;
+    if(moved){e.stopImmediatePropagation();moved=false}
+    else if(swiped===id){e.stopImmediatePropagation();swiped=null;li.classList.remove('swiped')}
+  },true);
+}
 function cards(box,data,find,first,a,second,b,key,empty){
   const q=norm($(find).value.trim());
-  const ids=Object.keys(data).filter(id=>norm(data[id][a]+' '+data[id][b]).includes(q)&&(!favOnly[key]||favs.has(id))).sort((x,y)=>data[y].at-data[x].at);
+  const ids=Object.keys(data).filter(id=>norm(data[id][a]+' '+data[id][b]).includes(q)&&(!favOnly[key]||favs.has(id))).sort((x,y)=>pins.has(y)-pins.has(x)||data[y].at-data[x].at);
   $(box).replaceChildren(...ids.map(id=>{
     const li=el('li'),code=el('div','text',data[id][b]);code.dir='auto';
     li.append(el('small','',first),el('div','text',data[id][a]),el('small','',second),code,editButton(()=>editPair(id,data[id],a,first,b,second)),delButton(key+id,()=>deleteDoc(doc(fs,'stars',id))));
@@ -836,6 +876,7 @@ function cards(box,data,find,first,a,second,b,key,empty){
       $(box).querySelectorAll('.card').forEach(c=>c.classList.remove('sel'));
       if(picked){void li.offsetWidth;li.classList.add('sel')}
     };
+    swipePin(li,id);
     li.onclick=pick;li.onkeydown=ev=>{if(ev.key==='Enter')pick(ev)};
     return li;
   }));
