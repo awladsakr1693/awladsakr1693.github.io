@@ -605,6 +605,9 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 /* SKU box on its own line above the Post button */
 .row:has(> #skuCode){flex-wrap:wrap}
 .row > #skuCode{flex:1 0 100%;width:100%;min-height:3rem}
+/* any field sharing a row with Post gets its own line */
+.row:has(> .go.post){flex-wrap:wrap}
+.row:has(> .go.post) > input{flex:1 0 100%;width:100%;min-height:3rem}
 </style>
 </head>
 <body class="ro">
