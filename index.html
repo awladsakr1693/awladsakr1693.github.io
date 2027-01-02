@@ -7,8 +7,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#eef3f1;--card:#fff;--ink:#10271f;--mute:#566b63;--brand:#0f5c46;--on:#fff;--gold:#f2b705;--line:#d3dfda;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1a15;--card:#142720;--ink:#e8f2ee;--mute:#9bb3aa;--brand:#4cc29c;--on:#06140f;--line:#27433a}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0c1a15;--card:#142720;--ink:#e8f2ee;--mute:#9bb3aa;--brand:#4cc29c;--on:#06140f;--line:#27433a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e0e12;--card:#1c1c23;--ink:#f4f4f7;--mute:#a9a9b6;--brand:#ff5a63;--on:#1d0004;--line:#34343f}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e0e12;--card:#1c1c23;--ink:#f4f4f7;--mute:#a9a9b6;--brand:#ff5a63;--on:#1d0004;--line:#34343f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif}
 main{max-width:34rem;margin:auto;padding:1rem}
@@ -526,15 +526,36 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 .pinBtn span:first-child{font-size:1.35rem;line-height:1.1}
 .card.swiped .pinBtn span:first-child,.card.ready .pinBtn span:first-child{animation:wiggle .7s ease .15s 2}
 @keyframes wiggle{25%{transform:rotate(-28deg) scale(1.2)}55%{transform:rotate(20deg)}80%{transform:rotate(-8deg)}}
-/* pin: the card springs back, the pin flies in spinning and stabs with a ripple */
-#srs .card.justPinned,#skus .card.justPinned{animation:springBack .6s cubic-bezier(.34,1.6,.5,1),dip .4s ease .72s}
-@keyframes springBack{from{transform:translateX(-80px)}}
-@keyframes dip{45%{transform:translateY(4px) scale(.97)}}
-.card.justPinned .pinMark{animation:pinFly 1.05s both}
-@keyframes pinFly{0%{opacity:0;transform:translate(-150px,-10px) rotate(-340deg) scale(.6);animation-timing-function:ease-out}35%{opacity:1;transform:translate(-75px,-42px) rotate(-150deg) scale(2);animation-timing-function:ease-in}70%{transform:translate(0,5px) rotate(30deg) scale(.85)}82%{transform:translate(0,-7px) rotate(44deg) scale(1.15)}92%{transform:rotate(22deg)}100%{opacity:1;transform:rotate(30deg)}}
-.card.justPinned::after{content:'';position:absolute;top:-.6rem;right:-.3rem;width:1.5rem;height:1.5rem;border:3px solid #f2b705;border-radius:50%;pointer-events:none;opacity:0;animation:ripple .6s ease-out .72s}
-@keyframes ripple{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(2.6)}}
+/* pin: the card glides back, the pin settles like a drop on water */
+#srs .card.justPinned,#skus .card.justPinned{animation:glide .8s cubic-bezier(.25,1,.5,1)}
+@keyframes glide{from{transform:translateX(-80px)}}
+.card.justPinned .pinMark{animation:settle 1.3s cubic-bezier(.3,.7,.4,1) .25s both}
+@keyframes settle{0%{opacity:0;transform:translateY(-22px) rotate(0) scale(1.5)}45%{opacity:1;transform:translateY(3px) rotate(36deg) scale(.95)}65%{transform:translateY(-3px) rotate(24deg) scale(1.05)}82%{transform:translateY(1px) rotate(33deg)}100%{opacity:1;transform:rotate(30deg)}}
+.card.justPinned::after,.card.justPinned::before{pointer-events:none}
+.card.justPinned::after{content:'';position:absolute;top:-.45rem;right:-.1rem;width:1.2rem;height:1.2rem;border-radius:50%;opacity:0;border:2px solid #4fc3f7;animation:water 1.2s ease-out .75s}
+.card.justPinned .pinMark::after{content:'';position:absolute;inset:.1rem;border-radius:50%;opacity:0;border:1.5px solid #f2b705;animation:water 1.2s ease-out 1s}
+@keyframes water{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
 @media(prefers-reduced-motion:reduce){.card,.card .pinBtn,.card .pinBtn span,.card .pinMark,.card::after{animation:none!important;transition:none!important}}
+/* liquid swipe: water bulges from the side and the pin surfaces from it */
+.card .pinBtn,.card.ready .pinBtn,.card.swiped .pinBtn{left:calc(100% + 6px);width:76px;height:100%;min-height:62px;top:0;overflow:visible;transform-origin:right center;border-radius:60% 16px 16px 60%/50% 16px 16px 50%;background:linear-gradient(135deg,#7fdcff,#1e88e5 55%,#1457b8);color:#fff;box-shadow:inset 3px 4px 10px #ffffff66,0 5px 14px #1e88e555}
+.card .pinBtn{transform:scaleX(0);transition:transform .7s cubic-bezier(.3,1.5,.4,1),visibility 0s .5s}
+.card.swiped .pinBtn{transform:none;transition:transform .8s cubic-bezier(.3,1.7,.4,1);animation:liquid 2.6s ease-in-out infinite}
+.card.dragging .pinBtn{transform:scaleX(calc(var(--p,0) * 1.08)) scaleY(calc(.45 + var(--p,0) * .55));transition:none}
+.card.ready .pinBtn{animation:liquid 1s ease-in-out infinite}
+@keyframes liquid{0%,100%{border-radius:60% 16px 16px 60%/50% 16px 16px 50%}33%{border-radius:45% 16px 16px 70%/65% 16px 16px 38%}66%{border-radius:72% 16px 16px 44%/36% 16px 16px 62%}}
+.card .pinBtn::before,.card .pinBtn::after{content:'';position:absolute;border-radius:50%;background:#7fdcffcc;opacity:0;pointer-events:none}
+.card .pinBtn::before{width:10px;height:10px;left:-4px;top:8px}.card .pinBtn::after{width:6px;height:6px;left:2px;bottom:6px}
+.card.swiped .pinBtn::before,.card.ready .pinBtn::before{animation:bubble 1.6s ease-out infinite}
+.card.swiped .pinBtn::after,.card.ready .pinBtn::after{animation:bubble 1.6s ease-out .6s infinite}
+@keyframes bubble{20%{opacity:1}100%{opacity:0;transform:translate(-10px,-18px) scale(.4)}}
+.card.swiped .pinBtn span:first-child,.card.ready .pinBtn span:first-child{animation:surface .9s cubic-bezier(.3,1.6,.4,1) both,bob 2s ease-in-out .9s infinite}
+@keyframes surface{from{opacity:0;transform:translateX(30px) scale(.2) rotate(70deg)}}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-10deg)}}
+/* brighter accents in dark mode */
+:root[data-theme=dark] #srs .card .text~.text,:root[data-theme=dark] #skus .card .text~.text{background:#ff5a6326;color:#ff8a91}
+:root[data-theme=dark] .plan .price strong,:root[data-theme=dark] .extra>div strong{color:#ff6b73}
+:root[data-theme=dark] .plan .pay strong,:root[data-theme=dark] .net .dial{color:#3ddc84}
+:root[data-theme=dark] #srs .card,:root[data-theme=dark] #skus .card,:root[data-theme=dark] .plan{background-color:#1f1f28}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
