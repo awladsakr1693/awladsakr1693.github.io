@@ -531,6 +531,11 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 .pinBtn svg{filter:drop-shadow(0 5px 7px #d3202033)}
 .pinBtn .pinTip{color:#a3101c;text-shadow:0 1px 1px #fff}
 :root[data-theme=dark] .pinBtn .pinTip{color:#fff;text-shadow:0 1px 2px #000a}
+/* the drop grows out of the card edge, no outline */
+#srs .card.pulled,#skus .card.pulled{border-start-start-radius:3px;border-end-start-radius:3px}
+.card .pinBtn{top:-1px;bottom:-4px}
+.pinTip i{background:none;box-shadow:none;font-size:1.3rem;filter:drop-shadow(0 3px 2px #7a000055)}
+.pinBtn svg{filter:drop-shadow(0 6px 6px #b3121f40)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
@@ -853,34 +858,35 @@ const favOnly={sr:false,sku:false};
 let pins=new Set(),swiped=null,pinPop=null;
 try{pins=new Set(JSON.parse(localStorage.getItem('pins'))||[])}catch(e){}
 function dropShape(w,H){
-  const p=Math.min(1,w/80),cy=H/2,R=Math.max(2,Math.min(cy-2,28)*(.35+.65*p)),cx=Math.max(1,w-R);
-  const nh=Math.max(7,cy*(1-p)+R*.62*p-Math.max(0,w-80)*.35),f=v=>v.toFixed(1);
-  const d=`M0 0C0 ${f(cy-nh)} ${f(cx*.2)} ${f(cy-nh)} ${f(cx*.4)} ${f(cy-nh)}C${f(cx*.65)} ${f(cy-nh)} ${f(cx-R*.7)} ${f(cy-R)} ${f(cx)} ${f(cy-R)}A${f(R)} ${f(R)} 0 0 1 ${f(cx)} ${f(cy+R)}C${f(cx-R*.7)} ${f(cy+R)} ${f(cx*.65)} ${f(cy+nh)} ${f(cx*.4)} ${f(cy+nh)}C${f(cx*.2)} ${f(cy+nh)} 0 ${f(cy+nh)} 0 ${f(H)}Z`;
-  const shine=`M${f(cx-R*.55)} ${f(cy-R*.55)}Q${f(cx)} ${f(cy-R*1.02)} ${f(cx+R*.62)} ${f(cy-R*.5)}Q${f(cx)} ${f(cy-R*.62)} ${f(cx-R*.55)} ${f(cy-R*.55)}Z`;
-  const rim=`M${f(cx+R*.86)} ${f(cy-R*.1)}A${f(R*.86)} ${f(R*.86)} 0 0 1 ${f(cx)} ${f(cy+R*.86)}`;
-  return {d,shine,rim,cx,p};
+  const p=Math.min(1,w/80),cy=H/2,R=Math.max(2,Math.min(cy-6,27)*(.35+.65*p)),cx=Math.max(1,w-R);
+  const nh=Math.max(7,(cy-6)*(1-p)+R*.55*p-Math.max(0,w-80)*.3),f=v=>v.toFixed(1),y0=3,y1=H-3;
+  const top=`M-3 ${f(y0)}C-3 ${f(y0+(cy-nh-y0)*.75)} ${f(cx*.12)} ${f(cy-nh)} ${f(cx*.4)} ${f(cy-nh)}C${f(cx*.65)} ${f(cy-nh)} ${f(cx-R*.75)} ${f(cy-R)} ${f(cx)} ${f(cy-R)}`;
+  const round=`A${f(R)} ${f(R)} 0 0 1 ${f(cx)} ${f(cy+R)}C${f(cx-R*.75)} ${f(cy+R)} ${f(cx*.65)} ${f(cy+nh)} ${f(cx*.4)} ${f(cy+nh)}C${f(cx*.12)} ${f(cy+nh)} -5 ${f(y1-(y1-cy-nh)*.75)} -5 ${f(y1)}`;
+  const rim=`M${f(cx+R*.82)} ${f(cy+R*.15)}A${f(R*.83)} ${f(R*.83)} 0 0 1 ${f(cx+R*.1)} ${f(cy+R*.82)}`;
+  return {d:top+round+'Z',rim,cx,cy,R,p};
 }
 let dropSeq=0;
 function swipePin(li,id){
   const on=pins.has(id),b=el('button','pinBtn'),g='drop'+(++dropSeq),NS='http://www.w3.org/2000/svg';
   b.setAttribute('aria-label',on?'Unpin':'Pin');
   const svg=document.createElementNS(NS,'svg');
-  svg.innerHTML=`<defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#d32020"/><stop offset=".3" stop-color="#ee5a62" stop-opacity=".7"/><stop offset=".65" stop-color="#ff9aa0" stop-opacity=".4"/><stop offset="1" stop-color="#ffd6d9" stop-opacity=".3"/></linearGradient></defs><path fill="url(#${g})" stroke="#e5484f" stroke-opacity=".35" stroke-width="1"/><path fill="#fff" fill-opacity=".75"/><path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round"/>`;
-  const [body,shine,rim]=[...svg.querySelectorAll(':scope>path')];
+  svg.innerHTML=`<defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#d32020"/><stop offset=".3" stop-color="#ee5a62" stop-opacity=".7"/><stop offset=".65" stop-color="#ff9aa0" stop-opacity=".4"/><stop offset="1" stop-color="#ffd6d9" stop-opacity=".3"/></linearGradient></defs><path fill="url(#${g})"/><ellipse fill="#fff" fill-opacity=".8"/><path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round"/>`;
+  const [body,rim]=[...svg.querySelectorAll(':scope>path')],shine=svg.querySelector('ellipse');
   const tip=el('span','pinTip');tip.append(el('i','','📌'),el('span','',on?'Unpin':'Pin'));
   b.append(svg,tip);li.append(b);
   if(on){li.classList.add('pinned');li.append(el('span','pinMark','📌'))}
   if(pinPop===id)li.classList.add('justPinned');
   let x=0,v=0,goal=0,raf=0,sx=0,sy=0,base=0,down=false,moved=false;
   function draw(){
-    const w=Math.max(0,-x),H=(li.offsetHeight||66)+3;
-    li.style.translate=x?x+'px 0':'';
+    const w=Math.max(0,-x),H=li.offsetHeight||66;
+    li.style.translate=x?x+'px 0':'';li.classList.toggle('pulled',w>1);
     b.style.visibility=w>1?'visible':'hidden';b.style.width=w+'px';
     if(w<=1)return;
     const s=dropShape(w,H);
     svg.setAttribute('width',w);svg.setAttribute('height',H);
     body.setAttribute('d',s.d);
-    const st=svg.querySelectorAll('stop');[[.3,.95,.4],[.65,.85,.15],[1,.75,.1]].forEach(([_,from,to],i)=>st[i+1].setAttribute('stop-opacity',(from-(from-to)*s.p).toFixed(2)));shine.setAttribute('d',s.shine);rim.setAttribute('d',s.rim);
+    for(const [k,val] of Object.entries({cx:s.cx-s.R*.5,cy:s.cy-s.R*.62,rx:s.R*.26,ry:s.R*.13,transform:`rotate(-35 ${s.cx-s.R*.5} ${s.cy-s.R*.62})`}))shine.setAttribute(k,val);
+    const st=svg.querySelectorAll('stop');[[.3,.95,.55],[.65,.85,.28],[1,.8,.26]].forEach(([_,from,to],i)=>st[i+1].setAttribute('stop-opacity',(from-(from-to)*s.p).toFixed(2)));rim.setAttribute('d',s.rim);
     tip.style.left=s.cx+'px';tip.style.opacity=Math.max(0,s.p*1.6-.6);
     tip.style.transform=`translateY(-50%) scale(${.5+.5*s.p})`;
   }
