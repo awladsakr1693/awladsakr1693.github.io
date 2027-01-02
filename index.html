@@ -536,21 +536,20 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 .card.justPinned .pinMark::after{content:'';position:absolute;inset:.1rem;border-radius:50%;opacity:0;border:1.5px solid #f2b705;animation:water 1.2s ease-out 1s}
 @keyframes water{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
 @media(prefers-reduced-motion:reduce){.card,.card .pinBtn,.card .pinBtn span,.card .pinMark,.card::after{animation:none!important;transition:none!important}}
-/* liquid swipe: water bulges from the side and the pin surfaces from it */
-.card .pinBtn,.card.ready .pinBtn,.card.swiped .pinBtn{left:calc(100% + 6px);width:76px;height:100%;min-height:62px;top:0;overflow:visible;transform-origin:right center;border-radius:60% 16px 16px 60%/50% 16px 16px 50%;background:linear-gradient(135deg,#7fdcff,#1e88e5 55%,#1457b8);color:#fff;box-shadow:inset 3px 4px 10px #ffffff66,0 5px 14px #1e88e555}
-.card .pinBtn{transform:scaleX(0);transition:transform .7s cubic-bezier(.3,1.5,.4,1),visibility 0s .5s}
-.card.swiped .pinBtn{transform:none;transition:transform .8s cubic-bezier(.3,1.7,.4,1);animation:liquid 2.6s ease-in-out infinite}
-.card.dragging .pinBtn{transform:scaleX(calc(var(--p,0) * 1.08)) scaleY(calc(.45 + var(--p,0) * .55));transition:none}
+/* liquid swipe: the post's red side stretches out into a drop holding the pin */
+.card .pinBtn,.card.ready .pinBtn,.card.swiped .pinBtn{left:calc(100% + 4px);top:7px;bottom:7px;width:72px;height:auto;min-height:0;overflow:visible;padding:0 6px 0 0;border:0;border-radius:0 50% 50% 0;background:#d32020;color:#fff;box-shadow:none;transform-origin:left center;line-height:1.2}
+.card .pinBtn::before,.card .pinBtn::after{content:'';position:absolute;left:0;width:16px;height:12px;pointer-events:none}
+.card .pinBtn::before{bottom:calc(100% - 1px);background:radial-gradient(ellipse 16px 12px at 100% 0,#0000 97%,#d32020 100%)}
+.card .pinBtn::after{top:calc(100% - 1px);background:radial-gradient(ellipse 16px 12px at 100% 100%,#0000 97%,#d32020 100%)}
+.card .pinBtn{transform:scaleX(0);transition:transform .6s cubic-bezier(.3,1.4,.4,1),visibility 0s .45s}
+.card.swiped .pinBtn{transform:none;transition:transform .8s cubic-bezier(.3,1.7,.4,1);animation:liquid 2.4s ease-in-out infinite}
+.card.dragging .pinBtn{transform:scaleX(var(--p,0));transition:none}
 .card.ready .pinBtn{animation:liquid 1s ease-in-out infinite}
-@keyframes liquid{0%,100%{border-radius:60% 16px 16px 60%/50% 16px 16px 50%}33%{border-radius:45% 16px 16px 70%/65% 16px 16px 38%}66%{border-radius:72% 16px 16px 44%/36% 16px 16px 62%}}
-.card .pinBtn::before,.card .pinBtn::after{content:'';position:absolute;border-radius:50%;background:#7fdcffcc;opacity:0;pointer-events:none}
-.card .pinBtn::before{width:10px;height:10px;left:-4px;top:8px}.card .pinBtn::after{width:6px;height:6px;left:2px;bottom:6px}
-.card.swiped .pinBtn::before,.card.ready .pinBtn::before{animation:bubble 1.6s ease-out infinite}
-.card.swiped .pinBtn::after,.card.ready .pinBtn::after{animation:bubble 1.6s ease-out .6s infinite}
-@keyframes bubble{20%{opacity:1}100%{opacity:0;transform:translate(-10px,-18px) scale(.4)}}
-.card.swiped .pinBtn span:first-child,.card.ready .pinBtn span:first-child{animation:surface .9s cubic-bezier(.3,1.6,.4,1) both,bob 2s ease-in-out .9s infinite}
-@keyframes surface{from{opacity:0;transform:translateX(30px) scale(.2) rotate(70deg)}}
-@keyframes bob{50%{transform:translateY(-3px) rotate(-10deg)}}
+@keyframes liquid{0%,100%{border-radius:0 50% 50% 0}33%{border-radius:0 62% 40% 0/0 40% 60% 0}66%{border-radius:0 40% 62% 0/0 60% 40% 0}}
+.card.swiped .pinBtn span:first-child,.card.ready .pinBtn span:first-child{animation:surface .8s cubic-bezier(.3,1.6,.4,1) both,bob 2s ease-in-out .8s infinite}
+@keyframes surface{from{opacity:0;transform:translateX(-30px) scale(.2) rotate(-70deg)}}
+#srs .card.swiped,#skus .card.swiped,#srs .card.dragging,#skus .card.dragging{border-start-start-radius:0;border-end-start-radius:0}
+@keyframes bob{50%{transform:translateY(-2px) rotate(-10deg)}}
 /* brighter accents in dark mode */
 :root[data-theme=dark] #srs .card .text~.text,:root[data-theme=dark] #skus .card .text~.text{background:#ff5a6326;color:#ff8a91}
 :root[data-theme=dark] .plan .price strong,:root[data-theme=dark] .extra>div strong{color:#ff6b73}
