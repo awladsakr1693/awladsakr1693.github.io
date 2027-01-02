@@ -593,6 +593,18 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 #loginMsg:empty{min-height:0}
 /* login button: fingerprint only */
 #loginBtn{gap:0;padding:0 .4rem}
+/* swipe pin button: fit the circle and label inside short posts */
+#srs .card,#skus .card{min-height:5.25rem}
+.card .pinBtn .pinTip{line-height:1.1}
+.card .pinBtn .pinTip i,.card .pinBtn.auto .pinTip i{width:2.1rem;height:2.1rem;margin:0 auto .4rem}
+.card .pinBtn .pinTip i::after{inset:.3rem}
+/* swipe pin grows and shrinks with the post height */
+.card .pinBtn .pinTip{font-size:clamp(.9rem,calc(var(--h,84px)*.13),1.25rem)}
+.card .pinBtn .pinTip i,.card .pinBtn.auto .pinTip i{width:clamp(1.9rem,calc(var(--h,84px)*.4),3.6rem);height:clamp(1.9rem,calc(var(--h,84px)*.4),3.6rem)}
+.card .pinBtn .pinTip i::after{inset:22%}
+/* SKU box on its own line above the Post button */
+.row:has(> #skuCode){flex-wrap:wrap}
+.row > #skuCode{flex:1 0 100%;width:100%;min-height:3rem}
 </style>
 </head>
 <body class="ro">
@@ -938,6 +950,7 @@ function swipePin(li,id){
     li.style.translate=x?x+'px 0':'';li.classList.toggle('pulled',w>1);
     b.style.visibility=w>1?'visible':'hidden';b.style.width=w+'px';b.classList.toggle('auto',down&&w>=li.offsetWidth*.45);const n=Math.min(1,Math.max(0,(w-80)/(li.offsetWidth*.45-80)));b.style.setProperty('--g',n*100+'%');b.style.setProperty('--n',n);
     if(w<=1)return;
+    b.style.setProperty('--h',H+'px');
     const s=dropShape(w,H);
     svg.setAttribute('width',w);svg.setAttribute('height',H);
     body.setAttribute('d',s.d);
