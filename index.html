@@ -548,7 +548,6 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 <style>
 /* selected SR / SKU post: unmistakable */
-#srs:has(.card.sel) .card:not(.sel),#skus:has(.card.sel) .card:not(.sel){opacity:.4;filter:saturate(.4)}
 #srs .card,#skus .card{transition:transform .55s cubic-bezier(.34,1.6,.5,1),opacity .3s,filter .3s}
 #srs .card.sel,#skus .card.sel{z-index:1;transform:scale(1.035);border:3px solid #ffd75a!important;border-radius:16px!important;background:linear-gradient(145deg,#e0242c,#8d0f18 65%,#5a0710)!important;animation:chosen .6s cubic-bezier(.34,1.7,.5,1),glowSel 1.4s .6s ease-in-out infinite alternate!important}
 #srs .card.sel>*:not(.pinBtn):not(.pinMark),#skus .card.sel>*:not(.pinBtn):not(.pinMark){color:#fff!important}
@@ -557,6 +556,10 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 @keyframes chosen{0%{transform:scale(.93)}55%{transform:scale(1.08)}100%{transform:scale(1.035)}}
 @keyframes glowSel{from{box-shadow:0 0 0 3px #d3202055,0 10px 22px #d3202066}to{box-shadow:0 0 0 7px #ffd75a66,0 12px 30px #d32020aa}}
 #srs,#skus{padding:.6rem 10px}
+/* pinned post: a small, clear difference */
+#srs .card.pinned:not(.sel),#skus .card.pinned:not(.sel){border:2px solid #f2b705!important;border-inline-start-width:6px!important;border-bottom-width:6px!important;background:linear-gradient(160deg,color-mix(in srgb,#f2b705 22%,var(--card)),var(--card) 60%)!important}
+#srs .card.pinned:not(.sel)::before,#skus .card.pinned:not(.sel)::before{content:'مثبّت';position:absolute;top:-.75rem;left:1rem;padding:0 .8rem;border-radius:2rem;background:#f2b705;color:#3a2600;font-size:.75rem;font-weight:800;line-height:1.7}
+.card .pinMark{font-size:1.5rem}
 @media(prefers-reduced-motion:reduce){#srs .card.sel,#skus .card.sel,#srs .card.sel::before,#skus .card.sel::before{animation:none!important}}
 </style>
 </head>
