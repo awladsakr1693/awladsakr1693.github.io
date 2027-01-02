@@ -490,10 +490,6 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 /* swipe left to pin */
 #srs,#skus{overflow-x:clip}
 #srs .card,#skus .card{touch-action:pan-y;transition:transform .25s,border-color .25s,box-shadow .25s}
-#srs .card.dragging,#skus .card.dragging{transition:none;user-select:none}
-#srs .card.swiped,#skus .card.swiped{transform:translateX(-80px)}
-.card .pinBtn{position:absolute;left:calc(100% + 8px);top:0;bottom:0;width:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:linear-gradient(135deg,#ffd75a,#f2b705);color:#2b1d00;font-weight:800;font-size:.8rem;visibility:hidden}
-.card.swiped .pinBtn,.card.dragging .pinBtn{visibility:visible}
 /* SKU and SR posts: light, compact rows */
 #srs .card,#skus .card{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin-bottom:.5rem;padding:.5rem .7rem;text-align:start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-inline-start:4px solid #d32020;border-radius:14px;box-shadow:0 2px 8px #0000000f}
 #srs .card small,#skus .card small{display:none}
@@ -506,50 +502,11 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 #srs .card .link,#skus .card .link{order:4;margin:0;padding:0 .3rem;font-size:.7rem}
 #srs .card.sel,#skus .card.sel{border-color:#f2b705;background:color-mix(in srgb,#f2b705 12%,var(--card))}
 #srs .card.pinned,#skus .card.pinned{border-color:#f2b705;background:color-mix(in srgb,#f2b705 9%,var(--card))}
-.card .pinMark{position:absolute;top:-.55rem;inset-inline-start:.4rem;font-size:1.05rem;transform:rotate(-25deg);filter:drop-shadow(0 3px 2px #0004)}
-.card.justPinned .pinMark{animation:pinDrop .8s cubic-bezier(.3,1.4,.5,1)}
-#srs .card.justPinned,#skus .card.justPinned{animation:pinFlash 1s ease-out .35s}
-@keyframes pinDrop{0%{opacity:0;transform:translateY(-34px) rotate(25deg) scale(2.2)}60%{opacity:1;transform:translateY(2px) rotate(-38deg) scale(1)}80%{transform:rotate(-15deg)}100%{transform:rotate(-25deg)}}
-@keyframes pinFlash{0%{box-shadow:0 0 0 0 #f2b705cc}100%{box-shadow:0 0 0 14px #f2b70500}}
-@media(prefers-reduced-motion:reduce){.card.justPinned,.card.justPinned .pinMark{animation:none!important}}
 /* red side and base separate the posts */
 #srs .card,#skus .card{margin-bottom:.8rem;border-inline-start:5px solid #d32020;border-bottom:4px solid #d32020;box-shadow:0 5px 12px #0000001f}
-.card .pinMark{top:-.6rem;inset-inline-start:-.15rem;transform:rotate(30deg)}
 #srs .card.pinned,#skus .card.pinned,#srs .card.sel,#skus .card.sel{border-inline-start-color:#d32020;border-bottom-color:#d32020}
 /* springy swipe: the pin button pops out as you pull */
 #srs .card,#skus .card{transition:transform .55s cubic-bezier(.34,1.6,.5,1),border-color .25s}
-#srs .card.dragging,#skus .card.dragging{transition:none}
-.card .pinBtn{border-radius:50%;width:62px;height:62px;top:calc(50% - 31px);bottom:auto;transform:scale(0) rotate(-180deg);transition:transform .5s cubic-bezier(.34,1.7,.5,1),border-radius .3s,visibility 0s .4s;background:linear-gradient(135deg,#ff5a5f,#b3121f);color:#fff;box-shadow:0 6px 14px #d3202066}
-.card.swiped .pinBtn{transform:none;transition:transform .55s cubic-bezier(.34,1.7,.5,1)}
-.card.dragging .pinBtn{transform:scale(var(--p,0)) rotate(calc((var(--p,0) - 1) * 180deg));transition:none}
-.card.ready .pinBtn,.card.swiped .pinBtn{background:linear-gradient(135deg,#ffd75a,#f2b705);color:#2b1d00;box-shadow:0 0 0 5px #f2b70540,0 6px 14px #f2b70566}
-.pinBtn span:first-child{font-size:1.35rem;line-height:1.1}
-.card.swiped .pinBtn span:first-child,.card.ready .pinBtn span:first-child{animation:wiggle .7s ease .15s 2}
-@keyframes wiggle{25%{transform:rotate(-28deg) scale(1.2)}55%{transform:rotate(20deg)}80%{transform:rotate(-8deg)}}
-/* pin: the card glides back, the pin settles like a drop on water */
-#srs .card.justPinned,#skus .card.justPinned{animation:glide .8s cubic-bezier(.25,1,.5,1)}
-@keyframes glide{from{transform:translateX(-80px)}}
-.card.justPinned .pinMark{animation:settle 1.3s cubic-bezier(.3,.7,.4,1) .25s both}
-@keyframes settle{0%{opacity:0;transform:translateY(-22px) rotate(0) scale(1.5)}45%{opacity:1;transform:translateY(3px) rotate(36deg) scale(.95)}65%{transform:translateY(-3px) rotate(24deg) scale(1.05)}82%{transform:translateY(1px) rotate(33deg)}100%{opacity:1;transform:rotate(30deg)}}
-.card.justPinned::after,.card.justPinned::before{pointer-events:none}
-.card.justPinned::after{content:'';position:absolute;top:-.45rem;right:-.1rem;width:1.2rem;height:1.2rem;border-radius:50%;opacity:0;border:2px solid #4fc3f7;animation:water 1.2s ease-out .75s}
-.card.justPinned .pinMark::after{content:'';position:absolute;inset:.1rem;border-radius:50%;opacity:0;border:1.5px solid #f2b705;animation:water 1.2s ease-out 1s}
-@keyframes water{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
-@media(prefers-reduced-motion:reduce){.card,.card .pinBtn,.card .pinBtn span,.card .pinMark,.card::after{animation:none!important;transition:none!important}}
-/* liquid swipe: the post's red side stretches out into a drop holding the pin */
-.card .pinBtn,.card.ready .pinBtn,.card.swiped .pinBtn{left:calc(100% + 4px);top:7px;bottom:7px;width:72px;height:auto;min-height:0;overflow:visible;padding:0 6px 0 0;border:0;border-radius:0 50% 50% 0;background:#d32020;color:#fff;box-shadow:none;transform-origin:left center;line-height:1.2}
-.card .pinBtn::before,.card .pinBtn::after{content:'';position:absolute;left:0;width:16px;height:12px;pointer-events:none}
-.card .pinBtn::before{bottom:calc(100% - 1px);background:radial-gradient(ellipse 16px 12px at 100% 0,#0000 97%,#d32020 100%)}
-.card .pinBtn::after{top:calc(100% - 1px);background:radial-gradient(ellipse 16px 12px at 100% 100%,#0000 97%,#d32020 100%)}
-.card .pinBtn{transform:scaleX(0);transition:transform .6s cubic-bezier(.3,1.4,.4,1),visibility 0s .45s}
-.card.swiped .pinBtn{transform:none;transition:transform .8s cubic-bezier(.3,1.7,.4,1);animation:liquid 2.4s ease-in-out infinite}
-.card.dragging .pinBtn{transform:scaleX(var(--p,0));transition:none}
-.card.ready .pinBtn{animation:liquid 1s ease-in-out infinite}
-@keyframes liquid{0%,100%{border-radius:0 50% 50% 0}33%{border-radius:0 62% 40% 0/0 40% 60% 0}66%{border-radius:0 40% 62% 0/0 60% 40% 0}}
-.card.swiped .pinBtn span:first-child,.card.ready .pinBtn span:first-child{animation:surface .8s cubic-bezier(.3,1.6,.4,1) both,bob 2s ease-in-out .8s infinite}
-@keyframes surface{from{opacity:0;transform:translateX(-30px) scale(.2) rotate(-70deg)}}
-#srs .card.swiped,#skus .card.swiped,#srs .card.dragging,#skus .card.dragging{border-start-start-radius:0;border-end-start-radius:0}
-@keyframes bob{50%{transform:translateY(-2px) rotate(-10deg)}}
 /* brighter accents in dark mode */
 :root[data-theme=dark] #srs .card .text~.text,:root[data-theme=dark] #skus .card .text~.text{background:#ff5a6326;color:#ff8a91}
 :root[data-theme=dark] .plan .price strong,:root[data-theme=dark] .extra>div strong{color:#ff6b73}
@@ -557,13 +514,20 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 :root[data-theme=dark] #srs .card,:root[data-theme=dark] #skus .card,:root[data-theme=dark] .plan{background-color:#1f1f28}
 /* glass water drop */
 #srs .card,#skus .card{min-height:66px}
-.card .pinBtn,.card.ready .pinBtn,.card.swiped .pinBtn{left:calc(100% + 4px);top:-1px;bottom:-4px;width:78px;padding:0 0 0 14px;border-radius:0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2080%2064%27%20preserveAspectRatio%3D%27none%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20x2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23d32020%27/%3E%3Cstop%20offset%3D%27.35%27%20stop-color%3D%27%23ef3b46%27%20stop-opacity%3D%27.86%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ff7b84%27%20stop-opacity%3D%27.72%27/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%27h%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%27.9%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23fff%27%20stop-opacity%3D%270%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20d%3D%27M0%200C5%200%209%208%2022%209C30%209.6%2036%203%2050%203C68%203%2079%2015%2079%2032C79%2049%2068%2061%2050%2061C36%2061%2030%2054.4%2022%2055C9%2056%205%2064%200%2064Z%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M50%205C66%205%2076.5%2016%2076.5%2032C76.5%2048%2066%2059%2050%2059%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.55%27%20stroke-width%3D%271.6%27%20stroke-linecap%3D%27round%27/%3E%3Cpath%20d%3D%27M31%2012C36%207%2043%205.5%2052%206.5C62%208%2068%2012%2071%2019C62%2014.5%2045%2014%2031%2012Z%27%20fill%3D%27url%28%23h%29%27/%3E%3Cellipse%20cx%3D%2767%27%20cy%3D%2747%27%20rx%3D%273.6%27%20ry%3D%272.4%27%20fill%3D%27%23fff%27%20fill-opacity%3D%27.75%27%20transform%3D%27rotate%28-40%2067%2047%29%27/%3E%3Cpath%20d%3D%27M30%2053C40%2057.5%2052%2058%2062%2053%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-opacity%3D%27.35%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 5px 6px #d3202055);text-shadow:0 1px 2px #0007;justify-content:center;gap:1px}
-.card .pinBtn::before,.card .pinBtn::after{display:none}
-.card.swiped .pinBtn,.card.ready .pinBtn{animation:jelly 2.4s ease-in-out infinite}
-.card.ready .pinBtn{animation-duration:1s}
-@keyframes jelly{0%,100%{transform:scale(1,1)}30%{transform:scale(1.05,.95)}60%{transform:scale(.97,1.03)}}
-.pinBtn span:first-child{font-size:1.15rem;width:1.75rem;height:1.75rem;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ffffffd9;text-shadow:none;box-shadow:inset 0 -2px 4px #d3202033}
-.pinBtn span+span{font-size:.72rem;letter-spacing:.04em}
+/* water drop swipe and pin */
+#srs .card,#skus .card{min-height:66px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card .pinBtn{position:absolute;left:calc(100% + 4px);top:-1px;bottom:-4px;width:0;padding:0;margin:0;border:0;border-radius:0;background:none;overflow:visible;visibility:hidden}
+.pinBtn svg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 5px 6px #b3121f55)}
+.pinBtn .pinTip{position:absolute;top:50%;left:0;width:44px;margin-left:-22px;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;color:#fff;font-size:.68rem;font-weight:800;line-height:1.25;text-shadow:0 1px 2px #0008}
+.pinTip i{font-style:normal;font-size:1rem;width:1.6rem;height:1.6rem;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#ffffffe0;text-shadow:none;box-shadow:inset 0 -2px 4px #d3202040}
+.card .pinMark{position:absolute;top:-.65rem;inset-inline-start:-.1rem;font-size:1.15rem;transform-origin:15% 90%;transform:rotate(18deg);filter:drop-shadow(-2px 3px 2px #0005)}
+.card.justPinned .pinMark{animation:stab 1.25s both}
+@keyframes stab{0%{opacity:0;transform:translate(-26px,-30px) rotate(-35deg) scale(1.9);animation-timing-function:cubic-bezier(.4,0,.6,1)}22%{opacity:1;transform:translate(-14px,-20px) rotate(-22deg) scale(1.7);animation-timing-function:cubic-bezier(.7,0,1,1)}40%{transform:translate(0,2px) rotate(18deg) scale(.92)}50%{transform:rotate(38deg)}60%{transform:rotate(3deg)}70%{transform:rotate(29deg)}80%{transform:rotate(11deg)}90%{transform:rotate(22deg)}100%{opacity:1;transform:rotate(18deg)}}
+.card.justPinned{animation:thud .45s ease .48s}
+@keyframes thud{35%{transform:translateY(3px) scale(.985)}70%{transform:translateY(-1px)}}
+.card.justPinned::after{content:'';position:absolute;top:-.25rem;right:.1rem;width:1rem;height:1rem;border-radius:50%;pointer-events:none;opacity:0;border:2px solid #ff6b73;box-shadow:inset 0 0 6px #fff;animation:splash .8s ease-out .5s}
+@keyframes splash{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(3.4)}}
+@media(prefers-reduced-motion:reduce){.card.justPinned,.card.justPinned .pinMark,.card.justPinned::after{animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
@@ -885,35 +849,79 @@ try{favs=new Set(JSON.parse(localStorage.getItem('favs'))||[])}catch(e){}
 const favOnly={sr:false,sku:false};
 let pins=new Set(),swiped=null,pinPop=null;
 try{pins=new Set(JSON.parse(localStorage.getItem('pins'))||[])}catch(e){}
+function dropShape(w,H){
+  const p=Math.min(1,w/80),cy=H/2,R=Math.max(2,Math.min(cy-2,28)*(.35+.65*p)),cx=Math.max(1,w-R);
+  const nh=Math.max(7,cy*(1-p)+R*.62*p-Math.max(0,w-80)*.35),f=v=>v.toFixed(1);
+  const d=`M0 0C0 ${f(cy-nh)} ${f(cx*.2)} ${f(cy-nh)} ${f(cx*.4)} ${f(cy-nh)}C${f(cx*.65)} ${f(cy-nh)} ${f(cx-R*.7)} ${f(cy-R)} ${f(cx)} ${f(cy-R)}A${f(R)} ${f(R)} 0 0 1 ${f(cx)} ${f(cy+R)}C${f(cx-R*.7)} ${f(cy+R)} ${f(cx*.65)} ${f(cy+nh)} ${f(cx*.4)} ${f(cy+nh)}C${f(cx*.2)} ${f(cy+nh)} 0 ${f(cy+nh)} 0 ${f(H)}Z`;
+  const shine=`M${f(cx-R*.55)} ${f(cy-R*.55)}Q${f(cx)} ${f(cy-R*1.02)} ${f(cx+R*.62)} ${f(cy-R*.5)}Q${f(cx)} ${f(cy-R*.62)} ${f(cx-R*.55)} ${f(cy-R*.55)}Z`;
+  const rim=`M${f(cx+R*.86)} ${f(cy-R*.1)}A${f(R*.86)} ${f(R*.86)} 0 0 1 ${f(cx)} ${f(cy+R*.86)}`;
+  return {d,shine,rim,cx,p};
+}
+let dropSeq=0;
 function swipePin(li,id){
-  const on=pins.has(id),b=el('button','pinBtn');
-  b.append(el('span','','📌'),el('span','',on?'Unpin':'Pin'));
-  b.onclick=ev=>{ev.stopPropagation();on?pins.delete(id):pins.add(id);if(!on){pinPop=id;setTimeout(()=>{pinPop=null},1200)}swiped=null;try{localStorage.setItem('pins',JSON.stringify([...pins]))}catch(e){}renderExtras()};
-  li.append(b);
+  const on=pins.has(id),b=el('button','pinBtn'),g='drop'+(++dropSeq),NS='http://www.w3.org/2000/svg';
+  b.setAttribute('aria-label',on?'Unpin':'Pin');
+  const svg=document.createElementNS(NS,'svg');
+  svg.innerHTML=`<defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#d32020"/><stop offset=".45" stop-color="#ee3540" stop-opacity=".88"/><stop offset="1" stop-color="#ff8088" stop-opacity=".7"/></linearGradient></defs><path fill="url(#${g})"/><path fill="#fff" fill-opacity=".75"/><path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round"/>`;
+  const [body,shine,rim]=[...svg.querySelectorAll(':scope>path')];
+  const tip=el('span','pinTip');tip.append(el('i','','📌'),el('span','',on?'Unpin':'Pin'));
+  b.append(svg,tip);li.append(b);
   if(on){li.classList.add('pinned');li.append(el('span','pinMark','📌'))}
-  if(swiped===id)li.classList.add('swiped');
   if(pinPop===id)li.classList.add('justPinned');
-  let x=0,y=0,base=0,dx=0,drag=false,moved=false;
-  li.addEventListener('pointerdown',e=>{moved=false;if(e.target.closest('.pinBtn'))return;x=e.clientX;y=e.clientY;base=swiped===id?-80:0;dx=base;drag=true});
+  let x=0,v=0,goal=0,raf=0,sx=0,sy=0,base=0,down=false,moved=false;
+  function draw(){
+    const w=Math.max(0,-x),H=(li.offsetHeight||66)+3;
+    li.style.translate=x?x+'px 0':'';
+    b.style.visibility=w>1?'visible':'hidden';b.style.width=w+'px';
+    if(w<=1)return;
+    const s=dropShape(w,H);
+    svg.setAttribute('width',w);svg.setAttribute('height',H);
+    body.setAttribute('d',s.d);shine.setAttribute('d',s.shine);rim.setAttribute('d',s.rim);
+    tip.style.left=s.cx+'px';tip.style.opacity=Math.max(0,s.p*1.6-.6);
+    tip.style.transform=`translateY(-50%) scale(${.5+.5*s.p})`;
+  }
+  function spring(){
+    cancelAnimationFrame(raf);let last=performance.now();
+    const step=now=>{
+      let dt=Math.min(3,(now-last)/16.67);last=now;
+      while(dt>0){const h=Math.min(1,dt);v=(v+(goal-x)*.11*h)*Math.pow(.83,h);x+=v*h;dt-=h}
+      if(Math.abs(goal-x)<.3&&Math.abs(v)<.3){x=goal;v=0;draw();return}
+      draw();raf=requestAnimationFrame(step);
+    };
+    raf=requestAnimationFrame(step);
+  }
+  li.relax=()=>{goal=0;spring()};
+  if(swiped===id){x=goal=-80;requestAnimationFrame(draw)}
+  li.addEventListener('pointerdown',e=>{moved=false;if(e.target.closest('.pinBtn'))return;cancelAnimationFrame(raf);v=0;sx=e.clientX;sy=e.clientY;base=x;down=true});
   li.addEventListener('pointermove',e=>{
-    if(!drag)return;
-    const mx=e.clientX-x;
-    if(!moved){if(Math.abs(mx)<10||Math.abs(mx)<Math.abs(e.clientY-y))return;moved=true;li.setPointerCapture(e.pointerId);li.classList.add('dragging')}
-    dx=Math.max(-90,Math.min(0,base+mx));li.style.transform=`translateX(${dx}px)`;li.style.setProperty('--p',Math.min(1,-dx/80));li.classList.toggle('ready',dx<-45);
+    if(!down)return;
+    const mx=e.clientX-sx;
+    if(!moved){if(Math.abs(mx)<10||Math.abs(mx)<Math.abs(e.clientY-sy))return;moved=true;li.setPointerCapture(e.pointerId)}
+    let pull=Math.max(0,-(base+mx));
+    if(pull>80)pull=80+(pull-80)*.35;
+    v=-pull-x;x=-pull;draw();
   });
   const end=()=>{
-    if(!drag)return;drag=false;li.classList.remove('dragging','ready');li.style.transform='';
-    if(!moved)return;
-    swiped=dx<-45?id:null;
-    li.parentElement.querySelectorAll('.swiped').forEach(c=>c.classList.remove('swiped'));
-    li.classList.toggle('swiped',swiped===id);
+    if(!down)return;down=false;
+    if(!moved){if(x!==goal)spring();return}
+    swiped=-x>45?id:null;goal=swiped===id?-80:0;v*=.5;
+    li.parentElement.querySelectorAll('.card').forEach(c=>{if(c!==li&&c.relax)c.relax()});
+    spring();
   };
   li.addEventListener('pointerup',end);li.addEventListener('pointercancel',end);
   li.addEventListener('click',e=>{
     if(moved){e.stopImmediatePropagation();moved=false;return}
     if(e.target.closest('button'))return;
-    if(swiped===id){e.stopImmediatePropagation();swiped=null;li.classList.remove('swiped')}
+    if(swiped===id){e.stopImmediatePropagation();swiped=null;li.relax()}
   },true);
+  b.onclick=ev=>{
+    ev.stopPropagation();swiped=null;li.relax();
+    setTimeout(()=>{
+      if(on)pins.delete(id);else{pins.add(id);pinPop=id;setTimeout(()=>{pinPop=null},1300)}
+      try{localStorage.setItem('pins',JSON.stringify([...pins]))}catch(e){}
+      renderExtras();
+    },420);
+  };
 }
 function cards(box,data,find,first,a,second,b,key,empty){
   const q=norm($(find).value.trim());
