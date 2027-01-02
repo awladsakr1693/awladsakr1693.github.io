@@ -512,6 +512,15 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 @keyframes pinDrop{0%{opacity:0;transform:translateY(-34px) rotate(25deg) scale(2.2)}60%{opacity:1;transform:translateY(2px) rotate(-38deg) scale(1)}80%{transform:rotate(-15deg)}100%{transform:rotate(-25deg)}}
 @keyframes pinFlash{0%{box-shadow:0 0 0 0 #f2b705cc}100%{box-shadow:0 0 0 14px #f2b70500}}
 @media(prefers-reduced-motion:reduce){.card.justPinned,.card.justPinned .pinMark{animation:none!important}}
+/* red side and base separate the posts; the pin slides out of the red side */
+#srs .card,#skus .card{margin-bottom:.8rem;border-inline-start:5px solid #d32020;border-bottom:4px solid #d32020;box-shadow:0 5px 12px #0000001f}
+.card .pinMark{top:-.6rem;inset-inline-start:-.15rem;transform:rotate(30deg)}
+.card.justPinned .pinMark{animation:pinOut 1s cubic-bezier(.22,1,.36,1) both}
+.card.justPinned::after{content:'';position:absolute;top:0;bottom:0;right:-5px;width:5px;border-radius:0 14px 14px 0;background:#d32020;transform-origin:right;animation:swell .9s ease-in-out}
+@keyframes swell{0%,100%{transform:scaleX(1);opacity:1}40%{transform:scaleX(4);opacity:.75}}
+@keyframes pinOut{0%,15%{opacity:0;transform:translate(6px,34px) rotate(-60deg) scale(.2)}55%{opacity:1;transform:translate(-22px,2px) rotate(-12deg) scale(1.5)}78%{transform:translate(3px,-3px) rotate(42deg) scale(.95)}100%{opacity:1;transform:rotate(30deg)}}
+@media(prefers-reduced-motion:reduce){.card.justPinned::after{display:none}}
+#srs .card.pinned,#skus .card.pinned,#srs .card.sel,#skus .card.sel{border-inline-start-color:#d32020;border-bottom-color:#d32020}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
