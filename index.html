@@ -556,16 +556,20 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 @keyframes chosen{0%{transform:scale(.93)}55%{transform:scale(1.08)}100%{transform:scale(1.035)}}
 @keyframes glowSel{from{box-shadow:0 0 0 3px #d3202055,0 10px 22px #d3202066}to{box-shadow:0 0 0 7px #ffd75a66,0 12px 30px #d32020aa}}
 #srs,#skus{padding:.6rem 10px}
-/* long pull: releasing pins (or unpins) by itself */
-.card .pinBtn{transition:background-color .2s}
-.card .pinBtn.auto{background:linear-gradient(160deg,#ffd75a,#e0a100) padding-box}
-.card .pinBtn.auto .pinTip{color:#3a2600!important}
-.card .pinBtn.auto .pinTip i{transform:scale(1.35) rotate(-15deg)}
+/* long pull: releasing pins (or unpins) by itself; red melts into gold as you pull */
+.card .pinBtn,.card .pinBtn.auto{background:linear-gradient(160deg,color-mix(in srgb,#ffd75a var(--g,0%),#e0242c),color-mix(in srgb,#e0a100 var(--g,0%),#8d0f18)) padding-box}
+.card .pinBtn .pinTip,.card .pinBtn.auto .pinTip,:root[data-theme=dark] .card .pinBtn .pinTip{color:color-mix(in srgb,#3a2600 var(--g,0%),#fff)!important}
+.card .pinBtn.auto .pinTip i{transform:scale(1.25) rotate(-15deg)}
+.card .pinTip i{transition:transform .25s}
 /* pinned post: a small, clear difference */
 #srs .card.pinned:not(.sel),#skus .card.pinned:not(.sel){border:2px solid #f2b705!important;border-inline-start-width:6px!important;border-bottom-width:6px!important;background:linear-gradient(160deg,color-mix(in srgb,#f2b705 22%,var(--card)),var(--card) 60%)!important}
 #srs .card.pinned:not(.sel)::before,#skus .card.pinned:not(.sel)::before{content:'مثبّت';position:absolute;top:-.75rem;left:1rem;padding:0 .8rem;border-radius:2rem;background:#f2b705;color:#3a2600;font-size:.75rem;font-weight:800;line-height:1.7}
 .card .pinMark{font-size:1.5rem}
 @media(prefers-reduced-motion:reduce){#srs .card.sel,#skus .card.sel,#srs .card.sel::before,#skus .card.sel::before{animation:none!important}}
+/* yellow pin, no white glow */
+.card .pinBtn .pinTip i,.card .pinMark{font-size:0;width:2.1rem;height:2.1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(40 16 16)' stroke='%235a3d00' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M15 19h2l-1 12z' fill='%23d9dde3' stroke-width='.8'/%3E%3Cpath d='M10 3h12v3l-2 1v6q5 2 5 6H7q0-4 5-6V7l-2-1z' fill='%23ffd60a'/%3E%3Cpath d='M14 8v7' stroke='%23fff6b0' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px #0006)}
+.card .pinMark{width:1.9rem;height:1.9rem;transform:rotate(0deg);animation-fill-mode:both}
+.card .pinBtn .pinTip i{filter:brightness(calc(1 - var(--n,0) * .65)) drop-shadow(0 2px 2px #0006)}
 </style>
 </head>
 <body class="ro">
@@ -909,7 +913,7 @@ function swipePin(li,id){
   function draw(){
     const w=Math.max(0,-x),H=li.offsetHeight||66;
     li.style.translate=x?x+'px 0':'';li.classList.toggle('pulled',w>1);
-    b.style.visibility=w>1?'visible':'hidden';b.style.width=w+'px';b.classList.toggle('auto',down&&w>=li.offsetWidth*.45);
+    b.style.visibility=w>1?'visible':'hidden';b.style.width=w+'px';b.classList.toggle('auto',down&&w>=li.offsetWidth*.45);const n=Math.min(1,Math.max(0,(w-80)/(li.offsetWidth*.45-80)));b.style.setProperty('--g',n*100+'%');b.style.setProperty('--n',n);
     if(w<=1)return;
     const s=dropShape(w,H);
     svg.setAttribute('width',w);svg.setAttribute('height',H);
