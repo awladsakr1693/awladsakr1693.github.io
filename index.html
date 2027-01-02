@@ -430,19 +430,6 @@ nav button[data-tab=s9] .card3{animation:none}
 /* top row a little shorter */
 nav button[data-tab=s1],nav button[data-tab=s5],nav button[data-tab=s2]{padding-block:.2rem}
 nav button[data-tab=s2] .mob{width:30px;height:39px}
-/* SKU and SR posts: compact dark ticket, code in a gold pill */
-#srs .card,#skus .card{position:relative;text-align:center;padding:.55rem 2.6rem .65rem;margin-bottom:.6rem;color:#fff;background:linear-gradient(135deg,#1c1c20,#4a0e16);border:1px solid #f2b70588;border-radius:16px;box-shadow:0 6px 14px #0003}
-#srs .card::after,#skus .card::after{content:'';position:absolute;inset:18% 0 18% auto;width:5px;border-radius:5px 0 0 5px;background:linear-gradient(#f2b705,#d32020)}
-#srs .card small,#skus .card small{display:none}
-#srs .card .text,#skus .card .text{font-weight:700;line-height:1.5}
-#srs .card .text~.text,#skus .card .text~.text{display:table;margin:.35rem auto 0;padding:.1rem 1rem;border-radius:2rem;background:linear-gradient(90deg,#ffd75a,#f2b705);color:#2b1d00;font-size:1.05rem}
-#srs .card .text~.text::before{content:'SR · ';font-size:.72rem;opacity:.7}
-#skus .card .text~.text::before{content:'SKU · ';font-size:.72rem;opacity:.7}
-#srs .card .fav,#skus .card .fav{position:absolute;top:.25rem;left:.3rem;margin:0;padding:.2rem .45rem;border:0;background:none;color:#f2b705;font-size:0}
-#srs .card .fav::before,#skus .card .fav::before{content:'☆';font-size:1.45rem;line-height:1}
-#srs .card .fav.on::before,#skus .card .fav.on::before{content:'★'}
-#srs .card .link,#skus .card .link{position:absolute;bottom:.15rem;left:.35rem;margin:0;padding:.1rem .3rem;font-size:.68rem;color:#ffb4b4}
-#srs .card.sel,#skus .card.sel{border:2px solid #f2b705;box-shadow:0 0 0 3px #f2b70555,0 8px 18px #0004}
 /* search box and All / Favorite switch, matching the tickets */
 #srFind,#skuFind{flex:1;width:100%;text-align:center;color:#fff;background:linear-gradient(135deg,#1c1c20,#4a0e16);border:1px solid #f2b70588;border-radius:2rem;padding:.5rem 1rem;box-shadow:0 5px 12px #0002}
 #srFind::placeholder,#skuFind::placeholder{color:#ffd75acc}
@@ -465,7 +452,6 @@ button.like.pop::after{content:'♥';position:absolute;left:.9rem;top:0;color:#f
 @media(prefers-reduced-motion:reduce){button.like.pop .heart,button.like.pop::after{animation:none}}
 /* admin edit */
 button.link.edit{margin-inline-end:.6rem;color:#2f7de1}
-#srs .card .link.edit,#skus .card .link.edit{bottom:auto;left:auto;top:.35rem;right:.6rem;margin:0;color:#ffd75a}
 .editBox{width:min(92vw,24rem);border:1.5px solid #f2b705;border-radius:18px;padding:1rem;background:var(--card);color:var(--ink)}
 .editBox::backdrop{background:#000a}
 .editBox h3{margin:0 0 .6rem;text-align:center}
@@ -508,8 +494,24 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 #srs .card.swiped,#skus .card.swiped{transform:translateX(-80px)}
 .card .pinBtn{position:absolute;left:calc(100% + 8px);top:0;bottom:0;width:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;border:0;border-radius:16px;background:linear-gradient(135deg,#ffd75a,#f2b705);color:#2b1d00;font-weight:800;font-size:.8rem;visibility:hidden}
 .card.swiped .pinBtn,.card.dragging .pinBtn{visibility:visible}
-.card .pinMark{position:absolute;top:.45rem;left:2.5rem;font-size:.9rem}
-#srs .card.pinned,#skus .card.pinned{border:2px solid #f2b705}
+/* SKU and SR posts: light, compact rows */
+#srs .card,#skus .card{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .5rem;margin-bottom:.5rem;padding:.5rem .7rem;text-align:start;background:var(--card);color:var(--ink);border:1px solid var(--line);border-inline-start:4px solid #d32020;border-radius:14px;box-shadow:0 2px 8px #0000000f}
+#srs .card small,#skus .card small{display:none}
+#srs .card .text,#skus .card .text{order:1;flex:1 1 9rem;min-width:0;margin:0;font-size:.95rem;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+#srs .card .text~.text,#skus .card .text~.text{flex:0 1 auto;max-width:100%;padding:.1rem .7rem;border-radius:9px;background:#d3202014;color:#d32020;font-weight:800;font-size:1rem}
+#srs .card .fav,#skus .card .fav{order:2;margin:0;padding:.1rem .3rem;border:0;background:none;color:#e0a800;font-size:0}
+#srs .card .fav::before,#skus .card .fav::before{content:'☆';font-size:1.35rem;line-height:1}
+#srs .card .fav.on::before,#skus .card .fav.on::before{content:'★'}
+#srs .card::before,#skus .card::before{content:'';order:3;flex-basis:100%}
+#srs .card .link,#skus .card .link{order:4;margin:0;padding:0 .3rem;font-size:.7rem}
+#srs .card.sel,#skus .card.sel{border-color:#f2b705;background:color-mix(in srgb,#f2b705 12%,var(--card))}
+#srs .card.pinned,#skus .card.pinned{border-color:#f2b705;background:color-mix(in srgb,#f2b705 9%,var(--card))}
+.card .pinMark{position:absolute;top:-.55rem;inset-inline-start:.4rem;font-size:1.05rem;transform:rotate(-25deg);filter:drop-shadow(0 3px 2px #0004)}
+.card.justPinned .pinMark{animation:pinDrop .8s cubic-bezier(.3,1.4,.5,1)}
+#srs .card.justPinned,#skus .card.justPinned{animation:pinFlash 1s ease-out .35s}
+@keyframes pinDrop{0%{opacity:0;transform:translateY(-34px) rotate(25deg) scale(2.2)}60%{opacity:1;transform:translateY(2px) rotate(-38deg) scale(1)}80%{transform:rotate(-15deg)}100%{transform:rotate(-25deg)}}
+@keyframes pinFlash{0%{box-shadow:0 0 0 0 #f2b705cc}100%{box-shadow:0 0 0 14px #f2b70500}}
+@media(prefers-reduced-motion:reduce){.card.justPinned,.card.justPinned .pinMark{animation:none!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
@@ -829,17 +831,18 @@ const norm=t=>String(t).toLowerCase().replace(/[أإآ]/g,'ا').replace(/ى/g,'�
 let favs=new Set(),picked=null;
 try{favs=new Set(JSON.parse(localStorage.getItem('favs'))||[])}catch(e){}
 const favOnly={sr:false,sku:false};
-let pins=new Set(),swiped=null;
+let pins=new Set(),swiped=null,pinPop=null;
 try{pins=new Set(JSON.parse(localStorage.getItem('pins'))||[])}catch(e){}
 function swipePin(li,id){
   const on=pins.has(id),b=el('button','pinBtn');
   b.append(el('span','','📌'),el('span','',on?'Unpin':'Pin'));
-  b.onclick=ev=>{ev.stopPropagation();on?pins.delete(id):pins.add(id);swiped=null;try{localStorage.setItem('pins',JSON.stringify([...pins]))}catch(e){}renderExtras()};
+  b.onclick=ev=>{ev.stopPropagation();on?pins.delete(id):pins.add(id);if(!on){pinPop=id;setTimeout(()=>{pinPop=null},1200)}swiped=null;try{localStorage.setItem('pins',JSON.stringify([...pins]))}catch(e){}renderExtras()};
   li.append(b);
   if(on){li.classList.add('pinned');li.append(el('span','pinMark','📌'))}
   if(swiped===id)li.classList.add('swiped');
+  if(pinPop===id)li.classList.add('justPinned');
   let x=0,y=0,base=0,dx=0,drag=false,moved=false;
-  li.addEventListener('pointerdown',e=>{moved=false;if(e.target.closest('button'))return;x=e.clientX;y=e.clientY;base=swiped===id?-80:0;dx=base;drag=true});
+  li.addEventListener('pointerdown',e=>{moved=false;if(e.target.closest('.pinBtn'))return;x=e.clientX;y=e.clientY;base=swiped===id?-80:0;dx=base;drag=true});
   li.addEventListener('pointermove',e=>{
     if(!drag)return;
     const mx=e.clientX-x;
@@ -855,9 +858,9 @@ function swipePin(li,id){
   };
   li.addEventListener('pointerup',end);li.addEventListener('pointercancel',end);
   li.addEventListener('click',e=>{
+    if(moved){e.stopImmediatePropagation();moved=false;return}
     if(e.target.closest('button'))return;
-    if(moved){e.stopImmediatePropagation();moved=false}
-    else if(swiped===id){e.stopImmediatePropagation();swiped=null;li.classList.remove('swiped')}
+    if(swiped===id){e.stopImmediatePropagation();swiped=null;li.classList.remove('swiped')}
   },true);
 }
 function cards(box,data,find,first,a,second,b,key,empty){
