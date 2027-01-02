@@ -556,6 +556,11 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 @keyframes chosen{0%{transform:scale(.93)}55%{transform:scale(1.08)}100%{transform:scale(1.035)}}
 @keyframes glowSel{from{box-shadow:0 0 0 3px #d3202055,0 10px 22px #d3202066}to{box-shadow:0 0 0 7px #ffd75a66,0 12px 30px #d32020aa}}
 #srs,#skus{padding:.6rem 10px}
+/* long pull: releasing pins (or unpins) by itself */
+.card .pinBtn{transition:background-color .2s}
+.card .pinBtn.auto{background:linear-gradient(160deg,#ffd75a,#e0a100) padding-box}
+.card .pinBtn.auto .pinTip{color:#3a2600!important}
+.card .pinBtn.auto .pinTip i{transform:scale(1.35) rotate(-15deg)}
 /* pinned post: a small, clear difference */
 #srs .card.pinned:not(.sel),#skus .card.pinned:not(.sel){border:2px solid #f2b705!important;border-inline-start-width:6px!important;border-bottom-width:6px!important;background:linear-gradient(160deg,color-mix(in srgb,#f2b705 22%,var(--card)),var(--card) 60%)!important}
 #srs .card.pinned:not(.sel)::before,#skus .card.pinned:not(.sel)::before{content:'مثبّت';position:absolute;top:-.75rem;left:1rem;padding:0 .8rem;border-radius:2rem;background:#f2b705;color:#3a2600;font-size:.75rem;font-weight:800;line-height:1.7}
@@ -904,7 +909,7 @@ function swipePin(li,id){
   function draw(){
     const w=Math.max(0,-x),H=li.offsetHeight||66;
     li.style.translate=x?x+'px 0':'';li.classList.toggle('pulled',w>1);
-    b.style.visibility=w>1?'visible':'hidden';b.style.width=w+'px';
+    b.style.visibility=w>1?'visible':'hidden';b.style.width=w+'px';b.classList.toggle('auto',down&&w>=li.offsetWidth*.45);
     if(w<=1)return;
     const s=dropShape(w,H);
     svg.setAttribute('width',w);svg.setAttribute('height',H);
@@ -932,12 +937,17 @@ function swipePin(li,id){
     const mx=e.clientX-sx;
     if(!moved){if(Math.abs(mx)<10||Math.abs(mx)<Math.abs(e.clientY-sy))return;moved=true;li.setPointerCapture(e.pointerId)}
     let pull=Math.max(0,-(base+mx));
-    if(pull>80)pull=80+(pull-80)*.35;
+    const max=li.offsetWidth*.6;if(pull>max)pull=max+(pull-max)*.3;
     v=-pull-x;x=-pull;draw();
   });
-  const end=()=>{
+  const end=ev=>{
     if(!down)return;down=false;
     if(!moved){if(x!==goal)spring();return}
+    if(ev.type==='pointerup'&&-x>=li.offsetWidth*.45){
+      if(navigator.vibrate)navigator.vibrate(30);
+      li.parentElement.querySelectorAll('.card').forEach(c=>{if(c!==li&&c.relax)c.relax()});
+      b.onclick({stopPropagation(){}});return;
+    }
     swiped=-x>45?id:null;goal=swiped===id?-80:0;v*=.5;
     li.parentElement.querySelectorAll('.card').forEach(c=>{if(c!==li&&c.relax)c.relax()});
     spring();
