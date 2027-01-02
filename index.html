@@ -528,6 +528,9 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 .card.justPinned::after{content:'';position:absolute;top:-.25rem;right:.1rem;width:1rem;height:1rem;border-radius:50%;pointer-events:none;opacity:0;border:2px solid #ff6b73;box-shadow:inset 0 0 6px #fff;animation:splash .8s ease-out .5s}
 @keyframes splash{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(3.4)}}
 @media(prefers-reduced-motion:reduce){.card.justPinned,.card.justPinned .pinMark,.card.justPinned::after{animation:none}}
+.pinBtn svg{filter:drop-shadow(0 5px 7px #d3202033)}
+.pinBtn .pinTip{color:#a3101c;text-shadow:0 1px 1px #fff}
+:root[data-theme=dark] .pinBtn .pinTip{color:#fff;text-shadow:0 1px 2px #000a}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Righteous&display=swap" rel="stylesheet">
 </head>
@@ -862,7 +865,7 @@ function swipePin(li,id){
   const on=pins.has(id),b=el('button','pinBtn'),g='drop'+(++dropSeq),NS='http://www.w3.org/2000/svg';
   b.setAttribute('aria-label',on?'Unpin':'Pin');
   const svg=document.createElementNS(NS,'svg');
-  svg.innerHTML=`<defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#d32020"/><stop offset=".45" stop-color="#ee3540" stop-opacity=".88"/><stop offset="1" stop-color="#ff8088" stop-opacity=".7"/></linearGradient></defs><path fill="url(#${g})"/><path fill="#fff" fill-opacity=".75"/><path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round"/>`;
+  svg.innerHTML=`<defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#d32020"/><stop offset=".3" stop-color="#ee5a62" stop-opacity=".7"/><stop offset=".65" stop-color="#ff9aa0" stop-opacity=".4"/><stop offset="1" stop-color="#ffd6d9" stop-opacity=".3"/></linearGradient></defs><path fill="url(#${g})" stroke="#e5484f" stroke-opacity=".35" stroke-width="1"/><path fill="#fff" fill-opacity=".75"/><path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.8" stroke-linecap="round"/>`;
   const [body,shine,rim]=[...svg.querySelectorAll(':scope>path')];
   const tip=el('span','pinTip');tip.append(el('i','','📌'),el('span','',on?'Unpin':'Pin'));
   b.append(svg,tip);li.append(b);
@@ -876,7 +879,8 @@ function swipePin(li,id){
     if(w<=1)return;
     const s=dropShape(w,H);
     svg.setAttribute('width',w);svg.setAttribute('height',H);
-    body.setAttribute('d',s.d);shine.setAttribute('d',s.shine);rim.setAttribute('d',s.rim);
+    body.setAttribute('d',s.d);
+    const st=svg.querySelectorAll('stop');[[.3,.95,.4],[.65,.85,.15],[1,.75,.1]].forEach(([_,from,to],i)=>st[i+1].setAttribute('stop-opacity',(from-(from-to)*s.p).toFixed(2)));shine.setAttribute('d',s.shine);rim.setAttribute('d',s.rim);
     tip.style.left=s.cx+'px';tip.style.opacity=Math.max(0,s.p*1.6-.6);
     tip.style.transform=`translateY(-50%) scale(${.5+.5*s.p})`;
   }
