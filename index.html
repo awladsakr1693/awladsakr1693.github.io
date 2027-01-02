@@ -570,6 +570,16 @@ button.monthStep{width:1.9rem;height:1.9rem;font-size:1.25rem}
 .card .pinBtn .pinTip i,.card .pinMark{font-size:0;width:2.1rem;height:2.1rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(40 16 16)' stroke='%235a3d00' stroke-width='1.4' stroke-linejoin='round'%3E%3Cpath d='M15 19h2l-1 12z' fill='%23d9dde3' stroke-width='.8'/%3E%3Cpath d='M10 3h12v3l-2 1v6q5 2 5 6H7q0-4 5-6V7l-2-1z' fill='%23ffd60a'/%3E%3Cpath d='M14 8v7' stroke='%23fff6b0' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 2px 2px #0006)}
 .card .pinMark{width:1.9rem;height:1.9rem;transform:rotate(0deg);animation-fill-mode:both}
 .card .pinBtn .pinTip i{filter:brightness(calc(1 - var(--n,0) * .65)) drop-shadow(0 2px 2px #0006)}
+/* pin badge: a ring fills as you pull and the pin turns upright */
+.card .pinBtn .pinTip i,.card .pinBtn.auto .pinTip i{position:relative;display:block;width:2.6rem;height:2.6rem;margin-bottom:.15rem;border-radius:50%;background:#fff;filter:none;transform:scale(calc(1 + var(--n,0) * .12));box-shadow:0 4px 10px #0005;transition:transform .2s}
+.pinTip i::before{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(#fff var(--g,0%),#ffffff40 0);-webkit-mask:radial-gradient(closest-side,#0000 calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,#0000 calc(100% - 3.5px),#000 calc(100% - 3px))}
+.pinTip i::after{content:'';position:absolute;inset:.5rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d32020'%3E%3Cpath d='M16 12V4h1a1 1 0 0 0 0-2H7a1 1 0 0 0 0 2h1v8l-2 2v2h5.2v6l.8 1 .8-1v-6H18v-2z'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(calc(45deg - var(--n,0) * 45deg))}
+.card .pinBtn.auto .pinTip i{animation:ready .45s cubic-bezier(.34,1.8,.5,1)}
+.card .pinBtn.auto .pinTip i::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c98f00'%3E%3Cpath d='M16 12V4h1a1 1 0 0 0 0-2H7a1 1 0 0 0 0 2h1v8l-2 2v2h5.2v6l.8 1 .8-1v-6H18v-2z'/%3E%3C/svg%3E")}
+@keyframes ready{50%{transform:scale(1.35)}}
+/* the mark left on a pinned post */
+.card .pinMark{width:2rem;height:2rem;border-radius:50%;border:2px solid #fff;filter:none;box-shadow:0 3px 8px #0004;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M16 12V4h1a1 1 0 0 0 0-2H7a1 1 0 0 0 0 2h1v8l-2 2v2h5.2v6l.8 1 .8-1v-6H18v-2z'/%3E%3C/svg%3E") center/1.15rem no-repeat,linear-gradient(145deg,#ffd75a,#d99a00)}
+@media(prefers-reduced-motion:reduce){.card .pinBtn.auto .pinTip i{animation:none}}
 </style>
 </head>
 <body class="ro">
